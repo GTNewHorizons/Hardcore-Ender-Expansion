@@ -20,8 +20,6 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 final class DashboardHud {
 
-    /** In the small font, before the note scale. */
-    private static final int NOTE_WIDTH = 120;
     private static final int TEXT_HEIGHT = 8;
     private static final int NOTE_START = 10;
     private static final int NOTE_FLOAT = 13;
@@ -83,13 +81,24 @@ final class DashboardHud {
         return OverlayManager.getNoteScale(HudRegistry.getResolution().getScaleFactor());
     }
 
-    /** Right aligned in the bottom right, as high as a note floats. */
+    /** Right aligned in the bottom right, as wide as the widest note and as high as a note floats. */
     private static HudBounds getNotificationBounds(int screenWidth, int screenHeight) {
         double scale = getNoteScale();
-        int width = (int) Math.ceil(NOTE_WIDTH * scale);
+        int width = (int) Math.ceil(getNoteWidth() * scale);
         int top = screenHeight - (int) Math.ceil((NOTE_START + NOTE_FLOAT) * scale);
         int bottom = screenHeight - (int) Math.floor((NOTE_START - TEXT_HEIGHT) * scale);
         return new HudBounds(screenWidth - (int) Math.ceil(NOTE_MARGIN * scale) - width, top, width, bottom - top);
+    }
+
+    /** The widest note on screen, or the sample while there are none, in the small font before the note scale. */
+    private static int getNoteWidth() {
+        FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        boolean prevUnicode = font.getUnicodeFlag();
+        font.setUnicodeFlag(true);
+        int width = OverlayManager.getWidestNote(font);
+        if (width == 0) width = font.getStringWidth(SAMPLE_NOTE);
+        font.setUnicodeFlag(prevUnicode);
+        return width;
     }
 
     /** A note halfway up, placed like the real ones. */

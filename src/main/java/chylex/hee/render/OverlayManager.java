@@ -226,6 +226,15 @@ public class OverlayManager {
         }
     }
 
+    /** The widest note on screen, measured in the font as it is set now. 0 while there are none. */
+    static int getWidestNote(FontRenderer font) {
+        int widest = 0;
+        for (Notification n : instance.notifications) {
+            widest = Math.max(widest, font.getStringWidth(n.text));
+        }
+        return widest;
+    }
+
     /** The font scale of the notes for a GUI scale, so the small font stays sharp. */
     static double getNoteScale(int guiScale) {
         return guiScale == 1 ? 2D : guiScale == 2 ? 1D : guiScale == 3 ? 0.677D : 0.5D;
