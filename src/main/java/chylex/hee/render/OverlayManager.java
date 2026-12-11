@@ -240,32 +240,37 @@ public class OverlayManager {
         return guiScale == 1 ? 2D : guiScale == 2 ? 1D : guiScale == 3 ? 0.677D : 0.5D;
     }
 
+    /** The cluster info's lines, top to bottom. */
+    static String[] getClusterLines(float energy, float maxEnergy, EnergyClusterHealth health) {
+        return new String[] { I18n.format("energy.overlay.title"),
+                I18n.format("energy.overlay.holding").replace("$", DragonUtil.formatTwoPlaces.format(energy)),
+                I18n.format("energy.overlay.regen").replace("$", DragonUtil.formatTwoPlaces.format(maxEnergy)),
+                I18n.format(health.translationText) };
+    }
+
+    /** The lines of the cluster being looked at, or null while none is. */
+    static String[] getLookedAtClusterLines() {
+        TileEntityEnergyCluster cluster = instance.clusterLookedAt;
+        return cluster == null ? null
+                : getClusterLines(
+                        cluster.data.getEnergyLevel(),
+                        cluster.data.getMaxEnergyLevel(),
+                        cluster.data.getHealthStatus());
+    }
+
     /** Centered around {@code x}, {@code y}, the screen middle. */
     static void drawClusterInfo(int x, int y, float energy, float maxEnergy, EnergyClusterHealth health) {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        String[] lines = getClusterLines(energy, maxEnergy, health);
 
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GL11.glColor4f(1F, 1F, 1F, 1F);
 
-        drawStringCentered(font, I18n.format("energy.overlay.title"), x, y - 40, 255, 255, 255);
-        drawStringCentered(
-                font,
-                I18n.format("energy.overlay.holding").replace("$", DragonUtil.formatTwoPlaces.format(energy)),
-                x,
-                y - 30,
-                220,
-                220,
-                220);
-        drawStringCentered(
-                font,
-                I18n.format("energy.overlay.regen").replace("$", DragonUtil.formatTwoPlaces.format(maxEnergy)),
-                x,
-                y - 20,
-                220,
-                220,
-                220);
-        drawStringCentered(font, I18n.format(health.translationText), x, y - 10, health.color);
+        drawStringCentered(font, lines[0], x, y - 40, 255, 255, 255);
+        drawStringCentered(font, lines[1], x, y - 30, 220, 220, 220);
+        drawStringCentered(font, lines[2], x, y - 20, 220, 220, 220);
+        drawStringCentered(font, lines[3], x, y - 10, health.color);
 
         GL11.glDisable(GL11.GL_BLEND);
     }

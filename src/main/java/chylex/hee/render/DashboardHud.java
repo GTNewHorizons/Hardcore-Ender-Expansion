@@ -27,9 +27,8 @@ final class DashboardHud {
     private static final int SAMPLE_NOTE_FLOAT = 6;
     private static final String SAMPLE_NOTE = "Found a new location";
 
-    private static final int CLUSTER_WIDTH = 140;
-    private static final int CLUSTER_TOP = 44;
-    private static final int CLUSTER_HEIGHT = 38;
+    private static final int CLUSTER_FIRST_LINE = 40;
+    private static final int CLUSTER_LAST_LINE = 10;
     private static final float SAMPLE_ENERGY = 12.5F;
     private static final float SAMPLE_MAX_ENERGY = 25F;
 
@@ -38,11 +37,7 @@ final class DashboardHud {
             DashboardHud::getNotificationBounds);
     private static final HudElement ENERGY_CLUSTER = new HudElement(
             "hardcoreenderexpansion:energy_cluster",
-            (screenWidth, screenHeight) -> new HudBounds(
-                    screenWidth / 2 - CLUSTER_WIDTH / 2,
-                    screenHeight / 2 - CLUSTER_TOP,
-                    CLUSTER_WIDTH,
-                    CLUSTER_HEIGHT));
+            DashboardHud::getClusterBounds);
 
     private DashboardHud() {}
 
@@ -99,6 +94,26 @@ final class DashboardHud {
         if (width == 0) width = font.getStringWidth(SAMPLE_NOTE);
         font.setUnicodeFlag(prevUnicode);
         return width;
+    }
+
+    /** Centered like the lines, as wide as the widest one: the cluster looked at, or the sample while none is. */
+    private static HudBounds getClusterBounds(int screenWidth, int screenHeight) {
+        FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        String[] lines = OverlayManager.getLookedAtClusterLines();
+        if (lines == null) {
+            lines = OverlayManager.getClusterLines(SAMPLE_ENERGY, SAMPLE_MAX_ENERGY, EnergyClusterHealth.HEALTHY);
+        }
+        int width = 0;
+        for (String line : lines) {
+            width = Math.max(width, font.getStringWidth(line));
+        }
+        int centerX = screenWidth >> 1;
+        int top = (screenHeight >> 1) - CLUSTER_FIRST_LINE - (font.FONT_HEIGHT >> 1);
+        return new HudBounds(
+                centerX - (width >> 1),
+                top,
+                width,
+                CLUSTER_FIRST_LINE - CLUSTER_LAST_LINE + font.FONT_HEIGHT);
     }
 
     /** A note halfway up, placed like the real ones. */
