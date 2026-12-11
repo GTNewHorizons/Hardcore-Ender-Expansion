@@ -179,7 +179,7 @@ public class OverlayManager {
                     boolean prevUnicode = font.getUnicodeFlag();
                     font.setUnicodeFlag(true);
 
-                    double fontScale = getNoteScale(e.resolution.getScaleFactor()), fontScale2 = 1D / fontScale;
+                    double fontScale = getNoteScale(e.resolution.getScaleFactor());
 
                     GL11.glPushMatrix();
                     try {
@@ -189,8 +189,8 @@ public class OverlayManager {
                         GL11.glColor4f(1F, 1F, 1F, 1F);
                         GL11.glDisable(GL11.GL_DEPTH_TEST);
 
-                        int scaledW = (int) (e.resolution.getScaledWidth() * fontScale2),
-                                scaledH = (int) (e.resolution.getScaledHeight() * fontScale2);
+                        int scaledW = toNoteSpace(e.resolution.getScaledWidth(), fontScale),
+                                scaledH = toNoteSpace(e.resolution.getScaledHeight(), fontScale);
 
                         for (Iterator<Notification> iter = notifications.iterator(); iter.hasNext();) {
                             Notification n = iter.next();
@@ -238,6 +238,11 @@ public class OverlayManager {
             widest = Math.max(widest, font.getStringWidth(n.text));
         }
         return widest;
+    }
+
+    /** A screen size in the space the notes are drawn in, cut down to whole pixels like the notes use it. */
+    static int toNoteSpace(int screenSize, double noteScale) {
+        return (int) (screenSize * (1D / noteScale));
     }
 
     /** The font scale of the notes for a GUI scale, so the small font stays sharp. */

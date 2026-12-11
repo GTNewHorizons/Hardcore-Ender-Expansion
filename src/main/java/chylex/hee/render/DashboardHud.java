@@ -79,10 +79,13 @@ final class DashboardHud {
     /** Right aligned in the bottom right, as wide as the widest note and as high as a note floats. */
     private static HudBounds getNotificationBounds(int screenWidth, int screenHeight) {
         double scale = getNoteScale();
-        int width = (int) Math.ceil(getNoteWidth() * scale);
-        int top = screenHeight - (int) Math.ceil((NOTE_START + NOTE_FLOAT) * scale);
-        int bottom = screenHeight - (int) Math.floor((NOTE_START - TEXT_HEIGHT) * scale);
-        return new HudBounds(screenWidth - (int) Math.ceil(NOTE_MARGIN * scale) - width, top, width, bottom - top);
+        int textRight = OverlayManager.toNoteSpace(screenWidth, scale) - NOTE_MARGIN;
+        int textTop = OverlayManager.toNoteSpace(screenHeight, scale) - NOTE_START;
+        int left = (int) Math.floor((textRight - getNoteWidth()) * scale);
+        int right = (int) Math.ceil((textRight + 1) * scale);
+        int top = (int) Math.floor((textTop - NOTE_FLOAT) * scale);
+        int bottom = (int) Math.ceil((textTop + TEXT_HEIGHT + 1) * scale);
+        return new HudBounds(left, top, right - left, bottom - top);
     }
 
     /** The widest note on screen, or the sample while there are none, in the small font before the note scale. */
@@ -134,8 +137,8 @@ final class DashboardHud {
             String note = getSampleNote();
             font.drawStringWithShadow(
                     note,
-                    (int) (screenWidth / scale) - font.getStringWidth(note) - NOTE_MARGIN,
-                    (int) (screenHeight / scale) - NOTE_START - SAMPLE_NOTE_FLOAT,
+                    OverlayManager.toNoteSpace(screenWidth, scale) - font.getStringWidth(note) - NOTE_MARGIN,
+                    OverlayManager.toNoteSpace(screenHeight, scale) - NOTE_START - SAMPLE_NOTE_FLOAT,
                     0xFFFFFFFF);
         } finally {
             GL11.glPopMatrix();
