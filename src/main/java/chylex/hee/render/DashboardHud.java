@@ -2,6 +2,7 @@ package chylex.hee.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.resources.I18n;
 
 import org.lwjgl.opengl.GL11;
 
@@ -25,7 +26,6 @@ final class DashboardHud {
     private static final int NOTE_FLOAT = 13;
     private static final int NOTE_MARGIN = 3;
     private static final int SAMPLE_NOTE_FLOAT = 6;
-    private static final String SAMPLE_NOTE = "Found a new location";
 
     private static final int CLUSTER_FIRST_LINE = 40;
     private static final int CLUSTER_LAST_LINE = 10;
@@ -92,7 +92,7 @@ final class DashboardHud {
         font.setUnicodeFlag(true);
         try {
             int width = OverlayManager.getWidestNote(font);
-            return width != 0 ? width : font.getStringWidth(SAMPLE_NOTE);
+            return width != 0 ? width : font.getStringWidth(getSampleNote());
         } finally {
             font.setUnicodeFlag(prevUnicode);
         }
@@ -118,6 +118,10 @@ final class DashboardHud {
                 CLUSTER_FIRST_LINE - CLUSTER_LAST_LINE + font.FONT_HEIGHT);
     }
 
+    private static String getSampleNote() {
+        return I18n.format("compendium.discoveredObject") + ": " + I18n.format("item.endPowder.name");
+    }
+
     /** A note halfway up, placed like the real ones. */
     private static void drawNoteSample(int screenWidth, int screenHeight) {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
@@ -127,9 +131,10 @@ final class DashboardHud {
         GL11.glPushMatrix();
         try {
             GL11.glScaled(scale, scale, scale);
+            String note = getSampleNote();
             font.drawStringWithShadow(
-                    SAMPLE_NOTE,
-                    (int) (screenWidth / scale) - font.getStringWidth(SAMPLE_NOTE) - NOTE_MARGIN,
+                    note,
+                    (int) (screenWidth / scale) - font.getStringWidth(note) - NOTE_MARGIN,
                     (int) (screenHeight / scale) - NOTE_START - SAMPLE_NOTE_FLOAT,
                     0xFFFFFFFF);
         } finally {
