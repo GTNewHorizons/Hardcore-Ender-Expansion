@@ -90,10 +90,12 @@ final class DashboardHud {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
         boolean prevUnicode = font.getUnicodeFlag();
         font.setUnicodeFlag(true);
-        int width = OverlayManager.getWidestNote(font);
-        if (width == 0) width = font.getStringWidth(SAMPLE_NOTE);
-        font.setUnicodeFlag(prevUnicode);
-        return width;
+        try {
+            int width = OverlayManager.getWidestNote(font);
+            return width != 0 ? width : font.getStringWidth(SAMPLE_NOTE);
+        } finally {
+            font.setUnicodeFlag(prevUnicode);
+        }
     }
 
     /** Centered like the lines, as wide as the widest one: the cluster looked at, or the sample while none is. */
@@ -123,13 +125,16 @@ final class DashboardHud {
         font.setUnicodeFlag(true);
         double scale = getNoteScale();
         GL11.glPushMatrix();
-        GL11.glScaled(scale, scale, scale);
-        font.drawStringWithShadow(
-                SAMPLE_NOTE,
-                (int) (screenWidth / scale) - font.getStringWidth(SAMPLE_NOTE) - NOTE_MARGIN,
-                (int) (screenHeight / scale) - NOTE_START - SAMPLE_NOTE_FLOAT,
-                0xFFFFFFFF);
-        GL11.glPopMatrix();
-        font.setUnicodeFlag(prevUnicode);
+        try {
+            GL11.glScaled(scale, scale, scale);
+            font.drawStringWithShadow(
+                    SAMPLE_NOTE,
+                    (int) (screenWidth / scale) - font.getStringWidth(SAMPLE_NOTE) - NOTE_MARGIN,
+                    (int) (screenHeight / scale) - NOTE_START - SAMPLE_NOTE_FLOAT,
+                    0xFFFFFFFF);
+        } finally {
+            GL11.glPopMatrix();
+            font.setUnicodeFlag(prevUnicode);
+        }
     }
 }
