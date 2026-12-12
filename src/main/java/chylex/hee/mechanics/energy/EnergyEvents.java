@@ -1,7 +1,8 @@
 package chylex.hee.mechanics.energy;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -38,14 +39,15 @@ public final class EnergyEvents {
         Stopwatch.timeAverage("EnergyEvents - WorldTick", 80);
 
         List<Chunk> chunks = new ArrayList<>(((ChunkProviderServer) e.world.getChunkProvider()).loadedChunks);
-        Set<EnergyChunkData> usedData = new HashSet<>();
+        // Loaded entries store section coordinates, while new entries store chunk coordinates.
+        Set<EnergyChunkData> usedData = Collections.newSetFromMap(new IdentityHashMap<>());
         EnergySavefile file = WorldDataHandler.get(EnergySavefile.class);
 
         for (Chunk chunk : chunks) {
             EnergyChunkData data = file.getFromChunkCoords(e.world, chunk.xPosition, chunk.zPosition, true);
-            if (usedData.contains(data)) continue;
+            if (!usedData.add(data)) continue;
 
-            data.onUpdate(e.world, e.world.rand);
+            data.onUpdate(chunk, e.world.rand);
 
             for (int a = 0; a < 4; a++) {
                 data.onAdjacentInteract(
@@ -56,8 +58,6 @@ public final class EnergyEvents {
                                 chunk.zPosition + Direction.offsetZ[a] * EnergySavefile.sectionSize,
                                 true));
             }
-
-            usedData.add(data);
         }
 
         updateTimer = 0;
