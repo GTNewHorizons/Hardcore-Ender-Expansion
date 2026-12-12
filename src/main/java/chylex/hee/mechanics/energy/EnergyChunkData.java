@@ -2,8 +2,9 @@ package chylex.hee.mechanics.energy;
 
 import java.util.Random;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 
 import chylex.hee.init.BlockList;
 import chylex.hee.system.util.BlockPosM;
@@ -31,7 +32,7 @@ public class EnergyChunkData {
         energyLevel = maxEnergyLevel - maxEnergyLevel * rand.nextFloat() * rand.nextFloat();
     }
 
-    public void onUpdate(World world, Random rand) {
+    public void onUpdate(Chunk chunk, Random rand) {
         if ((regenTimer == 0 || --regenTimer == 0) && energyLevel < maxEnergyLevel) {
             if ((energyLevel += Math.min(0.025F, Math.sqrt(maxEnergyLevel) * 0.007F)) > maxEnergyLevel)
                 energyLevel = maxEnergyLevel;
@@ -47,10 +48,17 @@ public class EnergyChunkData {
             energyLevel -= release;
             releaseTimer = (byte) (4 + rand.nextInt(7));
 
-            BlockPosM.tmp(x + rand.nextInt(16), 8 + rand.nextInt(116), z + rand.nextInt(16)).setBlockOnlyLoaded(
-                    world,
-                    BlockList.corrupted_energy_low,
-                    MathUtil.clamp(MathUtil.floor(1F + release * 12F), 2, 8));
+            int localX = rand.nextInt(16);
+            int blockY = 8 + rand.nextInt(116);
+            int localZ = rand.nextInt(16);
+            if (chunk.getBlock(localX, blockY, localZ) == Blocks.air) {
+                int blockX = (chunk.xPosition << 4) + localX;
+                int blockZ = (chunk.zPosition << 4) + localZ;
+                BlockPosM.tmp(blockX, blockY, blockZ).setBlockOnlyLoaded(
+                        chunk.worldObj,
+                        BlockList.corrupted_energy_low,
+                        MathUtil.clamp(MathUtil.floor(1F + release * 12F), 2, 8));
+            }
         }
     }
 
