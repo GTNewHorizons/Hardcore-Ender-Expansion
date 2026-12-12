@@ -203,9 +203,9 @@ public class BlockPosM {
     }
 
     public boolean setBlockOnlyLoaded(World world, Block block, int metadata) {
-        // Neighbor notifications can cross a chunk boundary.
         if (!world.doChunksNearChunkExist(x, y, z, 1)) return false;
-        return world.setBlock(x, y, z, block, metadata, 3);
+        // Neighbor callbacks can load chunks beyond the checked area.
+        return world.setBlock(x, y, z, block, metadata, 2);
     }
 
     public boolean setBlock(World world, Block block, int metadata, int flags) {

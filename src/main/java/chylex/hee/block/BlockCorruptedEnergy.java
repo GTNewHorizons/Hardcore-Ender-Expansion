@@ -66,7 +66,7 @@ public class BlockCorruptedEnergy extends Block {
 
         int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-        // Energy can jump two blocks and notify neighbors one block farther.
+        // Sync clients without triggering neighbor callbacks that can load distant chunks.
         if (meta > 1 && world.doChunksNearChunkExist(x, y, z, 3)) {
             BlockPosM tmpPos = BlockPosM.tmp();
 
@@ -74,24 +74,22 @@ public class BlockCorruptedEnergy extends Block {
                 if (rand.nextInt(3) == 0) {
                     Block block = tmpPos.set(x + offsetX[a], y + offsetY[a], z + offsetZ[a]).getBlock(world);
 
-                    if (block.getMaterial() == Material.air) tmpPos.setBlock(world, this, meta - 1);
+                    if (block.getMaterial() == Material.air) tmpPos.setBlock(world, this, meta - 1, 2);
                     else if (!block.isOpaqueCube()
                             && tmpPos.set(x + offsetX[a] * 2, y + offsetY[a] * 2, z + offsetZ[a] * 2).getMaterial(world)
                                     == Material.air) {
-                                        tmpPos.setBlock(world, this, meta - 1, 3);
+                                        tmpPos.setBlock(world, this, meta - 1, 2);
                                     }
                 }
             }
         }
 
         if (world.rand.nextInt(7) <= 3 || world.rand.nextBoolean()) {
-            // Still decay at unloaded borders, but only notify clients there.
-            int flags = world.doChunksNearChunkExist(x, y, z, 1) ? 3 : 2;
             if (meta == 1) {
-                if (isHighLevel) world.setBlock(x, y, z, BlockList.corrupted_energy_low, 15, flags);
-                else world.setBlock(x, y, z, Blocks.air, 0, flags);
+                if (isHighLevel) world.setBlock(x, y, z, BlockList.corrupted_energy_low, 15, 2);
+                else world.setBlock(x, y, z, Blocks.air, 0, 2);
                 return;
-            } else world.setBlockMetadataWithNotify(x, y, z, meta - 1, flags);
+            } else world.setBlockMetadataWithNotify(x, y, z, meta - 1, 2);
         }
 
         world.scheduleBlockUpdate(x, y, z, this, tickRate(world));
