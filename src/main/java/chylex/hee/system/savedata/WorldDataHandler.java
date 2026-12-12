@@ -16,6 +16,7 @@ import net.minecraftforge.event.world.WorldEvent;
 
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
+import chylex.hee.system.savedata.types.EnergySavefile;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 public final class WorldDataHandler {
@@ -62,7 +63,7 @@ public final class WorldDataHandler {
     }
 
     public static void forceSave() {
-        instance.saveModified();
+        instance.saveModified(true);
     }
 
     private final Map<Class<? extends WorldSavefile>, WorldSavefile> cache = new IdentityHashMap<>();
@@ -94,13 +95,20 @@ public final class WorldDataHandler {
 
     @SubscribeEvent
     public void onWorldSave(WorldEvent.Save e) {
-        saveModified();
+        if (e.world.isRemote) return;
+        int dimension = e.world.provider.dimensionId;
+        if (dimension != 0 && dimension != 1) return;
+
+        // The End can dirty the energy map again between staggered dimension saves.
+        saveModified(dimension == 1);
     }
 
-    private void saveModified() {
+    private void saveModified(boolean saveEnergy) {
         if (worldSaveDir == null) return;
 
         for (WorldSavefile savefile : cache.values()) {
+            if (!saveEnergy && savefile instanceof EnergySavefile) continue;
+
             if (savefile.wasModified()) {
                 NBTTagCompound nbt = new NBTTagCompound();
                 savefile.saveToNBT(nbt);

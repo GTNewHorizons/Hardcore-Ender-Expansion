@@ -2,7 +2,7 @@ package chylex.hee.mechanics.energy;
 
 import java.util.Random;
 
-import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 
 public class EnergyChunkDataOverworld extends EnergyChunkData {
 
@@ -11,7 +11,7 @@ public class EnergyChunkDataOverworld extends EnergyChunkData {
     }
 
     @Override
-    public void onUpdate(World world, Random rand) {}
+    public void onUpdate(Chunk chunk, Random rand) {}
 
     @Override
     public void onAdjacentInteract(Random rand, EnergyChunkData data) {}
