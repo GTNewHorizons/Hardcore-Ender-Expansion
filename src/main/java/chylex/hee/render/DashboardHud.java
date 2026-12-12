@@ -1,5 +1,7 @@
 package chylex.hee.render;
 
+import java.util.function.ToIntFunction;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
@@ -39,6 +41,9 @@ final class DashboardHud {
             "hardcoreenderexpansion:energy_cluster",
             DashboardHud::getClusterBounds);
 
+    private static int shownNoteWidth;
+    private static String[] shownClusterLines;
+
     private DashboardHud() {}
 
     static void register() {
@@ -60,11 +65,13 @@ final class DashboardHud {
 
     /** False means the player hid the notes, so skip drawing them and do not call {@link #end()}. */
     static boolean beginNotifications() {
+        shownNoteWidth = measureInNoteFont(OverlayManager::getWidestNote);
         return HudRegistry.beginRender(NOTIFICATIONS);
     }
 
     /** False means the player hid the cluster info, so skip drawing it and do not call {@link #end()}. */
     static boolean beginEnergyCluster() {
+        shownClusterLines = OverlayManager.getLookedAtClusterLines();
         return HudRegistry.beginRender(ENERGY_CLUSTER);
     }
 
@@ -88,26 +95,29 @@ final class DashboardHud {
         return new HudBounds(left, top, right - left, bottom - top);
     }
 
-    /** The widest note on screen, or the sample while there are none, in the small font before the note scale. */
+    /** The widest note drawn while they show, otherwise the sample, in the small font before the note scale. */
     private static int getNoteWidth() {
+        return NOTIFICATIONS.isCurrentlyShowing() && shownNoteWidth > 0 ? shownNoteWidth
+                : measureInNoteFont(font -> font.getStringWidth(getSampleNote()));
+    }
+
+    /** Measured in the small font the notes are drawn in. */
+    private static int measureInNoteFont(ToIntFunction<FontRenderer> measure) {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
         boolean prevUnicode = font.getUnicodeFlag();
         font.setUnicodeFlag(true);
         try {
-            int width = OverlayManager.getWidestNote(font);
-            return width != 0 ? width : font.getStringWidth(getSampleNote());
+            return measure.applyAsInt(font);
         } finally {
             font.setUnicodeFlag(prevUnicode);
         }
     }
 
-    /** Centered like the lines, as wide as the widest one: the cluster looked at, or the sample while none is. */
+    /** Centered like the lines, as wide as the widest one: the real cluster while it shows, otherwise the sample. */
     private static HudBounds getClusterBounds(int screenWidth, int screenHeight) {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
-        String[] lines = OverlayManager.getLookedAtClusterLines();
-        if (lines == null) {
-            lines = OverlayManager.getClusterLines(SAMPLE_ENERGY, SAMPLE_MAX_ENERGY, EnergyClusterHealth.HEALTHY);
-        }
+        String[] lines = ENERGY_CLUSTER.isCurrentlyShowing() && shownClusterLines != null ? shownClusterLines
+                : OverlayManager.getClusterLines(SAMPLE_ENERGY, SAMPLE_MAX_ENERGY, EnergyClusterHealth.HEALTHY);
         int width = 0;
         for (String line : lines) {
             width = Math.max(width, font.getStringWidth(line));
@@ -117,7 +127,7 @@ final class DashboardHud {
         return new HudBounds(
                 centerX - (width >> 1),
                 top,
-                width,
+                width + 1,
                 CLUSTER_FIRST_LINE - CLUSTER_LAST_LINE + font.FONT_HEIGHT);
     }
 
