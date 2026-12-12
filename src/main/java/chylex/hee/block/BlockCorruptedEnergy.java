@@ -9,6 +9,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
@@ -65,7 +66,8 @@ public class BlockCorruptedEnergy extends Block {
 
         int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-        if (meta > 1) {
+        // Energy can jump two blocks and notify neighbors one block farther.
+        if (meta > 1 && world.doChunksNearChunkExist(x, y, z, 3)) {
             BlockPosM tmpPos = BlockPosM.tmp();
 
             for (int a = 0; a < 6; a++) {
@@ -83,11 +85,13 @@ public class BlockCorruptedEnergy extends Block {
         }
 
         if (world.rand.nextInt(7) <= 3 || world.rand.nextBoolean()) {
+            // Still decay at unloaded borders, but only notify clients there.
+            int flags = world.doChunksNearChunkExist(x, y, z, 1) ? 3 : 2;
             if (meta == 1) {
-                if (isHighLevel) BlockPosM.tmp(x, y, z).setBlock(world, BlockList.corrupted_energy_low, 15);
-                else BlockPosM.tmp(x, y, z).setAir(world);
+                if (isHighLevel) world.setBlock(x, y, z, BlockList.corrupted_energy_low, 15, flags);
+                else world.setBlock(x, y, z, Blocks.air, 0, flags);
                 return;
-            } else BlockPosM.tmp(x, y, z).setMetadata(world, meta - 1);
+            } else world.setBlockMetadataWithNotify(x, y, z, meta - 1, flags);
         }
 
         world.scheduleBlockUpdate(x, y, z, this, tickRate(world));
