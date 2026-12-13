@@ -444,6 +444,17 @@ public final class CharmEvents {
                     float lastDamage = ReflectionUtils.getFieldValue(e.entityLiving, "lastDamage");
                     ItemStack heldItem = sourcePlayer.getHeldItem();
 
+                    boolean isArrow = e.source.getSourceOfDamage() instanceof EntityArrow;
+                    EntityArrow arrow = isArrow ? (EntityArrow) e.source.getSourceOfDamage() : null;
+
+                    // Force damage type to "generic" (original behavior)
+                    DamageSource slaughterDmgSrc = isArrow
+                            ? new EntityDamageSourceIndirect("generic", arrow, sourcePlayer)
+                            : new EntityDamageSource("generic", sourcePlayer);
+                    slaughterDmgSrc.setDamageBypassesArmor(); // original behavior
+                    // Some enchant checks whether an indirect source is a projectile
+                    if (isArrow) slaughterDmgSrc.setProjectile();
+
                     for (int a = 0; a < impactRad.length; a++) {
                         List<EntityLivingBase> entities = e.entity.worldObj.getEntitiesWithinAABB(
                                 EntityLivingBase.class,
@@ -456,71 +467,59 @@ public final class CharmEvents {
                                 continue;
                             }
 
-                            if (entity.getDistanceToEntity(e.entity) <= impactRad[a]) {
-                                boolean isArrow = e.source.getSourceOfDamage() instanceof EntityArrow;
-                                EntityArrow arrow = isArrow ? (EntityArrow) e.source.getSourceOfDamage() : null;
+                            if (entity.getDistanceToEntity(e.entity) <= impactRad[a]
+                                    && entity.attackEntityFrom(slaughterDmgSrc, impactAmt[a] * lastDamage)) {
+                                if (isArrow) {
+                                    // Flame
+                                    if (arrow.isBurning()) entity.setFire(5); // Vanilla duration (s)
 
-                                // Force damage type to "generic" (original behavior)
-                                DamageSource slaughterDmgSrc = isArrow
-                                        ? new EntityDamageSourceIndirect("generic", arrow, sourcePlayer)
-                                        : new EntityDamageSource("generic", sourcePlayer);
-                                slaughterDmgSrc.setDamageBypassesArmor(); // original behavior
-                                // Some enchant checks whether an indirect source is a projectile
-                                if (isArrow) slaughterDmgSrc.setProjectile();
+                                    // Punch
+                                    int punch = ReflectionUtils.getFieldValue(arrow, "knockbackStrength");
+                                    if (punch > 0) {
+                                        entity.addVelocity(
+                                                -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * punch
+                                                        * 0.5F,
+                                                0.1D,
+                                                MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * punch
+                                                        * 0.5F);
+                                    }
+                                } else {
+                                    // Fire aspect
+                                    int fireAspect = EnchantmentHelper.getFireAspectModifier(sourcePlayer);
+                                    if (fireAspect > 0) entity.setFire(fireAspect * 4); // Vanilla duration (s)
 
-                                if (entity.attackEntityFrom(slaughterDmgSrc, impactAmt[a] * lastDamage)) {
-                                    if (isArrow) {
-                                        // Flame
-                                        if (arrow.isBurning()) entity.setFire(5); // Vanilla duration (s)
-
-                                        // Punch
-                                        int punch = ReflectionUtils.getFieldValue(arrow, "knockbackStrength");
-                                        if (punch > 0) {
-                                            entity.addVelocity(
-                                                    -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
-                                                            * punch
-                                                            * 0.5F,
-                                                    0.1D,
-                                                    MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
-                                                            * punch
-                                                            * 0.5F);
-                                        }
-                                    } else {
-                                        // Fire aspect
-                                        int fireAspect = EnchantmentHelper.getFireAspectModifier(sourcePlayer);
-                                        if (fireAspect > 0) entity.setFire(fireAspect * 4); // Vanilla duration (s)
-
-                                        // Knockback
-                                        int knockback = EnchantmentHelper.getKnockbackModifier(sourcePlayer, entity);
-                                        if (knockback > 0) {
-                                            entity.addVelocity(
-                                                    -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
-                                                            * knockback
-                                                            * 0.5F,
-                                                    0.1D,
-                                                    MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
-                                                            * knockback
-                                                            * 0.5F);
-                                        }
-
-                                        // Trigger (possibly modded) held item's on-hit effects & enchantments
-                                        if (heldItem != null && !heldItem.getItem()
-                                                .onLeftClickEntity(heldItem, sourcePlayer, entity)) {
-                                            heldItem.getItem().hitEntity(heldItem, entity, sourcePlayer);
-                                        }
+                                    // Knockback
+                                    int knockback = EnchantmentHelper.getKnockbackModifier(sourcePlayer, entity);
+                                    if (knockback > 0) {
+                                        entity.addVelocity(
+                                                -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * knockback
+                                                        * 0.5F,
+                                                0.1D,
+                                                MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * knockback
+                                                        * 0.5F);
                                     }
 
-                                    // applyThornEnchantments + possibly other modded onUserHurt hooks
-                                    EnchantmentHelper.func_151384_a(entity, sourcePlayer);
-                                    // applyArthropodEnchantments + possibly other modded onEntityDamaged hooks
-                                    EnchantmentHelper.func_151385_b(sourcePlayer, entity);
+                                    // Trigger (possibly modded) held item's on-hit effects & enchantments
+                                    if (heldItem != null
+                                            && !heldItem.getItem().onLeftClickEntity(heldItem, sourcePlayer, entity)) {
+                                        heldItem.getItem().hitEntity(heldItem, entity, sourcePlayer);
+                                    }
                                 }
 
-                                PacketPipeline.sendToAllAround(
-                                        e.entity,
-                                        64D,
-                                        new C22EffectLine(FXType.Line.CHARM_SLAUGHTER_IMPACT, entity, e.entity));
+                                // applyThornEnchantments + possibly other modded onUserHurt hooks
+                                EnchantmentHelper.func_151384_a(entity, sourcePlayer);
+                                // applyArthropodEnchantments + possibly other modded onEntityDamaged hooks
+                                EnchantmentHelper.func_151385_b(sourcePlayer, entity);
                             }
+
+                            PacketPipeline.sendToAllAround(
+                                    e.entity,
+                                    64D,
+                                    new C22EffectLine(FXType.Line.CHARM_SLAUGHTER_IMPACT, entity, e.entity));
                         }
                     }
                 } finally {
