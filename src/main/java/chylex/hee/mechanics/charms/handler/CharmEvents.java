@@ -4,6 +4,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -13,6 +14,7 @@ import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
@@ -20,6 +22,8 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EntityDamageSource;
+import net.minecraft.util.EntityDamageSourceIndirect;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -433,32 +437,100 @@ public final class CharmEvents {
             // SLAUGHTER_IMPACT
             float[] impactRad = getProp(sourcePlayer, "impactrad");
 
-            if (impactRad.length > 0) {
-                float[] impactAmt = getProp(sourcePlayer, "impactamt");
-                float lastDamage = ReflectionUtils.getFieldValue(e.entityLiving, "lastDamage");
+            if (impactRad.length > 0 && !Boolean.TRUE.equals(processingSlaughter.get())) {
+                processingSlaughter.set(true);
+                try {
+                    float[] impactAmt = getProp(sourcePlayer, "impactamt");
+                    float lastDamage = ReflectionUtils.getFieldValue(e.entityLiving, "lastDamage");
+                    ItemStack heldItem = sourcePlayer.getHeldItem();
 
-                for (int a = 0; a < impactRad.length; a++) {
-                    List<EntityLivingBase> entities = e.entity.worldObj.getEntitiesWithinAABB(
-                            EntityLivingBase.class,
-                            e.entity.boundingBox.expand(impactRad[a], impactRad[a], impactRad[a]));
+                    boolean isArrow = e.source.getSourceOfDamage() instanceof EntityArrow;
+                    EntityArrow arrow = isArrow ? (EntityArrow) e.source.getSourceOfDamage() : null;
 
-                    for (EntityLivingBase entity : entities) {
-                        if (entity == sourcePlayer || entity == e.entity
-                                || (entity instanceof EntityPlayer
-                                        && !sourcePlayer.canAttackPlayer((EntityPlayer) entity)))
-                            continue;
-                        if (entity.getDistanceToEntity(e.entity) <= impactRad[a]) {
-                            entity.attackEntityFrom(DamageSource.generic, impactAmt[a] * lastDamage);
+                    // Force damage type to "generic" (original behavior)
+                    DamageSource slaughterDmgSrc = isArrow
+                            ? new EntityDamageSourceIndirect("generic", arrow, sourcePlayer)
+                            : new EntityDamageSource("generic", sourcePlayer);
+                    slaughterDmgSrc.setDamageBypassesArmor(); // original behavior
+                    // Some enchant checks whether an indirect source is a projectile
+                    if (isArrow) slaughterDmgSrc.setProjectile();
+
+                    for (int a = 0; a < impactRad.length; a++) {
+                        List<EntityLivingBase> entities = e.entity.worldObj.getEntitiesWithinAABB(
+                                EntityLivingBase.class,
+                                e.entity.boundingBox.expand(impactRad[a], impactRad[a], impactRad[a]));
+
+                        for (EntityLivingBase entity : entities) {
+                            if (entity == sourcePlayer || entity == e.entity
+                                    || (entity instanceof EntityPlayer
+                                            && !sourcePlayer.canAttackPlayer((EntityPlayer) entity))) {
+                                continue;
+                            }
+
+                            if (entity.getDistanceToEntity(e.entity) <= impactRad[a]
+                                    && entity.attackEntityFrom(slaughterDmgSrc, impactAmt[a] * lastDamage)) {
+                                if (isArrow) {
+                                    // Flame
+                                    if (arrow.isBurning()) entity.setFire(5); // Vanilla duration (s)
+
+                                    // Punch
+                                    int punch = ReflectionUtils.getFieldValue(arrow, "knockbackStrength");
+                                    if (punch > 0) {
+                                        entity.addVelocity(
+                                                -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * punch
+                                                        * 0.5F,
+                                                0.1D,
+                                                MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * punch
+                                                        * 0.5F);
+                                    }
+                                } else {
+                                    // Fire aspect
+                                    int fireAspect = EnchantmentHelper.getFireAspectModifier(sourcePlayer);
+                                    if (fireAspect > 0) entity.setFire(fireAspect * 4); // Vanilla duration (s)
+
+                                    // Knockback
+                                    int knockback = EnchantmentHelper.getKnockbackModifier(sourcePlayer, entity);
+                                    if (knockback > 0) {
+                                        entity.addVelocity(
+                                                -MathHelper.sin(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * knockback
+                                                        * 0.5F,
+                                                0.1D,
+                                                MathHelper.cos(sourcePlayer.rotationYaw * (float) Math.PI / 180.0F)
+                                                        * knockback
+                                                        * 0.5F);
+                                    }
+
+                                    // Trigger (possibly modded) held item's on-hit effects & enchantments
+                                    if (heldItem != null
+                                            && !heldItem.getItem().onLeftClickEntity(heldItem, sourcePlayer, entity)) {
+                                        heldItem.getItem().hitEntity(heldItem, entity, sourcePlayer);
+                                    }
+                                }
+
+                                // applyThornEnchantments + possibly other modded onUserHurt hooks
+                                EnchantmentHelper.func_151384_a(entity, sourcePlayer);
+                                // applyArthropodEnchantments + possibly other modded onEntityDamaged hooks
+                                EnchantmentHelper.func_151385_b(sourcePlayer, entity);
+                            }
+
                             PacketPipeline.sendToAllAround(
                                     e.entity,
                                     64D,
                                     new C22EffectLine(FXType.Line.CHARM_SLAUGHTER_IMPACT, entity, e.entity));
                         }
                     }
+                } finally {
+                    processingSlaughter.remove();
                 }
             }
         }
     }
+
+    // Prevent infinite loop between entities in the range of a slaughter impact
+    private static final ThreadLocal<Boolean> processingSlaughter = new ThreadLocal<>();
 
     /**
      * BASIC_MAGIC, EQUALITY It is not called on client side, check not needed.
