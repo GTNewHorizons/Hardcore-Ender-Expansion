@@ -44,7 +44,7 @@ public class EntityBlockFallingObsidian extends EntityFallingBlock {
         motionZ *= 0.9D;
         BlockPosM tmpPos = BlockPosM.tmp(this);
 
-        if (field_145812_b == 1 && tmpPos.getBlock(worldObj) == func_145805_f()) { // OBFUSCATED get block
+        if (!worldObj.isRemote && field_145812_b == 1 && tmpPos.getBlock(worldObj) == func_145805_f()) {
             tmpPos.setAir(worldObj);
         }
 
@@ -53,7 +53,8 @@ public class EntityBlockFallingObsidian extends EntityFallingBlock {
             motionZ *= 0.7D;
             motionY *= -0.5D;
 
-            if (field_145812_b > 5 && tmpPos.getBlock(worldObj) != Blocks.piston_extension
+            if (!worldObj.isRemote && field_145812_b > 5
+                    && tmpPos.getBlock(worldObj) != Blocks.piston_extension
                     && worldObj.getEntitiesWithinAABB(EntityBossDragon.class, boundingBox.expand(1, 1, 1)).isEmpty()) {
                 tmpPos.set(this);
                 Block atPos = tmpPos.getBlock(worldObj);
@@ -62,7 +63,7 @@ public class EntityBlockFallingObsidian extends EntityFallingBlock {
                 if (atPos.getMaterial() == Material.air
                         || atPos.isReplaceable(worldObj, tmpPos.x, tmpPos.y, tmpPos.z)) {
                     if (tmpPos.setBlock(worldObj, func_145805_f())) setDead();
-                } else if (!worldObj.isRemote) {
+                } else {
                     dropItem(Item.getItemFromBlock(Blocks.obsidian), 1);
                     setDead();
                 }
@@ -78,7 +79,7 @@ public class EntityBlockFallingObsidian extends EntityFallingBlock {
     protected void fall(float distance) {
         int i = MathHelper.ceiling_float_int(distance - 1F);
 
-        if (i > 0) {
+        if (!worldObj.isRemote && i > 0) {
             for (Entity entity : (List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(this, boundingBox)) {
                 entity.attackEntityFrom(DamageSource.fallingBlock, Math.min(MathHelper.floor_float(i * 5F), 60));
             }
