@@ -9,6 +9,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
@@ -65,18 +66,19 @@ public class BlockCorruptedEnergy extends Block {
 
         int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-        if (meta > 1) {
+        // Sync clients without triggering neighbor callbacks that can load distant chunks.
+        if (meta > 1 && world.doChunksNearChunkExist(x, y, z, 3)) {
             BlockPosM tmpPos = BlockPosM.tmp();
 
             for (int a = 0; a < 6; a++) {
                 if (rand.nextInt(3) == 0) {
                     Block block = tmpPos.set(x + offsetX[a], y + offsetY[a], z + offsetZ[a]).getBlock(world);
 
-                    if (block.getMaterial() == Material.air) tmpPos.setBlock(world, this, meta - 1);
+                    if (block.getMaterial() == Material.air) tmpPos.setBlock(world, this, meta - 1, 2);
                     else if (!block.isOpaqueCube()
                             && tmpPos.set(x + offsetX[a] * 2, y + offsetY[a] * 2, z + offsetZ[a] * 2).getMaterial(world)
                                     == Material.air) {
-                                        tmpPos.setBlock(world, this, meta - 1, 3);
+                                        tmpPos.setBlock(world, this, meta - 1, 2);
                                     }
                 }
             }
@@ -84,10 +86,10 @@ public class BlockCorruptedEnergy extends Block {
 
         if (world.rand.nextInt(7) <= 3 || world.rand.nextBoolean()) {
             if (meta == 1) {
-                if (isHighLevel) BlockPosM.tmp(x, y, z).setBlock(world, BlockList.corrupted_energy_low, 15);
-                else BlockPosM.tmp(x, y, z).setAir(world);
+                if (isHighLevel) world.setBlock(x, y, z, BlockList.corrupted_energy_low, 15, 2);
+                else world.setBlock(x, y, z, Blocks.air, 0, 2);
                 return;
-            } else BlockPosM.tmp(x, y, z).setMetadata(world, meta - 1);
+            } else world.setBlockMetadataWithNotify(x, y, z, meta - 1, 2);
         }
 
         world.scheduleBlockUpdate(x, y, z, this, tickRate(world));
