@@ -42,6 +42,7 @@ public class ReflectionUtils {
         obfFieldNames.put("xSize", "field_146999_f");
         obfFieldNames.put("ySize", "field_147000_g");
         obfFieldNames.put("mapSoundPositions", "field_147593_P");
+        obfFieldNames.put("knockbackStrength", "field_70256_ap");
     }
 
     public static boolean checkObfuscated() {
