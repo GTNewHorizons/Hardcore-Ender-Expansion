@@ -39,8 +39,6 @@ import chylex.hee.system.integration.ModIntegrationManager;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
 import chylex.hee.system.savedata.WorldDataHandler;
-import chylex.hee.system.test.UnitTester;
-import chylex.hee.system.test.data.RunTime;
 import chylex.hee.world.DimensionOverride;
 import chylex.hee.world.loot.WorldLoot;
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -98,7 +96,6 @@ public class HardcoreEnderExpansion {
 
         ReflectionPublicizer.load();
         Log.initializeDebug();
-        UnitTester.load();
 
         // CONFIGURATION LOAD
 
@@ -156,8 +153,6 @@ public class HardcoreEnderExpansion {
         proxy.registerRenderers();
         notifications.register();
 
-        UnitTester.trigger(RunTime.PREINIT);
-
         Stopwatch.finish("PreInitEvent");
     }
 
@@ -169,8 +164,6 @@ public class HardcoreEnderExpansion {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, GuiHandler.instance);
         RecipeList.addRecipes();
         WorldLoot.registerWorldLoot();
-
-        UnitTester.trigger(RunTime.INIT);
 
         Stopwatch.finish("InitEvent");
     }
@@ -186,8 +179,6 @@ public class HardcoreEnderExpansion {
         ModIntegrationManager.postInit();
         DimensionOverride.postInit();
 
-        UnitTester.trigger(RunTime.POSTINIT);
-
         Stopwatch.finish("PostInitEvent");
     }
 
@@ -199,8 +190,6 @@ public class HardcoreEnderExpansion {
             DimensionOverride.verifyIntegrity();
             HeeIMC.runLoadComplete();
 
-            UnitTester.trigger(RunTime.LOADCOMPLETE);
-            UnitTester.finalizeEventTests();
         } catch (Throwable t) {
             FMLCommonHandler.instance().raiseException(t, "Critical error handling post-load data.", true);
         }

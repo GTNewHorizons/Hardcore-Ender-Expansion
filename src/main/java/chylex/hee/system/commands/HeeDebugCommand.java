@@ -19,8 +19,6 @@ import chylex.hee.HardcoreEnderExpansion;
 import chylex.hee.entity.boss.EntityBossDragon;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
-import chylex.hee.system.test.UnitTester;
-import chylex.hee.system.test.data.RunTime;
 
 public class HeeDebugCommand extends BaseCommand {
 
@@ -49,8 +47,7 @@ public class HeeDebugCommand extends BaseCommand {
                     + "/heedebug speedup\n"
                     + "/heedebug noweather\n"
                     + "/heedebug stopwatch\n"
-                    + "/heedebug test <testid>\n"
-                    + "/heedebug unit [trigger]").split("\n")) {
+                    + "/heedebug test <testid>").split("\n")) {
                 sendMessage(sender, s);
             }
 
@@ -145,12 +142,7 @@ public class HeeDebugCommand extends BaseCommand {
             }
 
             return;
-        } else if (args[0].equalsIgnoreCase("unit") && sender instanceof EntityPlayer) {
-            StringBuilder build = new StringBuilder();
-            for (int a = 1; a < args.length; a++) build.append(args[a]).append(' ');
 
-            UnitTester
-                    .trigger(RunTime.INGAME, args.length > 1 ? build.deleteCharAt(build.length() - 1).toString() : "");
         } else if (args[0].equalsIgnoreCase("tmp") && sender instanceof EntityPlayer) {
             // EntityPlayer player = (EntityPlayer)sender;
             // tmp command
