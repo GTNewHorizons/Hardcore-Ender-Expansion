@@ -1,7 +1,11 @@
 package chylex.hee.entity.item;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;

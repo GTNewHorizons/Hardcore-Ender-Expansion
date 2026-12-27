@@ -10,12 +10,22 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
-import net.minecraft.util.*;
+import net.minecraft.util.ChatComponentStyle;
+import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StatCollector;
 
 import chylex.hee.init.BlockList;
 import chylex.hee.init.ItemList;
 import chylex.hee.proxy.ModCommonProxy;
-import chylex.hee.render.entity.*;
+import chylex.hee.render.entity.RenderBossDragon;
+import chylex.hee.render.entity.RenderMobAngryEnderman;
+import chylex.hee.render.entity.RenderMobBabyEnderman;
+import chylex.hee.render.entity.RenderMobEnderman;
+import chylex.hee.render.entity.RenderMobHomelandEnderman;
+import chylex.hee.render.entity.RenderMobInfestedBat;
+import chylex.hee.render.entity.RenderMobParalyzedEnderman;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 

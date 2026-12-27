@@ -7,8 +7,12 @@ import net.minecraft.init.Blocks;
 import chylex.hee.block.BlockCrossedDecoration;
 import chylex.hee.init.BlockList;
 import chylex.hee.world.structure.island.biome.IslandBiomeBase;
-import chylex.hee.world.structure.island.biome.feature.forest.*;
+import chylex.hee.world.structure.island.biome.feature.forest.StructureBush;
+import chylex.hee.world.structure.island.biome.feature.forest.StructureRavagedDungeon;
+import chylex.hee.world.structure.island.biome.feature.forest.StructureRuinBuild;
 import chylex.hee.world.structure.island.biome.feature.forest.StructureRuinBuild.RuinStructureType;
+import chylex.hee.world.structure.island.biome.feature.forest.StructureRuinPillar;
+import chylex.hee.world.structure.island.biome.feature.forest.StructureSpookyTree;
 import chylex.hee.world.structure.island.biome.feature.forest.StructureSpookyTree.TreeType;
 
 public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {

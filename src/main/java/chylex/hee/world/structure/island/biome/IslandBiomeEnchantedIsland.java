@@ -12,7 +12,11 @@ import net.minecraft.world.World;
 
 import chylex.hee.block.BlockEndstoneTerrain;
 import chylex.hee.entity.fx.FXType;
-import chylex.hee.entity.mob.*;
+import chylex.hee.entity.mob.EntityMobBabyEnderman;
+import chylex.hee.entity.mob.EntityMobEnderGuardian;
+import chylex.hee.entity.mob.EntityMobEndermage;
+import chylex.hee.entity.mob.EntityMobEnderman;
+import chylex.hee.entity.mob.EntityMobHomelandEnderman;
 import chylex.hee.mechanics.misc.HomelandEndermen.HomelandRole;
 import chylex.hee.packets.PacketPipeline;
 import chylex.hee.packets.client.C21EffectEntity;

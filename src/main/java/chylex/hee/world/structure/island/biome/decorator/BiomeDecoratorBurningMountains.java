@@ -8,7 +8,12 @@ import chylex.hee.init.BlockList;
 import chylex.hee.system.util.MathUtil;
 import chylex.hee.world.structure.island.biome.IslandBiomeBase;
 import chylex.hee.world.structure.island.biome.IslandBiomeBurningMountains;
-import chylex.hee.world.structure.island.biome.feature.mountains.*;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureCinderPatch;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureDungeonPuzzle;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureIgneousRockOre;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureLavaPool;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureMiningSpot;
+import chylex.hee.world.structure.island.biome.feature.mountains.StructureResourcePit;
 
 public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
 

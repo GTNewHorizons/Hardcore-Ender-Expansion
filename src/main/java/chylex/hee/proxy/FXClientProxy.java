@@ -4,12 +4,25 @@ import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.*;
+import net.minecraft.client.particle.EntityAuraFX;
+import net.minecraft.client.particle.EntityBreakingFX;
+import net.minecraft.client.particle.EntityCritFX;
+import net.minecraft.client.particle.EntityDiggingFX;
+import net.minecraft.client.particle.EntityFX;
+import net.minecraft.client.particle.EntityFlameFX;
+import net.minecraft.client.particle.EntityPortalFX;
+import net.minecraft.client.particle.EntitySmokeFX;
+import net.minecraft.client.particle.EntitySpellParticleFX;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import chylex.hee.entity.fx.*;
+import chylex.hee.entity.fx.EntityAltarOrbFX;
+import chylex.hee.entity.fx.EntityBigPortalFX;
+import chylex.hee.entity.fx.EntityCustomBubbleFX;
+import chylex.hee.entity.fx.EntityEnderGooFX;
+import chylex.hee.entity.fx.EntityEnergyClusterFX;
+import chylex.hee.entity.fx.EntityOrbitingPortalFX;
 import chylex.hee.entity.fx.behavior.ParticleBehaviorMoveTo;
 import chylex.hee.entity.item.EntityItemAltar;
 import chylex.hee.entity.item.EntityItemIgneousRock;

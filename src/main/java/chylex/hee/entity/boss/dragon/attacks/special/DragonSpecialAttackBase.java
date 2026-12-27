@@ -9,7 +9,11 @@ import net.minecraft.entity.player.EntityPlayer;
 import org.apache.commons.lang3.ArrayUtils;
 
 import chylex.hee.entity.boss.EntityBossDragon;
-import chylex.hee.entity.boss.dragon.attacks.special.event.*;
+import chylex.hee.entity.boss.dragon.attacks.special.event.CollisionEvent;
+import chylex.hee.entity.boss.dragon.attacks.special.event.DamageTakenEvent;
+import chylex.hee.entity.boss.dragon.attacks.special.event.MotionUpdateEvent;
+import chylex.hee.entity.boss.dragon.attacks.special.event.TargetPositionSetEvent;
+import chylex.hee.entity.boss.dragon.attacks.special.event.TargetSetEvent;
 import chylex.hee.system.collections.weight.IWeightProvider;
 import gnu.trove.map.hash.TObjectFloatHashMap;
 

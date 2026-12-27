@@ -1,6 +1,11 @@
 package chylex.hee.mechanics.charms;
 
-import static chylex.hee.mechanics.charms.RuneType.*;
+import static chylex.hee.mechanics.charms.RuneType.AGILITY;
+import static chylex.hee.mechanics.charms.RuneType.DEFENSE;
+import static chylex.hee.mechanics.charms.RuneType.MAGIC;
+import static chylex.hee.mechanics.charms.RuneType.POWER;
+import static chylex.hee.mechanics.charms.RuneType.VIGOR;
+import static chylex.hee.mechanics.charms.RuneType.VOID;
 
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;

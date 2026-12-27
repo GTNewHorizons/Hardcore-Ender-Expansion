@@ -1,7 +1,11 @@
 package chylex.hee.mechanics.essence.handler;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map.Entry;
+import java.util.Objects;
+import java.util.SortedSet;
 import java.util.stream.IntStream;
 
 import net.minecraft.block.Block;

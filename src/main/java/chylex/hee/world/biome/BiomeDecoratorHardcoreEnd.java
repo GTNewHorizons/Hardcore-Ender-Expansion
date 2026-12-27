@@ -10,7 +10,12 @@ import chylex.hee.entity.boss.EntityBossDragon;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
 import chylex.hee.system.util.MathUtil;
-import chylex.hee.world.feature.*;
+import chylex.hee.world.feature.WorldGenBlob;
+import chylex.hee.world.feature.WorldGenEndPowderOre;
+import chylex.hee.world.feature.WorldGenEndiumOre;
+import chylex.hee.world.feature.WorldGenEnergyCluster;
+import chylex.hee.world.feature.WorldGenMeteoroid;
+import chylex.hee.world.feature.WorldGenObsidianSpike;
 import chylex.hee.world.util.WorldGenChance;
 
 /*
