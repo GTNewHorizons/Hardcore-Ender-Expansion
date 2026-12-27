@@ -1,6 +1,7 @@
 package chylex.hee.system.integration.handlers;
 
-import static thaumcraft.api.ThaumcraftApi.*;
+import static thaumcraft.api.ThaumcraftApi.registerEntityTag;
+import static thaumcraft.api.ThaumcraftApi.registerObjectTag;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;

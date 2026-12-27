@@ -334,7 +334,6 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
                     break;
             }
 
-            yy -= add;
             return true;
         }
 

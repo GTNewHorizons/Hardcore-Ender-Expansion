@@ -138,7 +138,6 @@ public class ModelEnderDragon extends ModelBase {
         float f11 = updateRotations(
                 dragon.getMovementOffsets(5, partialTicks)[0] - dragon.getMovementOffsets(10, partialTicks)[0]);
         float f12 = updateRotations(dragon.getMovementOffsets(5, partialTicks)[0] + (f11 / 2F));
-        f8 += 2F;
         float f13 = animTime * (float) Math.PI * 2F;
         f8 = 20F;
         float f14 = -12F;

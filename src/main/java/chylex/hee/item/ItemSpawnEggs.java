@@ -231,7 +231,7 @@ public class ItemSpawnEggs extends ItemMonsterPlacer {
         }
 
         public EntityLiving spawnMob(World world, double x, double y, double z, ItemStack is) {
-            EntityLiving e = null;
+            EntityLiving e;
 
             try {
                 e = entityClass.getConstructor(World.class).newInstance(world);

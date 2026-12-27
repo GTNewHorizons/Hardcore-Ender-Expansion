@@ -20,8 +20,6 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class RenderMobBabyEnderman extends AbstractRenderMobEnderman {
 
-    public RenderMobBabyEnderman() {}
-
     @Override
     public void renderEnderman(IEndermanRenderer enderman, double x, double y, double z, float yaw,
             float partialTickTime) {

@@ -23,7 +23,7 @@ public class GuiDiaryBook extends GuiScreenBook {
             "hardcoreenderexpansion:textures/gui/diary_book.png");
 
     private int bookImageWidth = 192;
-    private int bookImageHeight = 192;
+    private int bookImageHeight;
     private NBTTagList bookPages;
     private int bookTotalPages = 1;
     public int currPage;

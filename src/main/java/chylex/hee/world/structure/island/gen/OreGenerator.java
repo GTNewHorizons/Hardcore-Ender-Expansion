@@ -43,7 +43,7 @@ public class OreGenerator {
     }
 
     public void generate(LargeStructureWorld world, Random rand) {
-        int attempt = 0, placed = 0, attemptAm;
+        int attempt, placed, attemptAm;
         BlockPosM loc;
 
         for (OreLocationList list : oreListStardust) {

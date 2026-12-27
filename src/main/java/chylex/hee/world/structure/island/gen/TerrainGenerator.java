@@ -137,10 +137,10 @@ public class TerrainGenerator {
                 double d4 = sizeY / 2D;
 
                 for (int yy = 0; yy < sizeY; ++yy) {
-                    double density = 0D;
+                    double density;
                     double d6 = (yy - d4) * 8D / d2;
 
-                    if (d6 < 0D) d6 *= -1D;
+                    if (d6 < 0D) {}
 
                     double lowestDensity = noiseData2[indexFull] / 512D;
                     double highestDensity = noiseData3[indexFull] / 512D;

@@ -48,7 +48,7 @@ public class ReflectionUtils {
         if (obf != null) {
             return obf;
         }
-        boolean obfuscated = false;
+        boolean obfuscated;
         try {
             obfuscated = !(boolean) ReflectionHelper.findField(CoreModManager.class, "deobfuscatedEnvironment")
                     .get(null);

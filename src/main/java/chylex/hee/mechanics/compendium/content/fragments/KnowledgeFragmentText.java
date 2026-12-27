@@ -135,8 +135,8 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
 
         if (str.indexOf('$') == -1) return parsed = str;
 
-        int index = 0, lastIndex = 0;
-        char type = 0, tmp;
+        int index, lastIndex = 0;
+        char type, tmp;
         StringBuilder build = new StringBuilder(str.length()), tmpBuild = new StringBuilder(16);
 
         while (true) {
@@ -220,7 +220,6 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
                 prevIndex = -1;
 
                 while ((index = lineStr.indexOf(linkColor, ++prevIndex)) != -1) {
-                    prevIndex = index;
 
                     if (multiLine) multiLine = false;
                     else++count;

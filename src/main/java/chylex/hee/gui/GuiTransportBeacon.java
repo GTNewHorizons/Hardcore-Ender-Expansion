@@ -153,7 +153,7 @@ public class GuiTransportBeacon extends GuiScreen implements ITooltipRenderer {
         fontRendererObj
                 .drawString(s, (width >> 1) - (fontRendererObj.getStringWidth(s) >> 1), (height >> 1) - 82, 0x404040);
 
-        String locs = null;
+        String locs;
 
         if (hoverX != Integer.MIN_VALUE && hoverZ != Integer.MIN_VALUE) locs = hoverX + ", " + hoverZ;
         else if (selectedX != centerX && selectedZ != centerZ) locs = selectedX + ", " + selectedZ;

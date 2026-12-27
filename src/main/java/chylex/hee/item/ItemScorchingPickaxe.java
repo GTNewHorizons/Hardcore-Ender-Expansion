@@ -148,7 +148,7 @@ public class ItemScorchingPickaxe extends Item {
                 Random rand = e.world.rand;
 
                 if (drop.getItem() instanceof ItemBlock) {
-                    ItemStack result = null;
+                    ItemStack result;
                     ItemStack smelted = FurnaceRecipes.smelting().getSmeltingResult(drop);
 
                     if (smelted == null) return;

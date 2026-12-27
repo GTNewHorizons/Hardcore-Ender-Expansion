@@ -21,8 +21,6 @@ public abstract class AbstractBiomeInteraction {
     protected Random rand;
     protected int centerX, centerY, centerZ;
 
-    public AbstractBiomeInteraction() {}
-
     public final void init(EntityTechnicalBiomeInteraction entity) {
         this.entity = entity;
         this.world = entity.worldObj;

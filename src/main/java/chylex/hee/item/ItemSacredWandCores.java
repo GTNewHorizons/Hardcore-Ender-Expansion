@@ -3,7 +3,6 @@ package chylex.hee.item;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
 
 import chylex.hee.mechanics.wand.WandCore;
 import chylex.hee.mechanics.wand.WandType;
@@ -19,11 +18,6 @@ public class ItemSacredWandCores extends Item {
     public static WandCore getCoreFromDamage(int damage) {
         damage -= 20;
         return WandCore.values[damage >= 0 && damage < WandCore.values.length ? damage : 0];
-    }
-
-    @Override
-    public IIcon getIconFromDamage(int damage) {
-        return super.getIconFromDamage(damage);
     }
 
     @Override

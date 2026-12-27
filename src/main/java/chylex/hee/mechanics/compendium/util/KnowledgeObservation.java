@@ -48,7 +48,7 @@ public final class KnowledgeObservation {
     }
 
     public void discover(EntityPlayer player) {
-        boolean result = false;
+        boolean result;
 
         switch (type) {
             case 1:
