@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -31,17 +30,6 @@ public class EntityItemInstabilityOrb extends EntityItem {
         }
 
         is.stackSize = 1;
-    }
-
-    @Override
-    public void onUpdate() {
-        /* Yeet */
-        super.onUpdate();
-    }
-
-    private void detonate() {
-        /* Yeet */
-        setDead();
     }
 
     @Override
@@ -82,10 +70,6 @@ public class EntityItemInstabilityOrb extends EntityItem {
         @Override
         public Map func_77277_b() {
             return hurtPlayers;
-        }
-
-        private boolean canDamageEntity(Entity entity) {
-            return !(entity instanceof EntityLiving);
         }
     }
 }
