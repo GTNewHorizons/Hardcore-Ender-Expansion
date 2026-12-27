@@ -21,8 +21,7 @@ import chylex.hee.system.test.data.UnitTest;
 public class EnhancedBrewingTests {
 
     private final List<Pair<Item, PotionEffect>> stages = new ArrayList<>();
-    @SuppressWarnings("unused")
-    private Potion[] potionList; // unused
+
     private Item[] specialIngredients;
     private ItemStack isWater;
     private ItemStack isAwkward;
@@ -33,29 +32,6 @@ public class EnhancedBrewingTests {
     private ItemStack isCustomSpeedT2;
     private ItemStack isCustomSpeedL2;
     private ItemStack isCustomSpeedL3;
-
-    @UnitTest(type = MethodType.PREPARATION, runTime = RunTime.LOADCOMPLETE)
-    public void prepPotions() {
-        potionList = new Potion[] { Potion.heal, Potion.harm, Potion.moveSpeed, Potion.moveSlowdown, Potion.damageBoost,
-                Potion.weakness, Potion.nightVision, Potion.invisibility, Potion.regeneration, Potion.poison,
-                Potion.fireResistance, Potion.waterBreathing };
-
-        specialIngredients = new Item[] { ItemList.instability_orb, ItemList.ectoplasm, ItemList.silverfish_blood };
-
-        isWater = new ItemStack(Items.potionitem);
-        isAwkward = new ItemStack(Items.potionitem, 1, 16);
-        isVanillaHeal = new ItemStack(Items.potionitem, 1, 8197);
-        isVanillaSpeed = new ItemStack(Items.potionitem, 1, 8194);
-        isCustomHeal = PotionTypes.setCustomPotionEffect(isVanillaHeal.copy(), new PotionEffect(Potion.heal.id, 1, 0));
-        isCustomSpeed = PotionTypes
-                .setCustomPotionEffect(isVanillaSpeed.copy(), new PotionEffect(Potion.moveSpeed.id, 1200, 0)); // 1:00
-        isCustomSpeedT2 = PotionTypes
-                .setCustomPotionEffect(isVanillaSpeed.copy(), new PotionEffect(Potion.moveSpeed.id, 1200, 1)); // 1:00
-        isCustomSpeedL2 = PotionTypes
-                .setCustomPotionEffect(isVanillaSpeed.copy(), new PotionEffect(Potion.moveSpeed.id, 2700, 0)); // 2:15
-        isCustomSpeedL3 = PotionTypes
-                .setCustomPotionEffect(isVanillaSpeed.copy(), new PotionEffect(Potion.moveSpeed.id, 4200, 0)); // 3:30
-    }
 
     @UnitTest(type = MethodType.TEST, runTime = RunTime.LOADCOMPLETE)
     public void testValidation() {

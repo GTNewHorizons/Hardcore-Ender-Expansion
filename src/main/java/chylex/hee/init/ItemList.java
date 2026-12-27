@@ -90,7 +90,6 @@ public final class ItemList {
     public static Item obsidian_rod;
     public static Item auricion;
     public static Item energy_wand_core;
-    // TODO SANCTUARY public static Item sacred_wand_cores;
 
     // FUNCTIONAL ITEMS
 
@@ -110,7 +109,6 @@ public final class ItemList {
     public static Item charm;
     public static Item scorching_pickaxe;
     public static Item energy_wand;
-    // TODO SANCTUARY public static Item sacred_wand;
 
     // WORLD
 
@@ -212,8 +210,6 @@ public final class ItemList {
                 "energy_wand_core",
                 energy_wand_core = new Item().setUnlocalizedName("energyWandCore")
                         .setTextureName("hardcoreenderexpansion:energy_wand_core"));
-        // TODO SANCTUARY register("sacred_wand_cores", sacred_wand_cores = new
-        // ItemSacredWandCores().setUnlocalizedName("sacredWandCores"));
 
         register(
                 "enhanced_brewing_stand",
@@ -282,8 +278,6 @@ public final class ItemList {
                 "energy_wand",
                 energy_wand = new ItemEnergyWand().setMaxStackSize(1).setUnlocalizedName("energyWand")
                         .setTextureName("hardcoreenderexpansion:energy_wand"));
-        // TODO SANCTUARY register("sacred_wand", sacred_wand = new
-        // ItemSacredWand().setMaxStackSize(1).setMaxDamage(860).setNoRepair().setUnlocalizedName("sacredWand").setTextureName("hardcoreenderexpansion:sacred_wand"));
 
         register(
                 "enderman_head",
@@ -352,7 +346,6 @@ public final class ItemList {
                 enderman_head,
                 bucket_ender_goo,
                 knowledge_note,
-                // TODO SANCTUARY sacred_wand,sacred_wand_cores,
                 music_disk,
                 exp_bottle,
                 spawn_eggs);

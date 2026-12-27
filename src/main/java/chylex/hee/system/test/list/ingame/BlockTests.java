@@ -116,7 +116,6 @@ public class BlockTests {
         setMove(BlockList.laboratory_floor);
         for (int a = 0; a < 4; a++) setMove(BlockList.laboratory_stairs, a);
         for (int a = 0; a < 4; a++) setMove(BlockList.laboratory_stairs, 4 + a);
-        // TODO SANCTUARY for(int a = 0; a < BlockSacredStone.metaAmount; a++)setMove(BlockList.sacred_stone,a);
         setMove(BlockList.sphalerite, 0);
         setMove(BlockList.endium_block);
         setMove(BlockList.laboratory_glass);

@@ -17,7 +17,7 @@ public class WorldGenSavefile extends WorldSavefile {
 
         DUNGEON_TOWER(1),
         BIOME_ISLAND(6),
-        INSIDIOUS_SANCTUARY(0 /* ignore collisions */);
+        LEGACY_UNUSED(0);
 
         private final byte rad;
 

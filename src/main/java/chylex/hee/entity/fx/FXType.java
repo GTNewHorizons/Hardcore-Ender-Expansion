@@ -35,7 +35,7 @@ public final class FXType {
         HOMELAND_ENDERMAN_RECRUIT,
         BABY_ENDERMAN_GROW,
         ENDER_GUARDIAN_DASH,
-        SANCTUARY_OVERSEER_SINGLE,
+        UNUSED_11,
         SIMPLE_TELEPORT,
         SIMPLE_TELEPORT_NOSOUND;
 
@@ -52,8 +52,7 @@ public final class FXType {
         ENDERMAN_TELEPORT,
         DUNGEON_PUZZLE_TELEPORT,
         HOMELAND_ENDERMAN_GUARD_CALL,
-        FIRE_FIEND_GOLEM_CALL,
-        SANCTUARY_OVERSEER_FULL;
+        FIRE_FIEND_GOLEM_CALL;
 
         public static FXType.Line[] values = values();
     }
