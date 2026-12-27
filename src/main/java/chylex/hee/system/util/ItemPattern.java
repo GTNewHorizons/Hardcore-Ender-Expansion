@@ -27,7 +27,6 @@ public class ItemPattern {
         this.prefix = prefix;
         this.name = name;
         nameWildcard = name.equals("*");
-        if (!nameWildcard && prefix.isEmpty()) prefix = "minecraft";
         return this;
     }
 

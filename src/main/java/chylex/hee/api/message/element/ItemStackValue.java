@@ -29,7 +29,7 @@ public class ItemStackValue extends PreconditionComposite<ItemStack> {
     });
 
     public static final Pair<String, String> parseItemName(String fullName) {
-        String modid = "minecraft", name = "";
+        String modid = "minecraft", name;
         int colon = fullName.indexOf(':');
 
         if (colon == -1) name = fullName;
@@ -44,8 +44,8 @@ public class ItemStackValue extends PreconditionComposite<ItemStack> {
     }
 
     public static final Item getItemFromString(String input) {
-        Block block = null;
-        Item item = null;
+        Block block;
+        Item item;
         Pair<String, String> name = parseItemName(input);
 
         if ((item = GameRegistry.findItem(name.getLeft(), name.getRight())) != null) return item;

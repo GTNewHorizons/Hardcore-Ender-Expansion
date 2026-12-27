@@ -22,18 +22,7 @@ import net.minecraft.world.World;
 import chylex.hee.entity.boss.EntityBossEnderDemon;
 import chylex.hee.entity.boss.EntityMiniBossEnderEye;
 import chylex.hee.entity.boss.EntityMiniBossFireFiend;
-import chylex.hee.entity.mob.EntityMobAngryEnderman;
-import chylex.hee.entity.mob.EntityMobBabyEnderman;
-import chylex.hee.entity.mob.EntityMobEnderGuardian;
-import chylex.hee.entity.mob.EntityMobEndermage;
-import chylex.hee.entity.mob.EntityMobFireGolem;
-import chylex.hee.entity.mob.EntityMobHauntedMiner;
-import chylex.hee.entity.mob.EntityMobHomelandEnderman;
-import chylex.hee.entity.mob.EntityMobInfestedBat;
-import chylex.hee.entity.mob.EntityMobLouse;
-import chylex.hee.entity.mob.EntityMobParalyzedEnderman;
-import chylex.hee.entity.mob.EntityMobScorchingLens;
-import chylex.hee.entity.mob.EntityMobVampiricBat;
+import chylex.hee.entity.mob.*;
 import chylex.hee.system.util.BlockPosM;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -231,7 +220,7 @@ public class ItemSpawnEggs extends ItemMonsterPlacer {
         }
 
         public EntityLiving spawnMob(World world, double x, double y, double z, ItemStack is) {
-            EntityLiving e = null;
+            EntityLiving e;
 
             try {
                 e = entityClass.getConstructor(World.class).newInstance(world);

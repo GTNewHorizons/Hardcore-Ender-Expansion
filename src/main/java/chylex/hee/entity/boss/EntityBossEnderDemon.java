@@ -52,11 +52,6 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
     }
 
     @Override
-    protected void entityInit() {
-        super.entityInit();
-    }
-
-    @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(400D);

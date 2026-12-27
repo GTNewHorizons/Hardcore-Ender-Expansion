@@ -241,8 +241,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
                 List<BlockPosM> toPersegrit = new ArrayList<>();
 
                 for (int lines = 3 + ((halfWidth * (height - 2)) >> 1) + rand.nextInt(6 + halfWidth * 2 + height),
-                        width = halfWidth * 2 - 2, dir, xx, yy, zz, addX = 0, addY = 0, addZ = 0, a,
-                        b; lines > 0; lines--) {
+                        width = halfWidth * 2 - 2, dir, xx, yy, zz, addX, addY, addZ, a, b; lines > 0; lines--) {
                     dir = rand.nextInt(4);
                     addX = addY = addZ = 0;
 

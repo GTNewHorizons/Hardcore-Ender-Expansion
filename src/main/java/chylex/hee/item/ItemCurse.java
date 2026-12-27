@@ -40,12 +40,12 @@ public class ItemCurse extends Item {
         BlockPosM tmpPos = BlockPosM.tmp(x, y, z);
         Block block = tmpPos.getBlock(world);
 
-        if (block == Blocks.snow_layer && (tmpPos.getMetadata(world) & 7) < 1) side = 1;
-        else if (block != Blocks.vine && block != Blocks.tallgrass
-                && block != Blocks.deadbush
-                && !block.isReplaceable(world, x, y, z)) {
-                    tmpPos.move(side);
-                }
+        if (block == Blocks.snow_layer && (tmpPos.getMetadata(world) & 7) < 1) {} else
+            if (block != Blocks.vine && block != Blocks.tallgrass
+                    && block != Blocks.deadbush
+                    && !block.isReplaceable(world, x, y, z)) {
+                        tmpPos.move(side);
+                    }
 
         if (is.stackSize == 0) return false;
         else {

@@ -51,13 +51,10 @@ public class EntityItemInstabilityOrb extends EntityItem {
 
     public static final class ExplosionOrb extends Explosion {
 
-        private final World worldObj;
-        private final int dist = 16;
         private final Map<EntityPlayer, Vec3> hurtPlayers = new HashMap<>();
 
         public ExplosionOrb(World world, Entity sourceEntity, double x, double y, double z, float power) {
             super(world, sourceEntity, x, y, z, power);
-            this.worldObj = world;
             isSmoking = true;
             isFlaming = false;
         }

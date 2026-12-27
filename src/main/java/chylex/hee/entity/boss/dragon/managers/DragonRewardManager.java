@@ -94,7 +94,7 @@ public class DragonRewardManager {
             finalDiff += MathUtil.floor(difficultyHandicap[a] * ((float) difficultyTimer[a] / (float) total));
         }
 
-        return finalDifficulty = finalDiff -= Math.ceil(extraHandicap);
+        return finalDifficulty = (int) (finalDiff - Math.ceil(extraHandicap));
     }
 
     public void spawnEssence(World world, int x, int z) {

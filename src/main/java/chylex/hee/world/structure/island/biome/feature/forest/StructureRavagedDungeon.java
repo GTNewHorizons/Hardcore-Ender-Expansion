@@ -9,12 +9,7 @@ import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
 import chylex.hee.world.structure.island.ComponentIsland;
 import chylex.hee.world.structure.island.biome.feature.AbstractIslandStructure;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.DungeonDir;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.DungeonElement;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.DungeonElementList;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.DungeonElementType;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.RavagedDungeonGenerator;
-import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.RavagedDungeonPlacer;
+import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.*;
 
 public class StructureRavagedDungeon extends AbstractIslandStructure {
 

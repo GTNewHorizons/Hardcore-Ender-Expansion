@@ -860,7 +860,7 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                                 zz = z - 6 + 9 * b + rand.nextInt(4);
 
                                 if (world.getBlock(xx, y + 1, zz) == Blocks.dirt) {
-                                    Block plantBlock = Blocks.air;
+                                    Block plantBlock;
                                     int plantMeta = 0;
 
                                     switch (rand.nextInt(11)) {

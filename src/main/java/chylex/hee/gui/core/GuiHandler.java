@@ -3,31 +3,10 @@ package chylex.hee.gui.core;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
-import chylex.hee.gui.ContainerAccumulationTable;
-import chylex.hee.gui.ContainerCharmPouch;
-import chylex.hee.gui.ContainerDecompositionTable;
-import chylex.hee.gui.ContainerEndPowderEnhancements;
-import chylex.hee.gui.ContainerEnhancedBrewingStand;
-import chylex.hee.gui.ContainerExperienceTable;
-import chylex.hee.gui.ContainerExtractionTable;
-import chylex.hee.gui.ContainerVoidChest;
-import chylex.hee.gui.GuiAccumulationTable;
-import chylex.hee.gui.GuiCharmPouch;
-import chylex.hee.gui.GuiDecompositionTable;
-import chylex.hee.gui.GuiEndPowderEnhancements;
-import chylex.hee.gui.GuiEnhancedBrewingStand;
-import chylex.hee.gui.GuiExperienceTable;
-import chylex.hee.gui.GuiExtractionTable;
-import chylex.hee.gui.GuiTransportBeacon;
-import chylex.hee.gui.GuiVoidChest;
+import chylex.hee.gui.*;
 import chylex.hee.mechanics.enhancements.IEnhanceableTile;
 import chylex.hee.mechanics.voidchest.PlayerVoidChest;
-import chylex.hee.tileentity.TileEntityAccumulationTable;
-import chylex.hee.tileentity.TileEntityDecompositionTable;
-import chylex.hee.tileentity.TileEntityEnhancedBrewingStand;
-import chylex.hee.tileentity.TileEntityExperienceTable;
-import chylex.hee.tileentity.TileEntityExtractionTable;
-import chylex.hee.tileentity.TileEntityVoidChest;
+import chylex.hee.tileentity.*;
 import cpw.mods.fml.common.network.IGuiHandler;
 
 public final class GuiHandler implements IGuiHandler {

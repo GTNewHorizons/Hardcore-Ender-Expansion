@@ -38,7 +38,7 @@ public class FieryEssenceHandler extends AltarActionHandler {
         if (level == 0) return;
 
         int n = 35 + Math.min(60, level >> 3);
-        boolean drained = false;
+        boolean drained;
 
         int range = enhancementList.contains(EssenceAltarEnhancements.RANGE) ? 16 : 12;
         n += MathUtil.square(range - 12);
@@ -112,7 +112,6 @@ public class FieryEssenceHandler extends AltarActionHandler {
                         stand.updateEntity();
 
                         if (tryDrainEssence()) {
-                            drained = true;
                             if (--level <= 0) break;
                         }
 
@@ -128,7 +127,6 @@ public class FieryEssenceHandler extends AltarActionHandler {
                     acceptor.boost();
 
                     if (tryDrainEssence()) {
-                        drained = true;
                         if (--level <= 0) break;
                     }
                 }

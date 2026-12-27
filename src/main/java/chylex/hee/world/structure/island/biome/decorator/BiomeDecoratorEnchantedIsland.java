@@ -16,12 +16,8 @@ import chylex.hee.system.util.MathUtil;
 import chylex.hee.world.structure.island.ComponentIsland;
 import chylex.hee.world.structure.island.biome.IslandBiomeBase;
 import chylex.hee.world.structure.island.biome.IslandBiomeEnchantedIsland;
-import chylex.hee.world.structure.island.biome.feature.island.StructureGooLake;
-import chylex.hee.world.structure.island.biome.feature.island.StructureHiddenCellar;
+import chylex.hee.world.structure.island.biome.feature.island.*;
 import chylex.hee.world.structure.island.biome.feature.island.StructureHiddenCellar.EnchantedIslandVariation;
-import chylex.hee.world.structure.island.biome.feature.island.StructureLaboratory;
-import chylex.hee.world.structure.island.biome.feature.island.StructureObsidianRoad;
-import chylex.hee.world.structure.island.biome.feature.island.StructureShadowOrchid;
 import gnu.trove.map.hash.TObjectIntHashMap;
 
 public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {

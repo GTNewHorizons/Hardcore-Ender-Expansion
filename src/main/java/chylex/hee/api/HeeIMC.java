@@ -90,8 +90,8 @@ public class HeeIMC {
     }
 
     public static void acceptIMC(IMCMessage message) {
-        NBTTagCompound nbt = null;
-        String data = "";
+        NBTTagCompound nbt;
+        String data;
 
         if (message.isNBTMessage()) {
             nbt = message.getNBTValue();
