@@ -37,8 +37,6 @@ public final class DimensionOverride {
                                                                                                 // structure component
         MapGenStructureIO.registerStructure(StructureIsland.class, "hardcoreenderdragon_EndIsland");
         MapGenStructureIO.func_143031_a(ComponentIsland.class, "hardcoreenderdragon_EndIslandC");
-        // TODO SANCTUARY MapGenStructureIO.registerStructure(StructureSanctuary.class,"hee_EndSanctuary");
-        // TODO SANCTUARY MapGenStructureIO.func_143031_a(ComponentSanctuary.class,"hee_EndSanctuaryC");
 
         if (BiomeGenHardcoreEnd.overrideWorldGen) MinecraftForge.EVENT_BUS.register(new DimensionOverride());
     }

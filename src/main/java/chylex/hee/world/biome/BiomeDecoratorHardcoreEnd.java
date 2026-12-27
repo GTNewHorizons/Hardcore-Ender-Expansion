@@ -31,8 +31,8 @@ import chylex.hee.world.util.WorldGenChance;
  * Cluster | cubic+ | 320-6400 | x != 0 => x*0.45+0.12 Energy Cluster (2) | linear+ | 320-6400 | x != 0 => x*0.8+0.1 ...
  * chance to continue spawning Dungeon Tower | cubic- | 350/900-3800 | x != 0 => x*0.75+0.25 Endium Ore | cubic+ |
  * 500-12000 | x != 0 => x*0.6+0.34 Endium Ore (2) | linear+ | 1500-21000 | max amount of blocks spawned Meteoroid |
- * linear+- | 1280-2700-15000 | Biome Island | linear+ | 1600-4000 | x != 0 => x*0.35+0.65 Insidious Sanctuary |
- * linear+- | 3200-8500-36000 | x != 0 => x*0.8+0.2 ... starts at 4200, but the bound is lower for higher chance
+ * linear+- | 1280-2700-15000 | Biome Island | linear+ | 1600-4000 | linear+- | 3200-8500-36000 | x != 0 => x*0.8+0.2
+ * ... starts at 4200, but the bound is lower for higher chance
  */
 
 public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {

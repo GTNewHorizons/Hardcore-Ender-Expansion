@@ -75,8 +75,6 @@ public final class EntityList {
         GameRegistryUtil.registerEntity(EntityMobScorchingLens.class, "ScorchedLens", 15, 256);
         GameRegistryUtil.registerEntity(EntityMobHauntedMiner.class, "HauntedMiner", 35, 256);
         GameRegistryUtil.registerEntity(EntityMobEndermage.class, "Endermage", 41, 256);
-        // TODO SANCTUARY GameRegistryUtil.registerEntity(EntityMobSanctuaryOverseer.class, "SanctuaryOverseer", 53,
-        // 256);
 
         GameRegistryUtil.registerEntity(EntityBlockFallingDragonEgg.class, "FallingDragonEgg", 25, 128);
         GameRegistryUtil.registerEntity(EntityBlockFallingObsidian.class, "FallingObsidian", 26, 128);

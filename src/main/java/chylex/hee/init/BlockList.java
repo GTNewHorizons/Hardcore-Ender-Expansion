@@ -123,7 +123,6 @@ public final class BlockList {
     public static Block laboratory_obsidian;
     public static Block laboratory_floor;
     public static Block laboratory_stairs;
-    // TODO SANCTUARY public static Block sacred_stone;
 
     // ORES
 
@@ -170,8 +169,6 @@ public final class BlockList {
     public static Block custom_spawner;
     public static Block temple_end_portal;
     public static Block biome_core;
-    // TODO SANCTUARY public static Block sanctuary_brain;
-    // TODO SANCTUARY public static Block sanctuary_barrier;
     public static Block special_effects;
 
     // LOAD
@@ -257,8 +254,6 @@ public final class BlockList {
                 "laboratory_stairs",
                 laboratory_stairs = new BlockBasicStairs(laboratory_floor, 0).setHardness(20F).setResistance(80F)
                         .setStepSound(Block.soundTypeStone).setBlockName("laboratoryStairs"));
-        // TODO SANCTUARY register("sacred_stone", sacred_stone = new
-        // BlockSacredStone().setBlockUnbreakable().setResistance(6000000F).setStepSound(Block.soundTypeMetal).setBlockName("sacredStone").setBlockTextureName("hardcoreenderexpansion:sacred_stone"));
 
         register(
                 "end_powder_ore",
@@ -399,10 +394,6 @@ public final class BlockList {
                 biome_core = new BlockBiomeIslandCore().setBlockUnbreakable().setResistance(6000000F)
                         .setStepSound(Block.soundTypeStone).setBlockName("biomeIslandCore")
                         .setBlockTextureName("bedrock"));
-        // TODO SANCTUARY register("sanctuary_brain", sanctuary_brain = new
-        // BlockSanctuaryBrain().setBlockUnbreakable().setResistance(6000000F).setStepSound(Block.soundTypeStone).setBlockName("sanctuaryBrain").setBlockTextureName("bedrock"));
-        // TODO SANCTUARY register("sanctuary_barrier", sanctuary_barrier = new
-        // BlockBasic(Material.rock).setBlockUnbreakable().setResistance(6000000F).setBlockName("sanctuaryBarrier").setBlockTextureName("hardcoreenderexpansion:sacred_stone_1"));
         register("block_special_effects", special_effects = new BlockSpecialEffects());
 
         setItemClass("obsidian_special", ItemBlockWithSubtypes.class);
@@ -464,7 +455,7 @@ public final class BlockList {
                 laboratory_floor,
                 laboratory_stairs,
                 laboratory_glass,
-                /* TODO SANCTUARY sacred_stone, */crossed_decoration,
+                crossed_decoration,
                 death_flower);
 
         if (Log.isDeobfEnvironment) ModCreativeTab.tabMain.list.addBlocks(special_effects);
@@ -511,7 +502,6 @@ public final class BlockList {
         GameRegistryUtil.registerTileEntity(TileEntityEnhancedTNT.class, "EnhancedTNT");
         GameRegistryUtil.registerTileEntity(TileEntityVoidChest.class, "VoidChest");
         GameRegistryUtil.registerTileEntity(TileEntityTransportBeacon.class, "TransportBeacon");
-        // TODO SANCTUARY GameRegistryUtil.registerTileEntity(TileEntitySanctuaryBrain.class, "SanctuaryBrain");
     }
 
     private BlockList() {} // static class
