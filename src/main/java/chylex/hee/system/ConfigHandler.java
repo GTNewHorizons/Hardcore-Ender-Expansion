@@ -46,9 +46,9 @@ public final class ConfigHandler {
     }
 
     public static List<IConfigElement> getGuiConfigElements() {
-        List<IConfigElement> elements = new ConfigElement(instance.config.getCategory("client")).getChildElements();
-        elements.addAll(new ConfigElement(instance.config.getCategory("notifications")).getChildElements());
-        elements.addAll(new ConfigElement(instance.config.getCategory("general")).getChildElements());
+        List<IConfigElement> elements = new ConfigElement<>(instance.config.getCategory("client")).getChildElements();
+        elements.addAll(new ConfigElement<>(instance.config.getCategory("notifications")).getChildElements());
+        elements.addAll(new ConfigElement<>(instance.config.getCategory("general")).getChildElements());
         return elements;
     }
 

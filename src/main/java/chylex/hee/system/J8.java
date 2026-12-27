@@ -19,7 +19,7 @@ public final class J8 {
         return Lists.transform(list, mapper);
     }
 
-    public static <T> List<T> filterList(List<T> list, Predicate<T> predicate) {
+    public static <T> List<T> filterList(List<T> list, Predicate<? super T> predicate) {
         return Lists.newArrayList(Iterables.filter(list, predicate));
     }
 
@@ -32,12 +32,13 @@ public final class J8 {
     }
 
     public static <T> T[] toArray(List<T> list, Class<T> componentCls) {
+        @SuppressWarnings("unchecked")
         T[] arr = (T[]) Array.newInstance(componentCls, list.size());
         for (int ind = 0; ind < arr.length; ind++) arr[ind] = list.get(ind);
         return arr;
     }
 
-    public static Predicate nonNull = new Predicate() {
+    public static Predicate<Object> nonNull = new Predicate<Object>() {
 
         @Override
         public boolean apply(Object input) {

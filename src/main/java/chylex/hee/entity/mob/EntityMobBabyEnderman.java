@@ -223,7 +223,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
         if (flag && !isFamilyChosen && !worldObj.isRemote && source.getEntity() instanceof EntityPlayer) {
             List<EntityEnderman> endermanList = worldObj
                     .getEntitiesWithinAABB(EntityEnderman.class, boundingBox.expand(32D, 32D, 32D));
-            Collections.sort(endermanList, new DistanceComparator(this));
+            Collections.sort(endermanList, new DistanceComparator<>(this));
 
             int familySize = Math.min(endermanList.size(), 2 + rand.nextInt(3) + rand.nextInt(2));
             for (int a = 0; a < familySize; a++) {

@@ -96,7 +96,7 @@ public class PotionTypes {
     }
 
     public static PotionEffect getEffectIfValid(ItemStack is) {
-        List list = Items.potionitem.getEffects(is);
+        List<?> list = Items.potionitem.getEffects(is);
         return list == null || list.size() != 1 ? null : (PotionEffect) list.get(0);
     }
 

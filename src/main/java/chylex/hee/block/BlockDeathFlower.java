@@ -47,7 +47,7 @@ public class BlockDeathFlower extends BlockFlower {
             int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
             if (meta > 3 && meta < 15) {
-                List nearbyEndermen = world.getEntitiesWithinAABB(
+                List<?> nearbyEndermen = world.getEntitiesWithinAABB(
                         EntityMobAngryEnderman.class,
                         AxisAlignedBB.getBoundingBox(x - 8D, y - 2D, z - 8D, x + 8D, y + 2D, z + 8D));
                 if (nearbyEndermen != null && nearbyEndermen.size() > meta) return;

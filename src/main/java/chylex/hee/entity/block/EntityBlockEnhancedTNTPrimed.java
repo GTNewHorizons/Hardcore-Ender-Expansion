@@ -293,7 +293,7 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
         }
 
         @Override
-        public Map func_77277_b() {
+        public Map<EntityPlayer, Vec3> func_77277_b() {
             return hurtPlayers;
         }
     }
