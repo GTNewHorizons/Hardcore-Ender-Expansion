@@ -13,8 +13,8 @@ public final class IslandBiomeData {
     }
 
     public boolean hasDeviation(BiomeRandomDeviation deviation) {
-        for (BiomeRandomDeviation obj : deviations) {
-            if (obj == deviation) return true;
+        for (BiomeRandomDeviation existingDeviation : deviations) {
+            if (existingDeviation == deviation) return true;
         }
 
         return false;

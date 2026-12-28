@@ -36,7 +36,7 @@ public class HeeDebugCommand extends BaseCommand {
         }
 
         if (args.length == 0) {
-            for (String s : (EnumChatFormatting.GREEN + "Available commands:\n"
+            for (String line : (EnumChatFormatting.GREEN + "Available commands:\n"
                     + "/heedebug dragon-set-target <newtarget>\n"
                     + "/heedebug dragon-wing-speed <newspeed>\n"
                     + "/heedebug dragon-attack-end\n"
@@ -48,7 +48,7 @@ public class HeeDebugCommand extends BaseCommand {
                     + "/heedebug noweather\n"
                     + "/heedebug stopwatch\n"
                     + "/heedebug test <testid>").split("\n")) {
-                sendMessage(sender, s);
+                sendMessage(sender, line);
             }
 
             return;
@@ -157,8 +157,8 @@ public class HeeDebugCommand extends BaseCommand {
     public static final EntityBossDragon getDragon() {
         WorldServer world = DimensionManager.getWorld(1);
 
-        for (Object o : world.loadedEntityList) {
-            if (o instanceof EntityBossDragon) return (EntityBossDragon) o;
+        for (Object loadedEntity : world.loadedEntityList) {
+            if (loadedEntity instanceof EntityBossDragon) return (EntityBossDragon) loadedEntity;
         }
 
         return null;

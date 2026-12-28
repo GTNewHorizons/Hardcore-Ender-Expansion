@@ -244,9 +244,9 @@ public enum CharmType {
                                 replacement = String.valueOf(recipe.getProp(args[1]));
                                 break;
                             case "flopb":
-                                float val = recipe.getProp(args[1]);
-                                replacement = val < 1F ? DragonUtil.formatOnePlace.format(val)
-                                        : String.valueOf(Math.round(val));
+                                float propertyValue = recipe.getProp(args[1]);
+                                replacement = propertyValue < 1F ? DragonUtil.formatOnePlace.format(propertyValue)
+                                        : String.valueOf(Math.round(propertyValue));
                                 break;
                             case "perc":
                                 replacement = Math.round(100F * recipe.getProp(args[1])) + "%";

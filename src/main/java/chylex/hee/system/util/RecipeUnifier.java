@@ -23,10 +23,10 @@ public final class RecipeUnifier {
     private static final Function<Object, ItemStack> mapToItemStack = new Function<Object, ItemStack>() {
 
         @Override
-        public ItemStack apply(Object obj) {
-            if (obj instanceof ItemStack) return (ItemStack) obj;
-            else if (obj instanceof ArrayList<?> && !((ArrayList<?>) obj).isEmpty())
-                return (ItemStack) ((ArrayList<?>) obj).get(0);
+        public ItemStack apply(Object recipeInput) {
+            if (recipeInput instanceof ItemStack) return (ItemStack) recipeInput;
+            else if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
+                return (ItemStack) ((ArrayList<?>) recipeInput).get(0);
             else return null;
         }
     };
@@ -34,10 +34,10 @@ public final class RecipeUnifier {
     private static final Function<Object, ItemStack[]> mapToOreStack = new Function<Object, ItemStack[]>() {
 
         @Override
-        public ItemStack[] apply(Object obj) {
-            if (obj instanceof ItemStack) return new ItemStack[] { (ItemStack) obj };
-            else if (obj instanceof ArrayList<?>)
-                return ((ArrayList<?>) obj).toArray(new ItemStack[((ArrayList<?>) obj).size()]);
+        public ItemStack[] apply(Object recipeInput) {
+            if (recipeInput instanceof ItemStack) return new ItemStack[] { (ItemStack) recipeInput };
+            else if (recipeInput instanceof ArrayList<?>)
+                return ((ArrayList<?>) recipeInput).toArray(new ItemStack[((ArrayList<?>) recipeInput).size()]);
             else return new ItemStack[0];
         }
     };

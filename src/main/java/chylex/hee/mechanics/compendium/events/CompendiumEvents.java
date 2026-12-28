@@ -187,11 +187,11 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
         if (is.getItem() instanceof ItemBlock) {
             bmwReuse.block = ((ItemBlock) is.getItem()).field_150939_a;
             bmwReuse.metadata = (byte) is.getItemDamage();
-            KnowledgeObject<ObjectBlock> obj = KnowledgeObject.getObject(bmwReuse);
-            if (obj != null) observationReuse.setBlock(obj).discover(player);
+            KnowledgeObject<ObjectBlock> knowledgeObject = KnowledgeObject.getObject(bmwReuse);
+            if (knowledgeObject != null) observationReuse.setBlock(knowledgeObject).discover(player);
         } else {
-            KnowledgeObject<ObjectItem> obj = KnowledgeObject.getObject(is.getItem());
-            if (obj != null) observationReuse.setItem(obj).discover(player);
+            KnowledgeObject<ObjectItem> knowledgeObject = KnowledgeObject.getObject(is.getItem());
+            if (knowledgeObject != null) observationReuse.setItem(knowledgeObject).discover(player);
         }
     }
 }

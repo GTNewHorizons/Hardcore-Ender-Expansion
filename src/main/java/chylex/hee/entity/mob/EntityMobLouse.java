@@ -142,8 +142,8 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
                     .getEntitiesWithinAABB(EntityLiving.class, boundingBox.expand(5D, 1D, 5D));
 
             if (!list.isEmpty()) {
-                for (int attempt = 0, amt = list.size(); attempt < MAX_HEAL_ATTEMPTS; attempt++) {
-                    EntityLiving entity = list.get(rand.nextInt(amt));
+                for (int attempt = 0, entityCount = list.size(); attempt < MAX_HEAL_ATTEMPTS; attempt++) {
+                    EntityLiving entity = list.get(rand.nextInt(entityCount));
 
                     if (entity.getHealth() < entity.getMaxHealth() && !entity.isDead) {
                         entity.setHealth(entity.getHealth() + 1 + 2 * healAbility);

@@ -127,10 +127,12 @@ public class GuiAchievementsCustom extends GuiAchievements {
                         && realMouseX <= x + 22
                         && realMouseY >= y
                         && realMouseY <= y + 22) {
-                    KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = ((HeeAchievement) achievement)
+                    KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = ((HeeAchievement) achievement)
                             .getKnowledgeObj();
-                    if (obj == null) obj = KnowledgeUtils.tryGetFromItemStack(achievement.theItemStack);
-                    if (obj != null) CompendiumEventsClient.openCompendium(obj, field_146562_a); // OBFUSCATED parent
+                    if (knowledgeObject == null)
+                        knowledgeObject = KnowledgeUtils.tryGetFromItemStack(achievement.theItemStack);
+                    if (knowledgeObject != null) CompendiumEventsClient.openCompendium(knowledgeObject, field_146562_a); // OBFUSCATED
+                                                                                                                         // parent
                 }
             }
         } else if (buttonId == 1) {

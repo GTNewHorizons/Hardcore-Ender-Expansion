@@ -145,12 +145,12 @@ public class ItemSpawnEggs extends ItemMonsterPlacer {
 
     @Override
     public String getItemStackDisplayName(ItemStack is) {
-        String s = StatCollector.translateToLocal(getUnlocalizedName() + ".name").trim();
+        String displayName = StatCollector.translateToLocal(getUnlocalizedName() + ".name").trim();
 
         EggData egg = getEggData(is);
-        if (egg != null) s += " " + StatCollector.translateToLocal("entity." + egg.entityName + ".name");
+        if (egg != null) displayName += " " + StatCollector.translateToLocal("entity." + egg.entityName + ".name");
 
-        return s;
+        return displayName;
     }
 
     @Override

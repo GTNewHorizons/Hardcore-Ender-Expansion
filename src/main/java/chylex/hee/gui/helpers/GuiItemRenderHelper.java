@@ -110,7 +110,7 @@ public class GuiItemRenderHelper {
         int maxWidth = 0, xx = tooltipX + 12, yy = tooltipY - 12,
                 height = strings.length > 1 ? 10 + (strings.length - 1) * 10 : 8;
 
-        for (String s : strings) maxWidth = Math.max(maxWidth, fontRendererObj.getStringWidth(s));
+        for (String text : strings) maxWidth = Math.max(maxWidth, fontRendererObj.getStringWidth(text));
 
         GuiScreen guiScreen = (GuiScreen) gui;
         if (xx + maxWidth > guiScreen.width) xx -= 28 + maxWidth;

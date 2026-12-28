@@ -116,10 +116,10 @@ public class EntityProjectileFiendFireball extends EntityLargeFireball {
                 boundingBox.addCoord(motionX, motionY, motionZ).expand(1D, 1D, 1D))) {
             if (entity.canBeCollidedWith()) {
                 AxisAlignedBB aabb = entity.boundingBox.expand(0.3F, 0.3F, 0.3F);
-                MovingObjectPosition tmp = aabb.calculateIntercept(vecPos, vecPosNext);
+                MovingObjectPosition intercept = aabb.calculateIntercept(vecPos, vecPosNext);
 
-                if (tmp != null) {
-                    double dist = vecPos.distanceTo(tmp.hitVec);
+                if (intercept != null) {
+                    double dist = vecPos.distanceTo(intercept.hitVec);
 
                     if (dist < minDist) {
                         minDist = dist;

@@ -85,9 +85,9 @@ public class EntityMobFireGolem extends EntityMob {
                 rotationYaw = renderYawOffset = rotationYawHead;
                 Vec3 look = getLookVec();
                 double xx = posX + look.xCoord * 0.62D, zz = posZ + look.zCoord * 0.62D;
-                int amt = rand.nextInt(2 + flameParticleAmount);
+                int particleCount = rand.nextInt(2 + flameParticleAmount);
 
-                for (int a = 0; a < amt; a++) HardcoreEnderExpansion.fx.flame(
+                for (int a = 0; a < particleCount; a++) HardcoreEnderExpansion.fx.flame(
                         worldObj,
                         xx + (rand.nextDouble() - 0.5D) * 0.2D,
                         posY + 0.8D + rand.nextDouble() * 0.1D,

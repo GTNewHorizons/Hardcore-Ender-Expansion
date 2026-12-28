@@ -113,7 +113,7 @@ public final class DungeonLayer {
 
     public boolean canGenerateRoom(DungeonDir dir) {
         byte tempX = x, tempY = y;
-        boolean res = false;
+        boolean canGenerate = false;
 
         if (move(dir, 2) && check(x - 1, y - 1) && check(x + 1, y + 1)) {
             for (int xx = x - 1; xx <= x + 1; xx++) {
@@ -126,13 +126,13 @@ public final class DungeonLayer {
                 }
             }
 
-            res = true;
+            canGenerate = true;
         }
 
         x = tempX;
         y = tempY;
 
-        return res;
+        return canGenerate;
     }
 
     public int addRoom(DungeonDir dir, Random rand) {

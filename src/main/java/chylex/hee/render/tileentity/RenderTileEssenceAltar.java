@@ -40,8 +40,8 @@ public class RenderTileEssenceAltar extends TileEntitySpecialRenderer {
         Tessellator tessellator = Tessellator.instance;
         GL11.glColor4f(1F, 1F, 1F, 1F);
         tessellator.setColorOpaque_F(1F, 1F, 1F);
-        int l = 15728880;
-        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, l % 65536, l / 65536);
+        int packedLight = 15728880;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, packedLight % 65536, packedLight / 65536);
 
         GL11.glPushMatrix();
         GL11.glTranslatef(0.5F, 1.25F, 0.5F);

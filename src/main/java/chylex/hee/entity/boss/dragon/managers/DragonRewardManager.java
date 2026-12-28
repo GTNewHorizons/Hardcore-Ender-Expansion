@@ -28,16 +28,16 @@ public class DragonRewardManager {
     private int finalDifficulty = -1;
 
     private byte difficultyCooldown = INITIAL_DIFFICULTY_COOLDOWN;
-    private boolean deadPlayerCheck;
+    private boolean checkDeadPlayers;
 
     public DragonRewardManager(EntityBossDragon dragon) {
         this.dragon = dragon;
         extraHandicap = 0F;
     }
 
-    public void addHandicap(float v, boolean playerAffect) {
-        if (playerAffect) extraHandicap += v / Math.max(1F, dragon.worldObj.playerEntities.size() / 1.5F);
-        else extraHandicap += v;
+    public void addHandicap(float handicapAmount, boolean playerAffect) {
+        if (playerAffect) extraHandicap += handicapAmount / Math.max(1F, dragon.worldObj.playerEntities.size() / 1.5F);
+        else extraHandicap += handicapAmount;
     }
 
     public float getExtraHandicap() {
@@ -51,27 +51,27 @@ public class DragonRewardManager {
     public void updateManager() {
         byte diff = (byte) dragon.worldObj.difficultySetting.getDifficultyId();
 
-        if ((deadPlayerCheck = deadPlayerCheck ^ true) == true) {
+        if ((checkDeadPlayers = checkDeadPlayers ^ true) == true) {
             for (EntityPlayer p : (List<EntityPlayer>) dragon.worldObj.playerEntities) {
                 boolean wasDead = deadPlayers.contains(p.getPersistentID());
 
                 if (p.isDead && !wasDead) {
-                    float v;
+                    float handicapAmount;
                     switch (diff) {
                         case 3:
-                            v = 2.9F;
+                            handicapAmount = 2.9F;
                             break;
                         case 2:
-                            v = 3.5F;
+                            handicapAmount = 3.5F;
                             break;
                         case 1:
-                            v = 3.8F;
+                            handicapAmount = 3.8F;
                             break;
                         default:
-                            v = 4F;
+                            handicapAmount = 4F;
                     }
 
-                    addHandicap(v, true);
+                    addHandicap(handicapAmount, true);
                     deadPlayers.add(p.getPersistentID());
                 } else if (!p.isDead && wasDead) deadPlayers.remove(p.getPersistentID());
             }

@@ -110,7 +110,7 @@ public class C10ParticleEnergyTransfer extends AbstractClientPacket {
     /**
      * Helper method that returns random number between -1 and 1 multiplied by number provided.
      */
-    private double rand(Random rand, double mp) {
-        return (rand.nextDouble() - rand.nextDouble()) * mp;
+    private double rand(Random rand, double maxOffset) {
+        return (rand.nextDouble() - rand.nextDouble()) * maxOffset;
     }
 }

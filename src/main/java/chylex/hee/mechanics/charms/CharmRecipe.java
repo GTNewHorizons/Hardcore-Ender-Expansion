@@ -49,7 +49,7 @@ public class CharmRecipe {
         for (TObjectByteIterator<RuneType> iter = this.runes.iterator(); iter.hasNext();) {
             iter.advance();
 
-            for (int amt = 0, total = iter.value(); amt < total; amt++) {
+            for (int index = 0, total = iter.value(); index < total; index++) {
                 if (!runeList.remove(iter.key())) return false;
             }
         }

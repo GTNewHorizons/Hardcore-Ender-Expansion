@@ -16,8 +16,8 @@ public final class CollectionUtil {
 
             @Override
             public int compare(Entry<K, V> e1, Entry<K, V> e2) {
-                int r = e1.getValue().compareTo(e2.getValue());
-                return r == 0 ? 1 : r;
+                int comparison = e1.getValue().compareTo(e2.getValue());
+                return comparison == 0 ? 1 : comparison;
             }
         });
 
@@ -30,8 +30,8 @@ public final class CollectionUtil {
 
             @Override
             public int compare(Entry<K, V> e1, Entry<K, V> e2) {
-                int r = e2.getValue().compareTo(e1.getValue());
-                return r == 0 ? 1 : r;
+                int comparison = e2.getValue().compareTo(e1.getValue());
+                return comparison == 0 ? 1 : comparison;
             }
         });
 

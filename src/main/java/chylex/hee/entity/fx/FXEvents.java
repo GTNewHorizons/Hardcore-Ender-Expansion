@@ -32,7 +32,7 @@ public class FXEvents {
     }
 
     public static void beginTempleSmoke() {
-        instance.templeSmokeEnable = true;
+        instance.templeSmokeEnabled = true;
     }
 
     @SubscribeEvent
@@ -54,11 +54,11 @@ public class FXEvents {
 
     @SubscribeEvent
     public void onClientTick(ClientTickEvent e) {
-        if (templeSmokeEnable && e.phase == Phase.START && ++templeSmokeTimer == 4) {
+        if (templeSmokeEnabled && e.phase == Phase.START && ++templeSmokeTimer == 4) {
             templeSmokeTimer = 0;
             EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 
-            if (player == null) templeSmokeEnable = false;
+            if (player == null) templeSmokeEnabled = false;
             else {
                 Random rand = player.getRNG();
 
@@ -84,13 +84,13 @@ public class FXEvents {
 
                 if (TempleEvents.isPlayerInTemple(player)) {
                     player.rotationYaw = -90;
-                    templeSmokeEnable = false;
-                } else if (player.dimension != 1) templeSmokeEnable = false;
+                    templeSmokeEnabled = false;
+                } else if (player.dimension != 1) templeSmokeEnabled = false;
             }
         }
     }
 
-    private boolean templeSmokeEnable = false;
+    private boolean templeSmokeEnabled = false;
     private byte templeSmokeTimer;
 
     private FXEvents() {}

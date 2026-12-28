@@ -359,8 +359,8 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                 List<EntityMobHomelandEnderman> guards = HomelandEndermen
                                         .getByHomelandRole(this, HomelandRole.GUARD);
 
-                                for (int a = 0, amt = Math.max(3, (int) Math.round(guards.size() * 0.3D)); a
-                                        < amt; a++) {
+                                for (int a = 0, guardCount = Math.max(3, (int) Math.round(guards.size() * 0.3D)); a
+                                        < guardCount; a++) {
                                     EntityMobHomelandEnderman guard = guards.get(rand.nextInt(guards.size()));
                                     guard.setScreaming(true);
 
@@ -383,9 +383,9 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                         }
                     } else if (currentTask == EndermanTask.STROLL) {
                         if (currentTaskTimer > 0 && currentTaskTimer < 20 && rand.nextInt(3) == 0) {
-                            Vec3 obj = (Vec3) currentTaskData;
+                            Vec3 strollPosition = (Vec3) currentTaskData;
 
-                            if ((obj.distanceTo(Vec3.createVectorHelper(posX, posY, posZ)) <= 0.5D
+                            if ((strollPosition.distanceTo(Vec3.createVectorHelper(posX, posY, posZ)) <= 0.5D
                                     || rand.nextInt(10) == 0) && randomTpTimer > 30) {
                                 for (int attempt = 0; attempt < MAX_TASK_TELEPORT_ATTEMPTS; attempt++) {
                                     if (teleportRandomly(48D)) {
@@ -888,7 +888,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
                 list.removeIf(guard -> guard.homelandRole != HomelandRole.GUARD);
 
-                for (int a = 0, amt = Math.max(2, Math.round(list.size() * guardPerc)); a < amt
+                for (int a = 0, guardCount = Math.max(2, Math.round(list.size() * guardPerc)); a < guardCount
                         && !list.isEmpty(); a++) {
                     EntityMobHomelandEnderman guard = list.remove(rand.nextInt(list.size()));
                     guard.teleportToEntity(source.getEntity());

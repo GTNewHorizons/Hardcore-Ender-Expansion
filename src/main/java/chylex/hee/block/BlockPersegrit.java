@@ -71,52 +71,52 @@ public class BlockPersegrit extends Block implements IBlockSubtypes {
     }
 
     public static int getConnectionMeta(LargeStructureWorld world, Random rand, int x, int y, int z) {
-        boolean l = false, r = false, t = false, b = false;
+        boolean connectedLeft = false, connectedRight = false, connectedTop = false, connectedBottom = false;
 
         if (world.getBlock(x, y - 1, z) != BlockList.persegrit || world.getBlock(x, y + 1, z) != BlockList.persegrit) { // xz
                                                                                                                         // plane
-            l = isConnectable(world, x - 1, y, z);
-            r = isConnectable(world, x + 1, y, z);
-            t = isConnectable(world, x, y, z - 1);
-            b = isConnectable(world, x, y, z + 1);
+            connectedLeft = isConnectable(world, x - 1, y, z);
+            connectedRight = isConnectable(world, x + 1, y, z);
+            connectedTop = isConnectable(world, x, y, z - 1);
+            connectedBottom = isConnectable(world, x, y, z + 1);
         } else if (world.getBlock(x - 1, y, z) != BlockList.persegrit
                 || world.getBlock(x + 1, y, z) != BlockList.persegrit) { // yz plane
-                    l = isConnectable(world, x, y, z - 1);
-                    r = isConnectable(world, x, y, z + 1);
-                    t = isConnectable(world, x, y + 1, z);
-                    b = isConnectable(world, x, y - 1, z);
+                    connectedLeft = isConnectable(world, x, y, z - 1);
+                    connectedRight = isConnectable(world, x, y, z + 1);
+                    connectedTop = isConnectable(world, x, y + 1, z);
+                    connectedBottom = isConnectable(world, x, y - 1, z);
                 } else
             if (world.getBlock(x, y, z - 1) != BlockList.persegrit
                     || world.getBlock(x, y, z + 1) != BlockList.persegrit) { // xy plane
-                        l = isConnectable(world, x + 1, y, z);
-                        r = isConnectable(world, x - 1, y, z);
-                        t = isConnectable(world, x, y + 1, z);
-                        b = isConnectable(world, x, y - 1, z);
+                        connectedLeft = isConnectable(world, x + 1, y, z);
+                        connectedRight = isConnectable(world, x - 1, y, z);
+                        connectedTop = isConnectable(world, x, y + 1, z);
+                        connectedBottom = isConnectable(world, x, y - 1, z);
                     }
 
         if (rand.nextBoolean()) {
-            boolean oldL = l;
-            l = r;
-            r = oldL;
+            boolean oldL = connectedLeft;
+            connectedLeft = connectedRight;
+            connectedRight = oldL;
         }
 
         if (rand.nextBoolean()) {
-            boolean oldT = t;
-            t = b;
-            b = oldT;
+            boolean oldT = connectedTop;
+            connectedTop = connectedBottom;
+            connectedBottom = oldT;
         }
 
-        if (l && r && t && b) return 15;
-        else if (r && b && l) return 14;
-        else if (t && b && l) return 13;
-        else if (t && r && l) return 12;
-        else if (t && r && b) return 11;
-        else if (b && r) return 10;
-        else if (b && l) return 9;
-        else if (t && r) return 8;
-        else if (t && l) return 7;
-        else if (t && b) return 2;
-        else if (l && r) return 1;
+        if (connectedLeft && connectedRight && connectedTop && connectedBottom) return 15;
+        else if (connectedRight && connectedBottom && connectedLeft) return 14;
+        else if (connectedTop && connectedBottom && connectedLeft) return 13;
+        else if (connectedTop && connectedRight && connectedLeft) return 12;
+        else if (connectedTop && connectedRight && connectedBottom) return 11;
+        else if (connectedBottom && connectedRight) return 10;
+        else if (connectedBottom && connectedLeft) return 9;
+        else if (connectedTop && connectedRight) return 8;
+        else if (connectedTop && connectedLeft) return 7;
+        else if (connectedTop && connectedBottom) return 2;
+        else if (connectedLeft && connectedRight) return 1;
         else return 0;
     }
 

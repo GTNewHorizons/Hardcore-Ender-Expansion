@@ -66,7 +66,7 @@ public class EnergyChunkData {
         if (rand.nextInt(42) == 0 && data.energyLevel < energyLevel
                 && data.energyLevel < data.maxEnergyLevel
                 && Math.abs(data.energyLevel - energyLevel) > 0.4F + rand.nextFloat() * 2.5F) {
-            float amt = Math.min(
+            float transferAmount = Math.min(
                     energyLevel,
                     Math.min(
                             data.maxEnergyLevel - data.energyLevel,
@@ -77,9 +77,9 @@ public class EnergyChunkData {
                                             Math.abs(data.energyLevel - energyLevel) * 0.02F
                                                     * (0.8F + rand.nextFloat() * 0.2F)))));
 
-            if (amt > minSignificantEnergy) {
-                energyLevel -= amt;
-                data.energyLevel += amt;
+            if (transferAmount > minSignificantEnergy) {
+                energyLevel -= transferAmount;
+                data.energyLevel += transferAmount;
             }
         }
     }

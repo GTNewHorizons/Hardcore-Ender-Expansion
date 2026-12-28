@@ -79,9 +79,9 @@ public class EntityMobVampiricBat extends EntityBat implements IIgnoreEnderGoo {
                 EntityPlayer player = (EntityPlayer) entity;
                 player.attackEntityFrom(DamageSource.causeMobDamage(this), ModCommonProxy.opMobs ? 4F : 2F);
 
-                for (Object o : worldObj.loadedEntityList) {
-                    if (o instanceof EntityBossDragon) {
-                        EntityBossDragon dragon = (EntityBossDragon) o;
+                for (Object loadedEntity : worldObj.loadedEntityList) {
+                    if (loadedEntity instanceof EntityBossDragon) {
+                        EntityBossDragon dragon = (EntityBossDragon) loadedEntity;
                         dragon.heal(1);
                         worldObj.addWeatherEffect(
                                 new EntityWeatherLightningBoltSafe(

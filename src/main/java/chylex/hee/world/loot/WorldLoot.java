@@ -46,24 +46,25 @@ public class WorldLoot implements IVillageTradeHandler {
                 .addItem(new WeightedRandomChestContent(new ItemStack(ItemList.temple_caller), 0, 1, 1));
 
         item = new WeightedRandomChestContent(new ItemStack(ItemList.temple_caller), 0, 1, 1);
-        for (String s : new String[] { DUNGEON_CHEST, PYRAMID_DESERT_CHEST, PYRAMID_JUNGLE_CHEST, VILLAGE_BLACKSMITH,
-                STRONGHOLD_CORRIDOR, STRONGHOLD_CROSSING })
-            getInfo(s).addItem(item);
+        for (String lootCategory : new String[] { DUNGEON_CHEST, PYRAMID_DESERT_CHEST, PYRAMID_JUNGLE_CHEST,
+                VILLAGE_BLACKSMITH, STRONGHOLD_CORRIDOR, STRONGHOLD_CROSSING })
+            getInfo(lootCategory).addItem(item);
 
         getInfo(STRONGHOLD_LIBRARY)
                 .addItem(new WeightedRandomChestContent(new ItemStack(ItemList.temple_caller), 1, 1, 1));
 
         // KNOWLEDGE FRAGMENTS
         item = new WeightedRandomKnowledgeNote(6);
-        for (String s : new String[] { DUNGEON_CHEST, PYRAMID_DESERT_CHEST, PYRAMID_JUNGLE_CHEST, VILLAGE_BLACKSMITH })
-            getInfo(s).addItem(item);
+        for (String lootCategory : new String[] { DUNGEON_CHEST, PYRAMID_DESERT_CHEST, PYRAMID_JUNGLE_CHEST,
+                VILLAGE_BLACKSMITH })
+            getInfo(lootCategory).addItem(item);
 
         item = new WeightedRandomKnowledgeNote(7);
         getInfo(MINESHAFT_CORRIDOR).addItem(item);
 
         item = new WeightedRandomKnowledgeNote(9);
-        for (String s : new String[] { STRONGHOLD_CORRIDOR, STRONGHOLD_CROSSING, STRONGHOLD_LIBRARY })
-            getInfo(s).addItem(item);
+        for (String lootCategory : new String[] { STRONGHOLD_CORRIDOR, STRONGHOLD_CROSSING, STRONGHOLD_LIBRARY })
+            getInfo(lootCategory).addItem(item);
 
         // MISC
         VillagerRegistry.instance().registerVillageTradeHandler(1, new WorldLoot());

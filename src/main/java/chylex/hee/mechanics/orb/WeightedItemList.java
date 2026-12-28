@@ -7,22 +7,22 @@ public class WeightedItemList extends WeightedList<WeightedItem> {
     private static final long serialVersionUID = -5274470224046379374L;
 
     @Override
-    public boolean add(WeightedItem obj) {
+    public boolean add(WeightedItem weightedItem) {
         for (int a = 0, size = size(); a < size; a++) {
             WeightedItem item = get(a);
 
-            if (item.getItem() == obj.getItem()) {
+            if (item.getItem() == weightedItem.getItem()) {
                 remove(a);
 
-                if (item.getWeight() > obj.getWeight()) obj.setWeight(item.getWeight());
-                obj.combineDamageValues(item);
+                if (item.getWeight() > weightedItem.getWeight()) weightedItem.setWeight(item.getWeight());
+                weightedItem.combineDamageValues(item);
 
                 break;
             }
         }
 
-        boolean b = super.add(obj);
+        boolean added = super.add(weightedItem);
         recalculateWeight();
-        return b;
+        return added;
     }
 }

@@ -91,9 +91,9 @@ public class HeeAdminCommand extends BaseCommand {
             void run(ICommandSender sender, String[] args) {
                 int counter = 0;
 
-                for (Object o : sender.getEntityWorld().loadedEntityList) {
-                    if (o instanceof IBossDisplayData && o instanceof EntityLiving) {
-                        ((EntityLiving) o).setHealth(0F);
+                for (Object loadedEntity : sender.getEntityWorld().loadedEntityList) {
+                    if (loadedEntity instanceof IBossDisplayData && loadedEntity instanceof EntityLiving) {
+                        ((EntityLiving) loadedEntity).setHealth(0F);
                         ++counter;
                     }
                 }

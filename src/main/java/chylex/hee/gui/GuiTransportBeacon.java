@@ -148,10 +148,13 @@ public class GuiTransportBeacon extends GuiScreen implements ITooltipRenderer {
 
         super.drawScreen(x, y, renderPartialTicks);
 
-        String s = I18n.format(
+        String title = I18n.format(
                 ModCommonProxy.hardcoreEnderbacon ? "container.transportBeacon.bacon" : "container.transportBeacon");
-        fontRendererObj
-                .drawString(s, (width >> 1) - (fontRendererObj.getStringWidth(s) >> 1), (height >> 1) - 82, 0x404040);
+        fontRendererObj.drawString(
+                title,
+                (width >> 1) - (fontRendererObj.getStringWidth(title) >> 1),
+                (height >> 1) - 82,
+                0x404040);
 
         String locs;
 

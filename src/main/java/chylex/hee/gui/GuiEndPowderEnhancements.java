@@ -68,10 +68,10 @@ public class GuiEndPowderEnhancements extends GuiContainer implements ITooltipRe
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        String s = I18n.format(
+        String title = I18n.format(
                 ModCommonProxy.hardcoreEnderbacon ? "container.endPowderEnhancements.bacon"
                         : "container.endPowderEnhancements");
-        fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 0x404040);
+        fontRendererObj.drawString(title, xSize / 2 - fontRendererObj.getStringWidth(title) / 2, 6, 0x404040);
         fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 96 + 2, 0x404040);
 
         ItemStack mainIS = container.getSlot(0).getStack();

@@ -73,7 +73,7 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
 
         if (distFromCenter < MAX_OBSIDIAN_SPIKE_DISTANCE && randomGenerator.nextInt(5) == 0) {
             Stopwatch.timeAverage("WorldGenObsidianSpike", 4);
-            int xx = randX(), zz = randZ();
+            int xx = randomX(), zz = randomZ();
             spikeGen.generate(currentWorld, randomGenerator, xx, currentWorld.getTopSolidOrLiquidBlock(xx, zz), zz);
             Stopwatch.finish("WorldGenObsidianSpike");
         }
@@ -109,7 +109,8 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
                             2 + MathUtil.ceil(
                                     9D * WorldGenChance.linear2Incr.calculate(distFromCenter, 1500D, 21000D)))); attempt
                                             < 440; attempt++) {
-                if (tryGenerate(endiumOreGen, randX(), 10 + randomGenerator.nextInt(100), randZ()) && --max <= 0) break;
+                if (tryGenerate(endiumOreGen, randomX(), 10 + randomGenerator.nextInt(100), randomZ()) && --max <= 0)
+                    break;
             }
 
             Stopwatch.finish("WorldGenEndiumOre");
@@ -121,7 +122,7 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
                 && randomGenerator.nextFloat() * randomGenerator.nextFloat() > 0.666F) {
             Stopwatch.timeAverage("WorldGenMeteoroid", 64);
             for (int attempt = 0; attempt < randomGenerator.nextInt(3); attempt++)
-                tryGenerate(meteoroidGen, randX(), 8 + randomGenerator.nextInt(112), randZ());
+                tryGenerate(meteoroidGen, randomX(), 8 + randomGenerator.nextInt(112), randomZ());
             Stopwatch.finish("WorldGenMeteoroid");
         }
 
@@ -129,7 +130,7 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
 
         for (int attempt = 0, placed = 0; attempt < MAX_END_POWDER_ORE_ATTEMPTS
                 && placed < 4 + randomGenerator.nextInt(5); attempt++) {
-            if (tryGenerate(endPowderOreGen, randX(), 35 + randomGenerator.nextInt(92), randZ())) ++placed;
+            if (tryGenerate(endPowderOreGen, randomX(), 35 + randomGenerator.nextInt(92), randomZ())) ++placed;
         }
 
         Stopwatch.finish("WorldGenEndPowderOre");
@@ -149,11 +150,11 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
         }
     }
 
-    private int randX() {
+    private int randomX() {
         return chunk_X + randomGenerator.nextInt(16) + 8;
     }
 
-    private int randZ() {
+    private int randomZ() {
         return chunk_Z + randomGenerator.nextInt(16) + 8;
     }
 

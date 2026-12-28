@@ -159,7 +159,8 @@ class UpdateThread extends Thread {
                 message.append("\n ").append(EnumChatFormatting.GOLD).append("Click to Download: ").append(downloadURL);
                 message.append("\n ").append(EnumChatFormatting.GOLD).append("Notification Settings Command: ")
                         .append(EnumChatFormatting.RESET).append("/hee");
-                for (String s : message.toString().split("\n")) HardcoreEnderExpansion.notifications.report(s, true);
+                for (String line : message.toString().split("\n"))
+                    HardcoreEnderExpansion.notifications.report(line, true);
             }
         } catch (UnknownHostException e) {} catch (Exception e) {
             Log.throwable(e, "Error detecting updates!");

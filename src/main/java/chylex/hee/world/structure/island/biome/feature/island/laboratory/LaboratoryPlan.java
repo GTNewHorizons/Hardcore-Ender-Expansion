@@ -164,10 +164,10 @@ public final class LaboratoryPlan {
         byte mostFrequentYAmount = 0;
 
         for (byte y : tryMap.keys()) {
-            byte amt = tryMap.get(y);
+            byte frequency = tryMap.get(y);
 
-            if (amt > mostFrequentYAmount) {
-                mostFrequentYAmount = amt;
+            if (frequency > mostFrequentYAmount) {
+                mostFrequentYAmount = frequency;
                 mostFrequentY = y + 128;
             }
         }

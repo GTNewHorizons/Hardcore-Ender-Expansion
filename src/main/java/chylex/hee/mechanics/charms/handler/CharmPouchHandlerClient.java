@@ -36,7 +36,7 @@ public final class CharmPouchHandlerClient {
     private ItemStack activePouch;
     private CharmPouchInfo activePouchInfo;
     private long prevUpdateTime;
-    private boolean prevHadPouch;
+    private boolean previouslyHadPouch;
     private boolean refresh;
 
     private CharmPouchHandlerClient() {}
@@ -58,14 +58,14 @@ public final class CharmPouchHandlerClient {
         }
 
         if (refresh) {
-            if (!prevHadPouch && activePouch != null) {
+            if (!previouslyHadPouch && activePouch != null) {
                 activePouchInfo = new CharmPouchInfo(activePouch);
-                prevHadPouch = true;
+                previouslyHadPouch = true;
 
                 MinecraftForge.EVENT_BUS.register(eventsClient);
-            } else if (prevHadPouch && activePouch == null) {
+            } else if (previouslyHadPouch && activePouch == null) {
                 activePouchInfo = null;
-                prevHadPouch = false;
+                previouslyHadPouch = false;
 
                 MinecraftForge.EVENT_BUS.unregister(eventsClient);
             }

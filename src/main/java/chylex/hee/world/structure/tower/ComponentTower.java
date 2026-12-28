@@ -1090,8 +1090,8 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
             TByteArrayList slots = new TByteArrayList(3);
             for (byte a = 0; a < 3; a++) slots.add(a);
 
-            float r = rand.nextFloat();
-            int fill = r > 0.9F ? 3 : r > 0.6F ? 2 : r > 0.25F ? 1 : 0;
+            float fillRoll = rand.nextFloat();
+            int fill = fillRoll > 0.9F ? 3 : fillRoll > 0.6F ? 2 : fillRoll > 0.25F ? 1 : 0;
 
             for (int a = 0; a < fill; a++) {
                 byte slot = slots.get(rand.nextInt(slots.size()));

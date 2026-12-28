@@ -55,10 +55,10 @@ public class DragonAttackSummoning extends DragonSpecialAttackBase {
             summonTimer = 0;
             boolean didSummon = false;
 
-            for (int amt = MathUtil.clamp(
+            for (int summonCount = MathUtil.clamp(
                     MathUtil.ceil(viablePlayers.size() * (0.2D + rand.nextDouble() * 0.25D)),
                     1,
-                    viablePlayers.size()), aggro = 0, total = 0; amt > 0; amt--) {
+                    viablePlayers.size()), aggro = 0, total = 0; summonCount > 0; summonCount--) {
                 EntityPlayer player = viablePlayers.remove(rand.nextInt(viablePlayers.size()));
 
                 for (EntityMobAngryEnderman enderman : (List<EntityMobAngryEnderman>) dragon.worldObj

@@ -34,9 +34,9 @@ public class ItemSpecialEffects extends Item {
         iconArray = new IIcon[totalIcons];
 
         for (int a = 0; a < 10; a++) iconArray[a] = iconRegister.registerIcon("hardcoreenderexpansion:" + a);
-        char c = 'a';
+        char glyphLetter = 'a';
         for (int a = 10; a < 18; a++)
-            iconArray[a] = iconRegister.registerIcon("hardcoreenderexpansion:altar_glyph_" + (c++));
+            iconArray[a] = iconRegister.registerIcon("hardcoreenderexpansion:altar_glyph_" + (glyphLetter++));
         iconArray[18] = iconRegister.registerIcon("hardcoreenderexpansion:question_mark");
         iconArray[19] = iconRegister.registerIcon("hardcoreenderexpansion:achievement_lore_pages");
         for (int a = 20; a <= biomePointEnd; a++)

@@ -133,7 +133,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
             y = 10 + rand.nextInt(30);
             z = getRandomXZ(rand, 32);
 
-            RoomInfo info = genRoom(x, z, 3 + rand.nextInt(6), y, height, rand);
+            RoomInfo info = generateRoom(x, z, 3 + rand.nextInt(6), y, height, rand);
             if (info == null) continue;
 
             List<RoomInfo> rooms = new ArrayList<>();
@@ -152,14 +152,14 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
 
                 dist = room.halfWidth + hWidth + 2 + rand.nextInt(7);
 
-                RoomInfo newRoom = genRoom(room.x + offX * dist, room.z + offZ * dist, hWidth, y, height, rand);
+                RoomInfo newRoom = generateRoom(room.x + offX * dist, room.z + offZ * dist, hWidth, y, height, rand);
                 if (newRoom == null) continue;
 
                 room.canUseSide[side] = false;
                 newRoom.canUseSide[Direction.rotateOpposite[side]] = false;
                 rooms.add(newRoom);
 
-                genHall(
+                generateHall(
                         room.x + (room.halfWidth - 1) * offX - offZ * 2,
                         room.z + (room.halfWidth - 1) * offZ - offX * 2,
                         newRoom.x - (hWidth - 1) * offX + offZ * 2,
@@ -169,8 +169,8 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
                         rand);
             }
 
-            for (RoomInfo room : rooms) genRoomContent(room, y, height, rand);
-            genPatterns(rand);
+            for (RoomInfo room : rooms) generateRoomContent(room, y, height, rand);
+            generatePatterns(rand);
 
             return true;
         }
@@ -178,7 +178,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
         return false;
     }
 
-    private RoomInfo genRoom(int x, int z, int halfWidth, int bottomY, int height, Random rand) {
+    private RoomInfo generateRoom(int x, int z, int halfWidth, int bottomY, int height, Random rand) {
         if (halfWidth == 3) halfWidth = 2; // too small, turn it into a "hall"
 
         int halfHeight = height >> 1;
@@ -235,7 +235,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
             ObjectWeightPair.of(EnumRoomContent.CHEST_PILLARS, 4),
             ObjectWeightPair.of(EnumRoomContent.CHAOTIC_PERSEGRIT, 4));
 
-    private void genRoomContent(RoomInfo room, int bottomY, int height, Random rand) {
+    private void generateRoomContent(RoomInfo room, int bottomY, int height, Random rand) {
         int x = room.x, z = room.z, halfWidth = room.halfWidth;
 
         if (halfWidth == 2) return;
@@ -495,7 +495,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
         }
     }
 
-    private void genHall(int x1, int z1, int x2, int z2, int bottomY, int height, Random rand) {
+    private void generateHall(int x1, int z1, int x2, int z2, int bottomY, int height, Random rand) {
         for (int xx = Math.min(x1, x2), xMax = Math.max(x1, x2); xx <= xMax; xx++) {
             for (int zz = Math.min(z1, z2), zMax = Math.max(z1, z2); zz <= zMax; zz++) {
                 for (int yy = bottomY; yy <= bottomY + height; yy++) {
@@ -514,7 +514,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
         }
     }
 
-    private void genPatterns(Random rand) {
+    private void generatePatterns(Random rand) {
         List<BlockPosM> connections = new ArrayList<>();
 
         for (BlockPosM loc : patternBlocks) {

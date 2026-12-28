@@ -39,9 +39,9 @@ public class C13TransportBeaconData extends AbstractClientPacket {
         hasEnergy = buffer.readBoolean();
         noTampering = buffer.readBoolean();
 
-        int amt = buffer.readShort();
+        int offsetCount = buffer.readShort();
         offsets = new HashSet<>();
-        for (int a = 0; a < amt; a++) offsets.add(new LocationXZ(buffer.readShort(), buffer.readShort()));
+        for (int a = 0; a < offsetCount; a++) offsets.add(new LocationXZ(buffer.readShort(), buffer.readShort()));
     }
 
     @Override

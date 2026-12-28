@@ -58,8 +58,8 @@ public class BlockSacredStone extends Block implements IBlockSubtypes {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
-        String s = getTextureName() + "_";
+        String texturePrefix = getTextureName() + "_";
         iconArray = new IIcon[metaAmount];
-        for (int a = 0; a < metaAmount; a++) iconArray[a] = iconRegister.registerIcon(s + (a + 1));
+        for (int a = 0; a < metaAmount; a++) iconArray[a] = iconRegister.registerIcon(texturePrefix + (a + 1));
     }
 }

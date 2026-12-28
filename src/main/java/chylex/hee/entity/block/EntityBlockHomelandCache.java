@@ -108,7 +108,7 @@ public class EntityBlockHomelandCache extends Entity {
 
                 if (!(source.getEntity() instanceof EntityPlayer)) return true;
 
-                int amt = 3 + worldObj.difficultySetting.getDifficultyId();
+                int remainingCount = 3 + worldObj.difficultySetting.getDifficultyId();
                 EntityPlayer target = (EntityPlayer) source.getEntity();
 
                 for (EntityMobHomelandEnderman enderman : (List<EntityMobHomelandEnderman>) worldObj
@@ -117,7 +117,7 @@ public class EntityBlockHomelandCache extends Entity {
 
                     switch (enderman.getHomelandRole()) {
                         case GUARD:
-                            --amt;
+                            --remainingCount;
                             enderman.teleportToEntity(target);
                             enderman.setTarget(target);
                             enderman.setScreaming(true);
@@ -155,11 +155,11 @@ public class EntityBlockHomelandCache extends Entity {
                                     this,
                                     256D,
                                     new C22EffectLine(FXType.Line.HOMELAND_ENDERMAN_GUARD_CALL, enderman, guard));
-                            if (--amt <= 0) break;
+                            if (--remainingCount <= 0) break;
                         }
                     }
 
-                    if (amt <= 0) break;
+                    if (remainingCount <= 0) break;
                 }
             }
         }

@@ -15,7 +15,7 @@ public class ItemPattern {
 
     private String prefix = "";
     private String name = "*";
-    private boolean nameWildcard = true;
+    private boolean isNameWildcard = true;
     private short[] damageValues = ArrayUtils.EMPTY_SHORT_ARRAY;
     private NBTTagCompound nbt;
 
@@ -26,7 +26,7 @@ public class ItemPattern {
     public ItemPattern setItemName(String prefix, String name) {
         this.prefix = prefix;
         this.name = name;
-        nameWildcard = name.equals("*");
+        isNameWildcard = name.equals("*");
         return this;
     }
 
@@ -46,9 +46,9 @@ public class ItemPattern {
     }
 
     public boolean matches(ItemStack is) {
-        if (!(nameWildcard && prefix.isEmpty())) {
+        if (!(isNameWildcard && prefix.isEmpty())) {
             UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(is.getItem());
-            if (!(prefix.equals(id.modId) && (nameWildcard || name.equals(id.name)))) return false;
+            if (!(prefix.equals(id.modId) && (isNameWildcard || name.equals(id.name)))) return false;
         }
 
         if (!(damageValues.length == 0 || ArrayUtils.contains(damageValues, (short) is.getItemDamage()))) return false;

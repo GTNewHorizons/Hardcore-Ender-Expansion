@@ -17,7 +17,7 @@ public class DragonShotManager {
     private final EntityBossDragon dragon;
     private ShotType type;
     private double x, y, z;
-    private boolean random;
+    private boolean randomShot;
 
     public DragonShotManager(EntityBossDragon dragon) {
         this.dragon = dragon;
@@ -27,7 +27,7 @@ public class DragonShotManager {
     private void reset() {
         type = ShotType.NONE;
         x = y = z = 0D;
-        random = false;
+        randomShot = false;
     }
 
     public DragonShotManager createNew(ShotType type) {
@@ -48,7 +48,7 @@ public class DragonShotManager {
     }
 
     public DragonShotManager setRandom() {
-        random = true;
+        randomShot = true;
         return this;
     }
 
@@ -66,7 +66,7 @@ public class DragonShotManager {
                         yDiff,
                         zDiff,
                         dragon.angryStatus ? 1.5F : 1F,
-                        random,
+                        randomShot,
                         (dragon.angryStatus ? 2.8F : 2.5F) + (ModCommonProxy.opMobs ? 0.7F : 0F))
                 : null;
         if (e == null) return;

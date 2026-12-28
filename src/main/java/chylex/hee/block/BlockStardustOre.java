@@ -79,8 +79,8 @@ public class BlockStardustOre extends BlockAbstractOre {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
-        String s = getTextureName() + "_";
+        String texturePrefix = getTextureName() + "_";
         iconArray = new IIcon[ICON_AMOUNT];
-        for (int a = 0; a < ICON_AMOUNT; a++) iconArray[a] = iconRegister.registerIcon(s + (a + 1));
+        for (int a = 0; a < ICON_AMOUNT; a++) iconArray[a] = iconRegister.registerIcon(texturePrefix + (a + 1));
     }
 }

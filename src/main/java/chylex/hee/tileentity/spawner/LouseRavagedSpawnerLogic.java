@@ -114,9 +114,10 @@ public class LouseRavagedSpawnerLogic extends CustomSpawnerLogic {
             this.level = (byte) level;
 
             if (level == 0 || rand.nextInt(3) != 0) { // one or two attributes, no abilities
-                int amt = ((level == 1 && rand.nextBoolean()) || (level == 2 && rand.nextInt(4) != 0)) ? 2 : 1;
+                int attributeCount = ((level == 1 && rand.nextBoolean()) || (level == 2 && rand.nextInt(4) != 0)) ? 2
+                        : 1;
 
-                for (int a = 0; a < amt; a++)
+                for (int a = 0; a < attributeCount; a++)
                     attributes.add(EnumLouseAttribute.values[rand.nextInt(EnumLouseAttribute.values.length)]);
             } else { // one attribute, one ability
                 attributes.add(EnumLouseAttribute.values[rand.nextInt(EnumLouseAttribute.values.length)]);
@@ -145,16 +146,16 @@ public class LouseRavagedSpawnerLogic extends CustomSpawnerLogic {
                 try {
                     lvl = (byte) Integer.parseInt(parts[0]);
 
-                    for (String s : parts[1].split("\\+")) {
-                        if (s.equals("nil")) break;
-                        int ordinal = Integer.parseInt(s);
+                    for (String ordinalText : parts[1].split("\\+")) {
+                        if (ordinalText.equals("nil")) break;
+                        int ordinal = Integer.parseInt(ordinalText);
                         if (ordinal >= 0 && ordinal < EnumLouseAttribute.values.length)
                             attributes.add(EnumLouseAttribute.values[ordinal]);
                     }
 
-                    for (String s : parts[2].split("\\+")) {
-                        if (s.equals("nil")) break;
-                        int ordinal = Integer.parseInt(s);
+                    for (String ordinalText : parts[2].split("\\+")) {
+                        if (ordinalText.equals("nil")) break;
+                        int ordinal = Integer.parseInt(ordinalText);
                         if (ordinal >= 0 && ordinal < EnumLouseAbility.values.length)
                             abilities.add(EnumLouseAbility.values[ordinal]);
                     }

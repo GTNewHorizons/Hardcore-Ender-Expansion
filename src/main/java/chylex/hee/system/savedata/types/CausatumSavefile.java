@@ -28,7 +28,7 @@ public class CausatumSavefile extends WorldSavefile {
         if (map == null) return 0F;
 
         float value = 0F;
-        for (float val : map.values()) value += val;
+        for (float meterValue : map.values()) value += meterValue;
         return value;
     }
 

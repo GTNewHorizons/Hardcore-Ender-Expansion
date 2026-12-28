@@ -57,9 +57,9 @@ public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
             if (pearlTypes.contains(EnderPearlEnhancements.RIDING)) {
                 ride = (EntityPlayer) thrower;
 
-                for (Object o : world.loadedEntityList) {
-                    if (o instanceof EntityProjectileEnhancedEnderPearl) {
-                        EntityProjectileEnhancedEnderPearl pearl = (EntityProjectileEnhancedEnderPearl) o;
+                for (Object loadedEntity : world.loadedEntityList) {
+                    if (loadedEntity instanceof EntityProjectileEnhancedEnderPearl) {
+                        EntityProjectileEnhancedEnderPearl pearl = (EntityProjectileEnhancedEnderPearl) loadedEntity;
 
                         if (pearl.ride != null
                                 && pearl.ride.getCommandSenderName().equals(player.getCommandSenderName())) {

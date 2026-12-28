@@ -35,10 +35,11 @@ public class NotEnoughItemsIntegration implements IIntegrationHandler {
             private boolean handleItemStack(ItemStack is) {
                 if (is == null) return false;
 
-                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = KnowledgeUtils.tryGetFromItemStack(is);
+                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = KnowledgeUtils
+                        .tryGetFromItemStack(is);
 
-                if (obj != null && CompendiumEventsClient.canOpenCompendium()) {
-                    CompendiumEventsClient.openCompendium(obj, Minecraft.getMinecraft().currentScreen);
+                if (knowledgeObject != null && CompendiumEventsClient.canOpenCompendium()) {
+                    CompendiumEventsClient.openCompendium(knowledgeObject, Minecraft.getMinecraft().currentScreen);
                     return true;
                 }
 

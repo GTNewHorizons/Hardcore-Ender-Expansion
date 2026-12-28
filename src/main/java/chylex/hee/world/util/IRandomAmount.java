@@ -78,8 +78,8 @@ public interface IRandomAmount {
                 map.clear();
 
                 for (int a = 0; a < 10000; a++) {
-                    int val = algo.generate(rand, 1, 10);
-                    map.adjustOrPutValue(val, 1, 1);
+                    int generatedValue = algo.generate(rand, 1, 10);
+                    map.adjustOrPutValue(generatedValue, 1, 1);
                 }
 
                 Log.debug("== Algorithm - " + algoNames[index] + " ==");

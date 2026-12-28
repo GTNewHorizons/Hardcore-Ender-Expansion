@@ -138,9 +138,9 @@ public final class AchievementEvents implements IQuickSavefile {
         if (!e.entity.worldObj.isRemote && e.entity.dimension == 1
                 && e.entity.worldObj.getTotalWorldTime() - EntityBossDragon.lastUpdate < 20
                 && e.entity instanceof EntityPlayer) {
-            for (Object o : e.entity.worldObj.loadedEntityList) {
-                if (o instanceof EntityBossDragon) {
-                    ((EntityBossDragon) o).achievements.onPlayerDied((EntityPlayer) e.entity);
+            for (Object loadedEntity : e.entity.worldObj.loadedEntityList) {
+                if (loadedEntity instanceof EntityBossDragon) {
+                    ((EntityBossDragon) loadedEntity).achievements.onPlayerDied((EntityPlayer) e.entity);
                     break;
                 }
             }
@@ -180,8 +180,8 @@ public final class AchievementEvents implements IQuickSavefile {
     }
 
     private EntityBossDragon getDragon(World world) {
-        for (Object o : world.loadedEntityList) {
-            if (o instanceof EntityBossDragon) return (EntityBossDragon) o;
+        for (Object loadedEntity : world.loadedEntityList) {
+            if (loadedEntity instanceof EntityBossDragon) return (EntityBossDragon) loadedEntity;
         }
 
         return null;

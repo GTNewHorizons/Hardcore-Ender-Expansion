@@ -21,8 +21,8 @@ public class HeeAchievement extends Achievement {
         return this;
     }
 
-    public HeeAchievement setKnowledgeObj(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj) {
-        this.knowledgeObj = obj;
+    public HeeAchievement setKnowledgeObj(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject) {
+        this.knowledgeObj = knowledgeObject;
         return this;
     }
 

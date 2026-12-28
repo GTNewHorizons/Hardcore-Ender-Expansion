@@ -22,23 +22,23 @@ public final class KnowledgeObservation {
         this.type = 0;
     }
 
-    public KnowledgeObservation setBlock(KnowledgeObject<ObjectBlock> obj) {
-        if (obj == null) return this;
-        this.object = obj;
+    public KnowledgeObservation setBlock(KnowledgeObject<ObjectBlock> knowledgeObject) {
+        if (knowledgeObject == null) return this;
+        this.object = knowledgeObject;
         this.type = 1;
         return this;
     }
 
-    public KnowledgeObservation setItem(KnowledgeObject<ObjectItem> obj) {
-        if (obj == null) return this;
-        this.object = obj;
+    public KnowledgeObservation setItem(KnowledgeObject<ObjectItem> knowledgeObject) {
+        if (knowledgeObject == null) return this;
+        this.object = knowledgeObject;
         this.type = 2;
         return this;
     }
 
-    public KnowledgeObservation setMob(KnowledgeObject<ObjectMob> obj) {
-        if (obj == null) return this;
-        this.object = obj;
+    public KnowledgeObservation setMob(KnowledgeObject<ObjectMob> knowledgeObject) {
+        if (knowledgeObject == null) return this;
+        this.object = knowledgeObject;
         this.type = 3;
         return this;
     }
