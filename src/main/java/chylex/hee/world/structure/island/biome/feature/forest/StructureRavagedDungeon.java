@@ -18,8 +18,8 @@ import chylex.hee.world.structure.island.biome.feature.forest.ravageddungeon.Rav
 
 public class StructureRavagedDungeon extends AbstractIslandStructure {
 
-    private static final byte dungW = 26, dungH = 26, dungHalfW = dungW >> 1, dungHalfH = dungH >> 1, scale = 5,
-            scaleHalf = 2, hallHeight = 4, maxEntranceHeight = 10;
+    private static final byte DUNGEON_WIDTH = 26, DUNGEON_HEIGHT = 26, DUNGEON_HALF_WIDTH = DUNGEON_WIDTH >> 1,
+            DUNGEON_HALF_HEIGHT = DUNGEON_HEIGHT >> 1, scale = 5, scaleHalf = 2, hallHeight = 4, maxEntranceHeight = 10;
 
     private int islandCenterX, islandCenterZ;
     private final RavagedDungeonPlacer placer = new RavagedDungeonPlacer(hallHeight);
@@ -37,13 +37,13 @@ public class StructureRavagedDungeon extends AbstractIslandStructure {
         if (y >= 80) return false;
 
         Stopwatch.time("RavagedDungeonGen");
-        RavagedDungeonGenerator gen = new RavagedDungeonGenerator(dungW, dungH, 3, rand);
+        RavagedDungeonGenerator gen = new RavagedDungeonGenerator(DUNGEON_WIDTH, DUNGEON_HEIGHT, 3, rand);
 
         int xx, zz, yy, worldX, worldZ, th = hallHeight + 1, layer, visibility;
-        for (xx = 0; xx < dungW; xx++) {
-            for (zz = 0; zz < dungH; zz++) {
-                worldX = islandCenterX - dungHalfW * scale + xx * scale + scaleHalf;
-                worldZ = islandCenterZ - dungHalfH * scale + zz * scale + scaleHalf;
+        for (xx = 0; xx < DUNGEON_WIDTH; xx++) {
+            for (zz = 0; zz < DUNGEON_HEIGHT; zz++) {
+                worldX = islandCenterX - DUNGEON_HALF_WIDTH * scale + xx * scale + scaleHalf;
+                worldZ = islandCenterZ - DUNGEON_HALF_HEIGHT * scale + zz * scale + scaleHalf;
                 yy = y - maxEntranceHeight;
 
                 for (layer = 0; layer < 3; layer++) {
@@ -171,10 +171,10 @@ public class StructureRavagedDungeon extends AbstractIslandStructure {
      */
 
     private int getElementX(DungeonElement element) {
-        return islandCenterX - dungHalfW * scale + element.x * scale + scaleHalf;
+        return islandCenterX - DUNGEON_HALF_WIDTH * scale + element.x * scale + scaleHalf;
     }
 
     private int getElementZ(DungeonElement element) {
-        return islandCenterZ - dungHalfH * scale + element.y * scale + scaleHalf;
+        return islandCenterZ - DUNGEON_HALF_HEIGHT * scale + element.y * scale + scaleHalf;
     }
 }

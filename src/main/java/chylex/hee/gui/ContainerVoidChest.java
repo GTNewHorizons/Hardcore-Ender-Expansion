@@ -10,7 +10,7 @@ import chylex.hee.gui.slots.SlotReadOnly;
 
 public class ContainerVoidChest extends ContainerChest {
 
-    private int chestSlots;
+    private final int chestSlots;
 
     public ContainerVoidChest(IInventory inventory, IInventory chest) {
         super(inventory, chest);

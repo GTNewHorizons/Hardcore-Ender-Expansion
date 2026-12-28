@@ -29,6 +29,13 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayData, IIgnoreEnderGoo {
 
+    private static final int MAX_OBSIDIAN_PLACEMENT_ATTEMPTS = 25;
+
+    private static final int ENDERMAN_SPAWN_TIMER_THRESHOLD = -100;
+    private static final int OBSIDIAN_SPAWN_TIMER_THRESHOLD = -120;
+    private static final int HEALTH_REGEN_COOLDOWN = 60;
+    private static final int MAX_ENDERMAN_SPAWN_ATTEMPTS = 40;
+
     private static final PotionEffect endermanStrength = new PotionEffect(Potion.damageBoost.id, 600, 2, true);
 
     private byte healthRegenTimer = 10, lightningStartCounter = 30, lightningCounter, endermanSpawnTimer = 25,
@@ -90,7 +97,7 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
                 if (++lightningCounter >= 6) lightningTarget = null;
             }
         } else {
-            if (--endermanSpawnTimer < -100) {
+            if (--endermanSpawnTimer < ENDERMAN_SPAWN_TIMER_THRESHOLD) {
                 endermanSpawnTimer = (byte) (125 - rand.nextInt(40));
                 if (obsidianSpawnTimer < -105) obsidianSpawnTimer += 20;
 
@@ -98,7 +105,7 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
                         .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D))) {
                     int attempt, ix, iy, iz;
 
-                    for (attempt = 0; attempt < 40; attempt++) {
+                    for (attempt = 0; attempt < MAX_ENDERMAN_SPAWN_ATTEMPTS; attempt++) {
                         double ang = rand.nextDouble() * Math.PI * 2D, len = 3.5D + rand.nextDouble() * 2D;
 
                         ix = MathUtil.floor(player.posX + Math.cos(ang) * len);
@@ -135,7 +142,7 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
                 }
             }
 
-            if (--obsidianSpawnTimer < -120) {
+            if (--obsidianSpawnTimer < OBSIDIAN_SPAWN_TIMER_THRESHOLD) {
                 obsidianSpawnTimer = (byte) (20 + rand.nextInt(80));
                 List<EntityPlayer> list = worldObj
                         .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D));
@@ -143,7 +150,7 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
                 if (!list.isEmpty()) {
                     EntityPlayer player = list.get(rand.nextInt(list.size()));
 
-                    for (int attempt = 0, placed = 0, xx, yy, zz; attempt < 25
+                    for (int attempt = 0, placed = 0, xx, yy, zz; attempt < MAX_OBSIDIAN_PLACEMENT_ATTEMPTS
                             && placed < 12 + worldObj.difficultySetting.getDifficultyId() * 2; attempt++) {
                         xx = MathUtil.floor(player.posX) + rand.nextInt(9) - 4;
                         yy = MathUtil.floor(player.posY) + 9 + rand.nextInt(6);
@@ -203,7 +210,7 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
         if (super.attackEntityFrom(source, amount)) {
             if (source == DamageSource.drown) {
                 lightningTarget = null;
-                healthRegenTimer = 60;
+                healthRegenTimer = HEALTH_REGEN_COOLDOWN;
                 return true;
             }
 

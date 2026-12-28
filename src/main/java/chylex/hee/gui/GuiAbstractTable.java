@@ -15,7 +15,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public abstract class GuiAbstractTable extends GuiContainer {
 
-    private TileEntityAbstractTable table;
+    private final TileEntityAbstractTable table;
     private short progressBarX = -1, progressBarY = -1;
     private short energyIconX = -1, energyIconY = -1;
     private short energyStorageX = -1, energyStorageY = -1;

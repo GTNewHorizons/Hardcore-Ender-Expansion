@@ -15,7 +15,7 @@ import chylex.hee.world.structure.util.pregen.LargeStructureWorld;
 
 public class CaveGenerator {
 
-    private static double[] distanceValues = new double[64];
+    private static final double[] distanceValues = new double[64];
 
     static {
         for (int x = 0; x < 4; x++) {

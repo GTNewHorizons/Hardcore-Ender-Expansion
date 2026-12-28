@@ -26,8 +26,8 @@ public class SpawnEntryValue extends PreconditionComposite<SpawnEntry> {
 
     private SpawnEntryValue() {
         addCondition("id", livingMobString);
-        addCondition("limit", IntValue.range(1, 127));
-        addCondition("weight", IntValue.range(1, 127));
+        addCondition("limit", IntValue.range(1, Byte.MAX_VALUE));
+        addCondition("weight", IntValue.range(1, Byte.MAX_VALUE));
     }
 
     @Override

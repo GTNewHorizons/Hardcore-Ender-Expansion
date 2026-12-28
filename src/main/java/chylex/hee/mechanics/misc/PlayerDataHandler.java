@@ -26,7 +26,7 @@ public class PlayerDataHandler {
         instance.registrations.put(identifier, initializer);
     }
 
-    private Map<String, IExtendedPropertyInitializer<?>> registrations = new HashMap<>();
+    private final Map<String, IExtendedPropertyInitializer<?>> registrations = new HashMap<>();
 
     private PlayerDataHandler() {}
 

@@ -37,6 +37,14 @@ import chylex.hee.tileentity.spawner.LouseRavagedSpawnerLogic.LouseSpawnData.Enu
 
 public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
 
+    private static final double CLOSE_TARGET_DISTANCE = 8D;
+
+    private static final int LOUSE_DATA_WATCHER_ID = 16;
+    private static final int HEAL_INTERVAL = 25;
+    private static final int HEAL_DAMAGE_COOLDOWN = 45;
+    private static final int MAX_HEAL_ATTEMPTS = 15;
+    private static final int MAX_TELEPORT_ATTEMPTS = 32;
+
     private LouseSpawnData louseData;
     private float armor;
     private byte armorCapacity, armorRegenTimer, regenLevel, regenTimer, healAbility, healTimer, teleportTimer;
@@ -55,7 +63,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, "");
+        dataWatcher.addObject(LOUSE_DATA_WATCHER_ID, "");
     }
 
     @Override
@@ -90,7 +98,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
         healAbility = (byte) louseData.ability(EnumLouseAbility.HEAL);
         regenLevel = (byte) attrHealth;
 
-        dataWatcher.updateObject(16, louseData.serializeToString());
+        dataWatcher.updateObject(LOUSE_DATA_WATCHER_ID, louseData.serializeToString());
     }
 
     @Override
@@ -104,7 +112,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
 
         if (louseData == null) {
             if (worldObj.isRemote) {
-                String data = dataWatcher.getWatchableObjectString(16);
+                String data = dataWatcher.getWatchableObjectString(LOUSE_DATA_WATCHER_ID);
                 if (!data.isEmpty()) louseData = new LouseSpawnData(data);
             } else {
                 louseData = new LouseSpawnData((byte) rand.nextInt(LouseSpawnData.maxLevel), getRNG());
@@ -129,12 +137,12 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
         }
 
         if (healAbility > 0 && --healTimer <= 0) {
-            healTimer = 25;
+            healTimer = HEAL_INTERVAL;
             List<EntityLiving> list = worldObj
                     .getEntitiesWithinAABB(EntityLiving.class, boundingBox.expand(5D, 1D, 5D));
 
             if (!list.isEmpty()) {
-                for (int attempt = 0, amt = list.size(); attempt < 15; attempt++) {
+                for (int attempt = 0, amt = list.size(); attempt < MAX_HEAL_ATTEMPTS; attempt++) {
                     EntityLiving entity = list.get(rand.nextInt(amt));
 
                     if (entity.getHealth() < entity.getMaxHealth() && !entity.isDead) {
@@ -151,7 +159,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
 
         if (entityToAttack != null && entityToAttack.posY > posY + 1.3D
                 && MathUtil.distance(posX - entityToAttack.posX, posZ - entityToAttack.posZ) <= 3D
-                && (getDistanceToEntity(entityToAttack) < 8D || canEntityBeSeen(entityToAttack))) {
+                && (getDistanceToEntity(entityToAttack) < CLOSE_TARGET_DISTANCE || canEntityBeSeen(entityToAttack))) {
             jump();
         }
     }
@@ -201,7 +209,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
             return false;
         }
 
-        healTimer = 45;
+        healTimer = HEAL_DAMAGE_COOLDOWN;
         armorRegenTimer = (byte) (100 - louseData.attribute(EnumLouseAttribute.ARMOR) * 15);
 
         if (armor > 0F && hurtResistantTime == 0) {
@@ -248,7 +256,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
         boolean hasTeleported = false;
         BlockPosM tmpPos = BlockPosM.tmp(), testPos = new BlockPosM();
 
-        for (int attempt = 0; attempt < 32 && !hasTeleported; attempt++) {
+        for (int attempt = 0; attempt < MAX_TELEPORT_ATTEMPTS && !hasTeleported; attempt++) {
             posX = oldPosX + rand.nextInt(maxDist) - rand.nextInt(maxDist);
             posY = oldPosY + 1;
             posZ = oldPosZ + rand.nextInt(maxDist) - rand.nextInt(maxDist);

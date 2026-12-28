@@ -16,6 +16,10 @@ import chylex.hee.item.ItemAbstractPotion;
 
 public class EntityProjectilePotion extends EntityPotion {
 
+    private static final double POTION_EFFECT_DISTANCE_SQ = 16D;
+
+    private static final int POTION_ITEM_WATCHER_ID = 16;
+
     private Item potionItem;
 
     public EntityProjectilePotion(World world) {
@@ -29,7 +33,7 @@ public class EntityProjectilePotion extends EntityPotion {
 
     public Item getPotionItem() {
         if (potionItem == null || potionItem == Items.potionitem) {
-            if ((potionItem = Item.getItemById(dataWatcher.getWatchableObjectShort(16))) == null)
+            if ((potionItem = Item.getItemById(dataWatcher.getWatchableObjectShort(POTION_ITEM_WATCHER_ID))) == null)
                 potionItem = Items.potionitem;
         }
 
@@ -38,13 +42,13 @@ public class EntityProjectilePotion extends EntityPotion {
 
     @Override
     protected void entityInit() {
-        dataWatcher.addObject(16, Short.valueOf((short) 0));
+        dataWatcher.addObject(POTION_ITEM_WATCHER_ID, Short.valueOf((short) 0));
     }
 
     @Override
     public void onUpdate() {
         super.onUpdate();
-        if (ticksExisted == 1) dataWatcher.updateObject(16, (short) Item.getIdFromItem(potionItem));
+        if (ticksExisted == 1) dataWatcher.updateObject(POTION_ITEM_WATCHER_ID, (short) Item.getIdFromItem(potionItem));
     }
 
     @Override
@@ -53,7 +57,7 @@ public class EntityProjectilePotion extends EntityPotion {
             for (Entity entity : (List<Entity>) worldObj
                     .getEntitiesWithinAABB(Entity.class, boundingBox.expand(4D, 2D, 4D))) {
                 double dist = getDistanceSqToEntity(entity);
-                if (dist < 16D) ((ItemAbstractPotion) potionItem)
+                if (dist < POTION_EFFECT_DISTANCE_SQ) ((ItemAbstractPotion) potionItem)
                         .applyEffectThrown(entity, mop.entityHit == entity ? Double.MAX_VALUE : dist);
             }
 

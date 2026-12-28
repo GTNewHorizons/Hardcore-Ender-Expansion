@@ -13,6 +13,8 @@ import chylex.hee.system.util.MathUtil;
 
 public class DragonAttackDivebomb extends DragonSpecialAttackBase {
 
+    private static final int MAX_DIVE_DURATION = 125;
+
     private static final byte PHASE_FLY_UP = 0, PHASE_DIVEBOMB = 1, PHASE_POST_TARGET = 2, PHASE_END = 3;
 
     private Entity temp;
@@ -50,7 +52,8 @@ public class DragonAttackDivebomb extends DragonSpecialAttackBase {
                 dragon.targetZ = tmpTarget.posZ;
             }
 
-            if (++timer > 125 || MathUtil.distance(dragon.targetX - dragon.posX, dragon.targetZ - dragon.posZ) < 6D) {
+            if (++timer > MAX_DIVE_DURATION
+                    || MathUtil.distance(dragon.targetX - dragon.posX, dragon.targetZ - dragon.posZ) < 6D) {
                 tick = 0;
                 phase = PHASE_DIVEBOMB;
                 tmpTarget = null;

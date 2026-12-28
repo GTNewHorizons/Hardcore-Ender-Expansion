@@ -12,7 +12,8 @@ public class EntityOrbitingPortalFX extends EntityPortalFX {
 
     private final double orbitSpeed, portalPosX, portalPosZ;
     private final float portalParticleScale;
-    private byte customAge, customMaxAge;
+    private byte customAge;
+    private final byte customMaxAge;
     private double orbitAngle;
 
     public EntityOrbitingPortalFX(World world, double x, double y, double z, double motionY) {

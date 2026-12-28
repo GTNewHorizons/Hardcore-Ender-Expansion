@@ -20,7 +20,7 @@ public class EnergySavefile extends WorldSavefile {
     private static final EnergyChunkDataOverworld chunkDataOverworld = new EnergyChunkDataOverworld();
     public static byte sectionSize = 4;
 
-    private Map<ChunkCoordIntPair, EnergyChunkData> chunkMap = new HashMap<>();
+    private final Map<ChunkCoordIntPair, EnergyChunkData> chunkMap = new HashMap<>();
 
     public EnergySavefile() {
         super("energy.nbt");

@@ -55,6 +55,8 @@ import gnu.trove.map.hash.TByteObjectHashMap;
 @SideOnly(Side.CLIENT)
 public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
 
+    private static final int HOVER_TRIGGER_INTERVAL = 12;
+
     public static final int guiPageTexWidth = 152, guiPageTexHeight = 226, guiPageWidth = 126, guiPageHeight = 176,
             guiPageLeft = 18, guiPageTop = 20, guiObjLeft = 32;
 
@@ -74,23 +76,24 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
     private final GuiScreen prevScreen;
     private PlayerCompendiumData compendiumData;
     private GuiEndPortalRenderer portalRenderer;
-    private List<AnimatedFloat> animationList = new ArrayList<>();
-    private AnimatedFloat offsetY, portalSpeed;
+    private final List<AnimatedFloat> animationList = new ArrayList<>();
+    private final AnimatedFloat offsetY, portalSpeed;
     private float prevOffsetY;
-    private int prevMouseX, totalHeight;
+    private int prevMouseX;
+    private final int totalHeight;
 
     private boolean hasClickedButton = false;
     private int dragMouseY = Integer.MIN_VALUE;
     private float prevDragOffsetY;
 
-    private List<CategoryDisplayElement> categoryElements = new ArrayList<>();
-    private List<ObjectDisplayElement> objectElements = new ArrayList<>();
-    private List<PurchaseDisplayElement> purchaseElements = new ArrayList<>();
+    private final List<CategoryDisplayElement> categoryElements = new ArrayList<>();
+    private final List<ObjectDisplayElement> objectElements = new ArrayList<>();
+    private final List<PurchaseDisplayElement> purchaseElements = new ArrayList<>();
 
     private KnowledgeObject<? extends IKnowledgeObjectInstance<?>> currentObject = null;
-    private TByteObjectHashMap<Map<KnowledgeFragment, Boolean>> currentObjectPages = new TByteObjectHashMap<>(5);
+    private final TByteObjectHashMap<Map<KnowledgeFragment, Boolean>> currentObjectPages = new TByteObjectHashMap<>(5);
     private byte pageIndex;
-    private GuiButtonPageArrow[] pageArrows = new GuiButtonPageArrow[2];
+    private final GuiButtonPageArrow[] pageArrows = new GuiButtonPageArrow[2];
 
     private GuiButtonState btnHelp;
     private byte hoverTriggerTimer = Byte.MIN_VALUE;
@@ -300,7 +303,7 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
         if (offsetY.value() > 0) offsetY.set(0F);
         else if (offsetY.value() < -totalHeight + height - 32) offsetY.set(-totalHeight + height - 32);
 
-        if (hoverTriggerTimer != Byte.MIN_VALUE && ++hoverTriggerTimer > 12) {
+        if (hoverTriggerTimer != Byte.MIN_VALUE && ++hoverTriggerTimer > HOVER_TRIGGER_INTERVAL) {
             if (!compendiumData.seenHelp()) btnHelp.forcedHover = !btnHelp.forcedHover;
             else if (currentObject == KnowledgeRegistrations.HELP) {
                 if (pageIndex == 0) pageArrows[1].forcedHover = !pageArrows[1].forcedHover;

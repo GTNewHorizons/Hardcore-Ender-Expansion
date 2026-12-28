@@ -51,6 +51,11 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityMobBabyEnderman extends EntityMob implements IEndermanRenderer, IIgnoreEnderGoo {
 
+    private static final int CARRIED_ITEM_WATCHER_ID = 16;
+    private static final double STEAL_DISTANCE = 1.8D;
+    private static final int MAX_STEAL_ATTEMPTS = 60;
+    private static final int MAX_ESCAPE_ATTEMPTS = 100;
+
     private EntityPlayer target;
     private final List<ItemPriorityLevel> itemPriorities = new ArrayList<>();
     private ItemPriorityLevel carryingLevel = ItemPriorityLevel.RANDOM;
@@ -82,7 +87,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, new ItemStack(Blocks.bedrock));
+        dataWatcher.addObject(CARRIED_ITEM_WATCHER_ID, new ItemStack(Blocks.bedrock));
     }
 
     @Override
@@ -165,8 +170,8 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
                 }
             } else if (target != null) {
                 if (--attentionLossTimer < -124 || target.isDead) target = null; // is target dead
-                else if (!hasIS && getDistanceToEntity(target) < 1.8D) { // steal from target
-                    for (int attempt = 0, slot; attempt < 60; attempt++) {
+                else if (!hasIS && getDistanceToEntity(target) < STEAL_DISTANCE) { // steal from target
+                    for (int attempt = 0, slot; attempt < MAX_STEAL_ATTEMPTS; attempt++) {
                         slot = rand.nextInt(target.inventory.mainInventory.length);
                         if (slot == target.inventory.currentItem) continue;
 
@@ -183,7 +188,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
                     PathEntity escapePath = null;
                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                    for (int pathatt = 0; pathatt < 100; pathatt++) {
+                    for (int pathatt = 0; pathatt < MAX_ESCAPE_ATTEMPTS; pathatt++) {
                         double ang = rand.nextDouble() * 2D * Math.PI, len = 8D + rand.nextDouble() * 6D;
                         tmpPos.set(posX + Math.cos(ang) * len, posY + rand.nextInt(4) - 2, posZ + Math.sin(ang) * len);
 
@@ -284,7 +289,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
     }
 
     public void setCarriedItemStack(ItemStack is) {
-        dataWatcher.updateObject(16, is);
+        dataWatcher.updateObject(CARRIED_ITEM_WATCHER_ID, is);
 
         for (ItemPriorityLevel level : itemPriorities) {
             if (level.isValid(is)) {
@@ -354,7 +359,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
 
     @Override
     public ItemStack getCarrying() {
-        return dataWatcher.getWatchableObjectItemStack(16);
+        return dataWatcher.getWatchableObjectItemStack(CARRIED_ITEM_WATCHER_ID);
     }
 
     @Override
@@ -527,7 +532,7 @@ enum ItemPriorityLevel {
 
     static final ItemPriorityLevel[] values = values();
 
-    private IItemSelector selector;
+    private final IItemSelector selector;
 
     private ItemPriorityLevel(IItemSelector selector) {
         this.selector = selector;

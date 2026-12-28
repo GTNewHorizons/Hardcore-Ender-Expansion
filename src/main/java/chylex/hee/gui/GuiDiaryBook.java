@@ -22,8 +22,8 @@ public class GuiDiaryBook extends GuiScreenBook {
     private static final ResourceLocation resource = new ResourceLocation(
             "hardcoreenderexpansion:textures/gui/diary_book.png");
 
-    private int bookImageWidth = 192;
-    private int bookImageHeight;
+    private static final int BOOK_IMAGE_WIDTH = 192;
+    private final int bookImageHeight;
     private NBTTagList bookPages;
     private int bookTotalPages = 1;
     public int currPage;
@@ -57,7 +57,7 @@ public class GuiDiaryBook extends GuiScreenBook {
             else if (btn.id == 1 || btn.id == 2) iter.remove();
         }
 
-        int centerX = (width - bookImageWidth) / 2;
+        int centerX = (width - BOOK_IMAGE_WIDTH) / 2;
         buttonList.add(buttonNextPage = new GuiButtonPageArrow(1, centerX + 120, 2 + 154 + 23, true));
         buttonList.add(buttonPreviousPage = new GuiButtonPageArrow(2, centerX + 38, 2 + 154 + 23, false));
     }
@@ -87,16 +87,16 @@ public class GuiDiaryBook extends GuiScreenBook {
     public void drawScreen(int x, int y, float renderPartialTicks) {
         GL11.glColor4f(1F, 1F, 1F, 1F);
         mc.getTextureManager().bindTexture(resource);
-        int xCenter = (width - bookImageWidth) / 2;
+        int xCenter = (width - BOOK_IMAGE_WIDTH) / 2;
         byte yStart = 2;
-        drawTexturedModalRect(xCenter, yStart, 0, 0, bookImageWidth, bookImageHeight);
+        drawTexturedModalRect(xCenter, yStart, 0, 0, BOOK_IMAGE_WIDTH, bookImageHeight);
 
         String s = I18n.format(
                 "book.pageIndicator",
                 new Object[] { Integer.valueOf(currPage + 1), Integer.valueOf(bookTotalPages) });
 
         fontRendererObj
-                .drawString(s, xCenter - fontRendererObj.getStringWidth(s) + bookImageWidth - 44, yStart + 16, 0);
+                .drawString(s, xCenter - fontRendererObj.getStringWidth(s) + BOOK_IMAGE_WIDTH - 44, yStart + 16, 0);
         fontRendererObj.drawSplitString(
                 (bookPages != null && currPage >= 0 && currPage < bookPages.tagCount())
                         ? bookPages.getStringTagAt(currPage)

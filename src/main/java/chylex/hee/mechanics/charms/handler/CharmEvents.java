@@ -58,6 +58,8 @@ import gnu.trove.map.hash.TObjectFloatHashMap;
 
 public final class CharmEvents {
 
+    private static final int MAX_LAST_RESORT_TELEPORT_ATTEMPTS = 128;
+
     public static float[] getProp(EntityPlayer player, String prop) {
         CharmPouchInfo info = CharmPouchHandler.getActivePouch(player);
         if (info == null) return ArrayUtils.EMPTY_FLOAT_ARRAY;
@@ -390,7 +392,7 @@ public final class CharmEvents {
                 int randIndex = targetPlayer.worldObj.rand.nextInt(lastResortCooldown.length);
                 BlockPosM tmpPos = BlockPosM.tmp();
 
-                for (int attempt = 0; attempt < 128; attempt++) {
+                for (int attempt = 0; attempt < MAX_LAST_RESORT_TELEPORT_ATTEMPTS; attempt++) {
                     float ang = targetPlayer.worldObj.rand.nextFloat() * 2F * (float) Math.PI;
 
                     tmpPos.x = MathUtil.floor(targetPlayer.posX + MathHelper.cos(ang) * lastResortDist[randIndex]);

@@ -40,12 +40,14 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class TileEntityEssenceAltar extends TileEntityAbstractSynchronized implements IEnhanceableTile {
 
+    private static final long CACHE_TIMEOUT_NANOS = 1500000000L;
+
     public static final byte STAGE_BASIC = 0, STAGE_HASTYPE = 1, STAGE_WORKING = 2;
 
     private EssenceType essenceType = EssenceType.INVALID;
     private int essenceLevel;
     private byte currentStage;
-    private RuneItem[] runeItems = new RuneItem[8]; // @STAGE_HASTYPE
+    private final RuneItem[] runeItems = new RuneItem[8]; // @STAGE_HASTYPE
     private byte runeItemIndex = -2; // @STAGE_HASTYPE
 
     private AltarActionHandler actionHandler;
@@ -195,7 +197,7 @@ public class TileEntityEssenceAltar extends TileEntityAbstractSynchronized imple
             ItemUseCache cache = playerItemCache.get(player.getCommandSenderName());
 
             if (cache == null) return;
-            else if (cache.getElapsedTime() > 1500000000) {
+            else if (cache.getElapsedTime() > CACHE_TIMEOUT_NANOS) {
                 playerItemCache.remove(player.getCommandSenderName());
                 return;
             }

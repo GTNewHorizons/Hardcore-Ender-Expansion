@@ -11,6 +11,9 @@ import chylex.hee.entity.boss.dragon.attacks.special.event.TargetSetEvent;
 
 public class DragonAttackPunch extends DragonSpecialAttackBase {
 
+    private static final double TARGET_APPROACH_DISTANCE = 10D;
+    private static final double PUNCH_DISTANCE_SQ = 35D;
+
     private static final byte PHASE_PREPARATION = 0, PHASE_DISTANCE = 1, PHASE_ATTACK = 2;
 
     private EntityPlayer target;
@@ -46,7 +49,8 @@ public class DragonAttackPunch extends DragonSpecialAttackBase {
             dragon.targetZ = vec.zCoord * 55D * (1D + rand.nextDouble() * 0.25D) + rand.nextInt(25);
             phase = PHASE_DISTANCE;
         } else if (phase == PHASE_DISTANCE) {
-            if (dragon.getDistance(dragon.targetX, dragon.targetY, dragon.targetZ) < 10D || tick > 180) {
+            if (dragon.getDistance(dragon.targetX, dragon.targetY, dragon.targetZ) < TARGET_APPROACH_DISTANCE
+                    || tick > 180) {
                 target = tempTarget;
                 phase = PHASE_ATTACK;
                 tick = 0;
@@ -54,7 +58,7 @@ public class DragonAttackPunch extends DragonSpecialAttackBase {
         } else if (phase == PHASE_ATTACK) {
             if (tick > 20) speed = 3F;
 
-            if (dragon.dragonPartHead.getDistanceSqToEntity(tempTarget) < 35D) {
+            if (dragon.dragonPartHead.getDistanceSqToEntity(tempTarget) < PUNCH_DISTANCE_SQ) {
                 target.attackEntityFrom(DamageSource.causeMobDamage(dragon), 10F + getDifficulty());
                 ended = true;
             }

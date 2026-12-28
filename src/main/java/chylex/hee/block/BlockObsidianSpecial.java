@@ -46,9 +46,8 @@ public class BlockObsidianSpecial extends Block implements IBlockSubtypes {
 
     @Override
     public int onBlockPlaced(World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta) {
-        return (meta == 2)
-                ? (side == 0 || side == 1 ? 2 : side == 2 || side == 3 ? 4 : side == 4 || side == 5 ? 3 : meta)
-                : meta;
+        return (meta == metaPillarV) ? (side == 0 || side == 1 ? metaPillarV
+                : side == 2 || side == 3 ? metaPillarEW : side == 4 || side == 5 ? metaPillarNS : meta) : meta;
     }
 
     @Override

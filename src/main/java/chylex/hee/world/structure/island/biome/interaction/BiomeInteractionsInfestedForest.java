@@ -14,6 +14,11 @@ import chylex.hee.world.structure.island.biome.data.AbstractBiomeInteraction;
 
 public final class BiomeInteractionsInfestedForest {
 
+    private static final int MAX_VERTICAL_SEARCH_ATTEMPTS = 10;
+
+    private static final int MAX_PLAYER_SEARCH_ATTEMPTS = 32;
+    private static final int MAX_POSITION_SEARCH_ATTEMPTS = 64;
+
     public static class InteractionCollapsingTrees extends AbstractBiomeInteraction {
 
         private byte treesLeft, timer = -1;
@@ -32,7 +37,7 @@ public final class BiomeInteractionsInfestedForest {
 
             byte dist = (byte) (8 + rand.nextInt(10 + rand.nextInt(15))); // 8-31 blocks
 
-            for (int attempt = 0, amt = players.size(); attempt < 32; attempt++) {
+            for (int attempt = 0, amt = players.size(); attempt < MAX_PLAYER_SEARCH_ATTEMPTS; attempt++) {
                 EntityPlayer player = players.get(rand.nextInt(amt));
                 x = (int) player.posX + rand.nextInt(2 * dist) - dist;
                 z = (int) player.posZ + rand.nextInt(2 * dist) - dist;
@@ -76,13 +81,13 @@ public final class BiomeInteractionsInfestedForest {
                     entity.setDead();
                     return;
                 } else {
-                    for (int attempt = 0, xx, yy, zz; attempt < 64; attempt++) {
+                    for (int attempt = 0, xx, yy, zz; attempt < MAX_POSITION_SEARCH_ATTEMPTS; attempt++) {
                         xx = x + rand.nextInt(11) - 5;
                         zz = z + rand.nextInt(11) - 5;
                         yy = world.getHeightValue(xx, zz);
                         boolean foundLog = false;
 
-                        for (int yAttempt = 0; yAttempt < 10; yAttempt++) {
+                        for (int yAttempt = 0; yAttempt < MAX_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
                             if (world.getBlock(xx, --yy, zz) == BlockList.spooky_log) foundLog = true;
                             else if (foundLog) {
                                 attempt = 65;

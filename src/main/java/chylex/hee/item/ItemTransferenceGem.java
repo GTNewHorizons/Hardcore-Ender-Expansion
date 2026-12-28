@@ -31,6 +31,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemTransferenceGem extends ItemAbstractEnergyAcceptor {
 
+    private static final int USE_COOLDOWN_TICKS = 50;
+
     private static final GemData clientCache = new GemData();
 
     @SideOnly(Side.CLIENT)
@@ -142,7 +144,7 @@ public class ItemTransferenceGem extends ItemAbstractEnergyAcceptor {
                 GemSideEffects.performRandomEffect(entity, percBroken);
             }
 
-            ItemUtil.getTagRoot(is, true).setByte("cooldown", (byte) 50);
+            ItemUtil.getTagRoot(is, true).setByte("cooldown", (byte) USE_COOLDOWN_TICKS);
 
             PacketPipeline.sendToAllAround(entity, 64D, new C20Effect(FXType.Basic.GEM_TELEPORT_TO, entity));
             CausatumUtils.increase(player, CausatumMeters.ITEM_USAGE, 1F);

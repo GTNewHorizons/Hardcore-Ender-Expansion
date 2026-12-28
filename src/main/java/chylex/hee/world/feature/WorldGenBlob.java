@@ -51,6 +51,9 @@ import chylex.hee.world.util.IRandomAmount;
 
 public class WorldGenBlob extends WorldGenerator {
 
+    private static final double COMMON_BLOB_DISTANCE_THRESHOLD = 180D;
+    private static final double CLOSE_BLOB_DISTANCE_THRESHOLD = 340D;
+
     private enum BlobType {
 
         COMMON,
@@ -336,8 +339,8 @@ public class WorldGenBlob extends WorldGenerator {
     private BlobType getBlobType(Random rand, int x, int z) {
         double dist = MathUtil.distance(x, z);
 
-        if (dist < 180D) return BlobType.COMMON;
-        else if (dist < 340D) return typesClose.getRandomItem(rand).getObject();
+        if (dist < COMMON_BLOB_DISTANCE_THRESHOLD) return BlobType.COMMON;
+        else if (dist < CLOSE_BLOB_DISTANCE_THRESHOLD) return typesClose.getRandomItem(rand).getObject();
         else return typesFar.getRandomItem(rand).getObject();
     }
 

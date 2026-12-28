@@ -5,6 +5,7 @@ import net.minecraft.client.model.ModelSkeletonHead;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -24,7 +25,7 @@ public class RenderTileEndermanHead extends TileEntitySpecialRenderer {
         GL11.glPushMatrix();
         GL11.glDisable(GL11.GL_CULL_FACE);
 
-        if (meta != 1) {
+        if (meta != ForgeDirection.UP.ordinal()) {
             switch (meta) {
                 case 2:
                     GL11.glTranslatef(0.5F, 0.25F, 0.74F);

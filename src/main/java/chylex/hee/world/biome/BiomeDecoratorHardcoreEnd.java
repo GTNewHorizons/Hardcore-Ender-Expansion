@@ -37,6 +37,14 @@ import chylex.hee.world.util.WorldGenChance;
 
 public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
 
+    private static final double MAX_OBSIDIAN_SPIKE_DISTANCE = 120D;
+    private static final double MIN_BLOB_DISTANCE = 102D;
+    private static final double MIN_ENERGY_CLUSTER_DISTANCE = 320D;
+    private static final double MIN_ENDIUM_ORE_DISTANCE = 500D;
+    private static final double MIN_METEOROID_DISTANCE = 1280D;
+
+    private static final int MAX_END_POWDER_ORE_ATTEMPTS = 22;
+
     private final WorldGenBlob blobGen;
     private final WorldGenMeteoroid meteoroidGen;
     private final WorldGenEndPowderOre endPowderOreGen;
@@ -63,35 +71,37 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
 
         double distFromCenter = MathUtil.distance(chunk_X >> 4, chunk_Z >> 4) * 16D;
 
-        if (distFromCenter < 120D && randomGenerator.nextInt(5) == 0) {
+        if (distFromCenter < MAX_OBSIDIAN_SPIKE_DISTANCE && randomGenerator.nextInt(5) == 0) {
             Stopwatch.timeAverage("WorldGenObsidianSpike", 4);
             int xx = randX(), zz = randZ();
             spikeGen.generate(currentWorld, randomGenerator, xx, currentWorld.getTopSolidOrLiquidBlock(xx, zz), zz);
             Stopwatch.finish("WorldGenObsidianSpike");
         }
 
-        if (distFromCenter > 102D && Math.abs(randomGenerator.nextGaussian()) < 0.285D) {
+        if (distFromCenter > MIN_BLOB_DISTANCE && Math.abs(randomGenerator.nextGaussian()) < 0.285D) {
             Stopwatch.timeAverage("WorldGenBlob", 64);
             tryGenerate(blobGen, chunk_X + 16, 32 + randomGenerator.nextInt(60), chunk_Z + 16);
             Stopwatch.finish("WorldGenBlob");
         }
 
-        if (distFromCenter > 320D
-                && checkChance(0.12D + 0.45D * WorldGenChance.cubic2Incr.calculate(distFromCenter, 320D, 6400D))
+        if (distFromCenter > MIN_ENERGY_CLUSTER_DISTANCE && checkChance(
+                0.12D + 0.45D * WorldGenChance.cubic2Incr.calculate(distFromCenter, MIN_ENERGY_CLUSTER_DISTANCE, 6400D))
                 && randomGenerator.nextDouble() * randomGenerator.nextDouble() > 0.65D) {
             Stopwatch.timeAverage("WorldGenEnergyCluster", 64);
 
             for (int a = 0; a < randomGenerator.nextInt(4); a++) {
                 clusterGen.generate(currentWorld, randomGenerator, chunk_X + 8, 0, chunk_Z + 8);
-                if (!checkChance(0.1D + 0.8D * WorldGenChance.linear2Incr.calculate(distFromCenter, 320D, 6400D)))
+                if (!checkChance(
+                        0.1D + 0.8D * WorldGenChance.linear2Incr
+                                .calculate(distFromCenter, MIN_ENERGY_CLUSTER_DISTANCE, 6400D)))
                     break;
             }
 
             Stopwatch.finish("WorldGenEnergyCluster");
         }
 
-        if (distFromCenter > 500D
-                && checkChance(0.34D + 0.6D * WorldGenChance.cubic2Incr.calculate(distFromCenter, 500D, 12000D))) {
+        if (distFromCenter > MIN_ENDIUM_ORE_DISTANCE && checkChance(
+                0.34D + 0.6D * WorldGenChance.cubic2Incr.calculate(distFromCenter, MIN_ENDIUM_ORE_DISTANCE, 12000D))) {
             Stopwatch.timeAverage("WorldGenEndiumOre", 64);
 
             for (int attempt = 0, max = 1 + randomGenerator.nextInt(
@@ -105,8 +115,9 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
             Stopwatch.finish("WorldGenEndiumOre");
         }
 
-        if (distFromCenter > 1280D
-                && checkChance(WorldGenChance.linear3IncrDecr.calculate(distFromCenter, 1280D, 2700D, 15000D))
+        if (distFromCenter > MIN_METEOROID_DISTANCE
+                && checkChance(
+                        WorldGenChance.linear3IncrDecr.calculate(distFromCenter, MIN_METEOROID_DISTANCE, 2700D, 15000D))
                 && randomGenerator.nextFloat() * randomGenerator.nextFloat() > 0.666F) {
             Stopwatch.timeAverage("WorldGenMeteoroid", 64);
             for (int attempt = 0; attempt < randomGenerator.nextInt(3); attempt++)
@@ -116,7 +127,8 @@ public class BiomeDecoratorHardcoreEnd extends BiomeEndDecorator {
 
         Stopwatch.timeAverage("WorldGenEndPowderOre", 64);
 
-        for (int attempt = 0, placed = 0; attempt < 22 && placed < 4 + randomGenerator.nextInt(5); attempt++) {
+        for (int attempt = 0, placed = 0; attempt < MAX_END_POWDER_ORE_ATTEMPTS
+                && placed < 4 + randomGenerator.nextInt(5); attempt++) {
             if (tryGenerate(endPowderOreGen, randX(), 35 + randomGenerator.nextInt(92), randZ())) ++placed;
         }
 

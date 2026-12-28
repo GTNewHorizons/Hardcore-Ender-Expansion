@@ -21,6 +21,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class TileEntityTransportBeacon extends TileEntityAbstractEnergyInventory {
 
+    private static final double PLAYER_INTERACTION_DISTANCE = 8D;
+
     private boolean hasEnergy, noTampering;
     private int actualX, actualY = -1, actualZ;
     private float beamAngle;
@@ -52,7 +54,7 @@ public class TileEntityTransportBeacon extends TileEntityAbstractEnergyInventory
 
             EntityPlayer player = HardcoreEnderExpansion.proxy.getClientSidePlayer();
 
-            if (player.getDistance(xCoord, yCoord, zCoord) < 8D
+            if (player.getDistance(xCoord, yCoord, zCoord) < PLAYER_INTERACTION_DISTANCE
                     && (Math.abs(player.lastTickPosX - player.posX) > 0.0001D
                             || Math.abs(player.lastTickPosY - player.posY) > 0.0001D
                             || Math.abs(player.lastTickPosZ - player.posZ) > 0.0001D)) {

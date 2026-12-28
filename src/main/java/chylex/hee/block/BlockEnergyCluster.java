@@ -32,6 +32,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockEnergyCluster extends BlockContainer {
 
+    private static final double CAUSATUM_AWARD_DISTANCE = 6D;
+
     public static final SoundType soundTypeEnergyCluster = new SoundType("holycrapthisisloud", 5F, 1.6F) {
 
         @Override
@@ -158,8 +160,8 @@ public class BlockEnergyCluster extends BlockContainer {
         for (EntityPlayer player : (List<EntityPlayer>) world.getEntitiesWithinAABB(
                 EntityPlayer.class,
                 AxisAlignedBB.getBoundingBox(x + 0.5D, y + 0.5D, z + 0.5D, x + 0.5D, y + 0.5D, z + 0.5D)
-                        .expand(6D, 6D, 6D))) {
-            if (player.getDistance(x + 0.5D, y + 0.5D, z + 0.5D) <= 6D)
+                        .expand(CAUSATUM_AWARD_DISTANCE, CAUSATUM_AWARD_DISTANCE, CAUSATUM_AWARD_DISTANCE))) {
+            if (player.getDistance(x + 0.5D, y + 0.5D, z + 0.5D) <= CAUSATUM_AWARD_DISTANCE)
                 CausatumUtils.increase(player, CausatumMeters.END_ENERGY, 20F);
         }
 

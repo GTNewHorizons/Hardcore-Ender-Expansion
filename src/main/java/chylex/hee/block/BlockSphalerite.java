@@ -25,6 +25,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockSphalerite extends Block implements IBlockSubtypes {
 
+    private static final int META_NORMAL = 0;
+    private static final int META_STARDUST = 1;
+
     @SideOnly(Side.CLIENT)
     private IIcon[] iconArray;
 
@@ -34,8 +37,8 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
 
     @Override
     public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
-        if (meta == 1) return CollectionUtil.newList(
-                new ItemStack(BlockList.sphalerite, 1, 0),
+        if (meta == META_STARDUST) return CollectionUtil.newList(
+                new ItemStack(BlockList.sphalerite, 1, META_NORMAL),
                 new ItemStack(ItemList.stardust, 1 + world.rand.nextInt(3 + MathUtil.ceil(fortune * 0.49D)), 0));
         else return super.getDrops(world, x, y, z, meta, fortune);
     }
@@ -43,15 +46,15 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
     @Override
     public final void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
         super.harvestBlock(world, player, x, y, z, meta);
-        if (meta == 1) CausatumUtils.increase(player, CausatumMeters.END_ORE_MINING, 4);
+        if (meta == META_STARDUST) CausatumUtils.increase(player, CausatumMeters.END_ORE_MINING, 4);
     }
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
         switch (is.getItemDamage()) {
-            case 0:
+            case META_NORMAL:
                 return "tile.sphalerite";
-            case 1:
+            case META_STARDUST:
                 return "tile.sphalerite.stardust";
             default:
                 return "";
@@ -61,8 +64,8 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        list.add(new ItemStack(item, 1, 0));
-        list.add(new ItemStack(item, 1, 1));
+        list.add(new ItemStack(item, 1, META_NORMAL));
+        list.add(new ItemStack(item, 1, META_STARDUST));
     }
 
     @Override
@@ -75,7 +78,7 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
         iconArray = new IIcon[2];
-        iconArray[0] = iconRegister.registerIcon("hardcoreenderexpansion:sphalerite");
-        iconArray[1] = iconRegister.registerIcon("hardcoreenderexpansion:sphalerite_stardust");
+        iconArray[META_NORMAL] = iconRegister.registerIcon("hardcoreenderexpansion:sphalerite");
+        iconArray[META_STARDUST] = iconRegister.registerIcon("hardcoreenderexpansion:sphalerite_stardust");
     }
 }

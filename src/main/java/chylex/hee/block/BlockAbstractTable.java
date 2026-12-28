@@ -20,6 +20,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public abstract class BlockAbstractTable extends BlockAbstractInventory {
 
+    private static final int MAX_PLACEMENT_ATTEMPTS = 20;
+
     @SideOnly(Side.CLIENT)
     private IIcon iconTop, iconSide, iconBottom;
 
@@ -57,7 +59,7 @@ public abstract class BlockAbstractTable extends BlockAbstractInventory {
                     int energyMeta = Math.min(15, 3 + (int) (amount * 0.8F));
                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                    for (int attempt = 0, placed = 0; attempt < 20 && placed < 3; attempt++) {
+                    for (int attempt = 0, placed = 0; attempt < MAX_PLACEMENT_ATTEMPTS && placed < 3; attempt++) {
                         tmpPos.set(
                                 x + world.rand.nextInt(9) - 4,
                                 y + world.rand.nextInt(9) - 4,

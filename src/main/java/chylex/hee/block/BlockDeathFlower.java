@@ -27,7 +27,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockDeathFlower extends BlockFlower {
 
-    private static int[] yOffsets = new int[] { 0, 1, 2, 3, -2, -1 };
+    private static final int DECAYED_META = 15;
+    private static final int BLACK_COLOR_META = 15;
+
+    private static final int MAX_SPAWN_ATTEMPTS = 30;
+    private static final int MAX_AIR_SEARCH_ATTEMPTS = 400;
+
+    private static final int[] yOffsets = new int[] { 0, 1, 2, 3, -2, -1 };
 
     @SideOnly(Side.CLIENT)
     private IIcon iconDeadFlower;
@@ -46,7 +52,7 @@ public class BlockDeathFlower extends BlockFlower {
         if (world.provider.dimensionId != 1 && rand.nextInt(5) <= 1) {
             int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-            if (meta > 3 && meta < 15) {
+            if (meta > 3 && meta < DECAYED_META) {
                 List<?> nearbyEndermen = world.getEntitiesWithinAABB(
                         EntityMobAngryEnderman.class,
                         AxisAlignedBB.getBoundingBox(x - 8D, y - 2D, z - 8D, x + 8D, y + 2D, z + 8D));
@@ -54,7 +60,7 @@ public class BlockDeathFlower extends BlockFlower {
 
                 BlockPosM tmpPos = BlockPosM.tmp();
 
-                for (int attempt = 0, spawned = 0; attempt < 30
+                for (int attempt = 0, spawned = 0; attempt < MAX_SPAWN_ATTEMPTS
                         && spawned < (meta / 3) + rand.nextInt(meta / 2); attempt++) {
                     tmpPos.set(x + rand.nextInt(9) - 4, -1, z + rand.nextInt(9) - 4);
 
@@ -74,7 +80,7 @@ public class BlockDeathFlower extends BlockFlower {
             }
 
             if (rand.nextInt(6) == 0) {
-                if (++meta == 15) {
+                if (++meta == DECAYED_META) {
                     BlockPosM tmpPos = BlockPosM.tmp();
 
                     for (int xx = x - 8; xx <= x + 8; xx++) {
@@ -104,7 +110,7 @@ public class BlockDeathFlower extends BlockFlower {
                                 else if (block == Blocks.torch) tmpPos.setBlock(world, Blocks.redstone_torch);
                                 else if (block == Blocks.wool || block == Blocks.carpet
                                         || block == Blocks.stained_hardened_clay)
-                                    tmpPos.setMetadata(world, 15);
+                                    tmpPos.setMetadata(world, BLACK_COLOR_META);
                                 else if (block == Blocks.quartz_block) tmpPos.setMetadata(world, 1);
                                 else if (block == Blocks.glass) tmpPos.setBlock(world, Blocks.glass_pane);
                                 else if (block instanceof BlockFlower) tmpPos.setBlock(world, Blocks.deadbush);
@@ -113,7 +119,7 @@ public class BlockDeathFlower extends BlockFlower {
                         }
                     }
 
-                    for (int attempt = 0; attempt < 400; attempt++) {
+                    for (int attempt = 0; attempt < MAX_AIR_SEARCH_ATTEMPTS; attempt++) {
                         if (tmpPos.set(x + rand.nextInt(17) - 8, y + rand.nextInt(17) - 8, z + rand.nextInt(17) - 8)
                                 .isAir(world)) {
                             tmpPos.setBlock(world, BlockList.energy_cluster);
@@ -139,7 +145,7 @@ public class BlockDeathFlower extends BlockFlower {
                     }
                 }
 
-                BlockPosM.tmp(x, y, z).setMetadata(world, Math.min(meta, 15));
+                BlockPosM.tmp(x, y, z).setMetadata(world, Math.min(meta, DECAYED_META));
             }
         }
     }
@@ -152,7 +158,7 @@ public class BlockDeathFlower extends BlockFlower {
 
         int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-        if (meta > 0 && meta < 15) {
+        if (meta > 0 && meta < DECAYED_META) {
             if (!world.isRemote) {
                 BlockPosM.tmp(x, y, z).setMetadata(world, meta - 1, 2);
                 if (!player.capabilities.isCreativeMode) --is.stackSize;
@@ -194,7 +200,8 @@ public class BlockDeathFlower extends BlockFlower {
     public void randomDisplayTick(World world, int x, int y, int z, Random rand) {
         int meta = BlockPosM.tmp(x, y, z).getMetadata(world);
 
-        if (meta > 0 && meta < 15 && (rand.nextInt(50) < meta * Math.sqrt(meta) || rand.nextInt(18 - meta) == 0)) {
+        if (meta > 0 && meta < DECAYED_META
+                && (rand.nextInt(50) < meta * Math.sqrt(meta) || rand.nextInt(18 - meta) == 0)) {
             double speedMp = 0.003D * meta;
             float colMp = 1.1F - rand.nextFloat() * 0.2F - meta * meta * 0.003F;
             HardcoreEnderExpansion.fx.portalBig(
@@ -215,14 +222,14 @@ public class BlockDeathFlower extends BlockFlower {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return meta == 15 ? iconDeadFlower : blockIcon;
+        return meta == DECAYED_META ? iconDeadFlower : blockIcon;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
         list.add(new ItemStack(item, 1, 0));
-        list.add(new ItemStack(item, 1, 15));
+        list.add(new ItemStack(item, 1, DECAYED_META));
     }
 
     @Override

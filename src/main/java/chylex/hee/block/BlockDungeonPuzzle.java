@@ -34,6 +34,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockDungeonPuzzle extends Block implements IBlockSubtypes {
 
+    public static final int PUZZLE_STATE_EVENT_ID = 69;
+
     private static final Material dungeonPuzzle = new MaterialDungeonPuzzle();
 
     public static final byte minDungeonSize = 7, maxDungeonSize = 13;
@@ -225,7 +227,7 @@ public class BlockDungeonPuzzle extends Block implements IBlockSubtypes {
 
     @Override
     public boolean onBlockEventReceived(World world, int x, int y, int z, int eventID, int eventData) {
-        if (eventID == 69) {
+        if (eventID == PUZZLE_STATE_EVENT_ID) {
             for (int a = 0; a < (eventData == 0 ? 3 : 25); a++) world.spawnParticle(
                     "flame",
                     x + world.rand.nextDouble(),

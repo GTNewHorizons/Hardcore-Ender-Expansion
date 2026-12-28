@@ -31,6 +31,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo {
 
+    private static final int DASH_END_THRESHOLD = 70;
+    private static final int DASH_START_COOLDOWN = 80;
+    private static final int DASH_HIT_COOLDOWN = DASH_END_THRESHOLD + 1;
+
+    private static final byte ATTACK_ANIMATION_DURATION = 8;
+
     private static final AttributeModifier dashModifier = (new AttributeModifier(
             UUID.fromString("69B01060-4B09-4D5C-A6FA-22BEFB9C2D02"),
             "Guardian dash speed boost",
@@ -66,15 +72,15 @@ public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo
 
         if (!worldObj.isRemote && !isDead) {
             if (dashCooldown > 0) {
-                if (--dashCooldown == 70)
+                if (--dashCooldown == DASH_END_THRESHOLD)
                     getEntityAttribute(SharedMonsterAttributes.movementSpeed).removeModifier(dashModifier);
-                else if (dashCooldown > 1 && dashCooldown < 70
+                else if (dashCooldown > 1 && dashCooldown < DASH_END_THRESHOLD
                         && ((ModCommonProxy.opMobs && rand.nextInt(3) == 0) || rand.nextInt(5) == 0))
                     --dashCooldown;
             } else if (dashCooldown == 0 && entityToAttack != null
                     && MathUtil.distance(posX - entityToAttack.posX, posZ - entityToAttack.posZ) < 4D
                     && Math.abs(posY - entityToAttack.posY) <= 3) {
-                        dashCooldown = 80;
+                        dashCooldown = DASH_START_COOLDOWN;
                         getEntityAttribute(SharedMonsterAttributes.movementSpeed).applyModifier(dashModifier);
                         PacketPipeline.sendToAllAround(
                                 this,
@@ -91,7 +97,7 @@ public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo
 
     @Override
     public boolean attackEntityAsMob(Entity entity) {
-        attackTimer = 8;
+        attackTimer = ATTACK_ANIMATION_DURATION;
         worldObj.setEntityState(this, (byte) 4);
 
         float damage = (float) this.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue();
@@ -104,10 +110,10 @@ public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo
             motionX *= 0.8D;
             motionZ *= 0.8D;
 
-            if (dashCooldown > 70) {
+            if (dashCooldown > DASH_END_THRESHOLD) {
                 motionX *= 0.5D;
                 motionZ *= 0.5D;
-                dashCooldown = 71;
+                dashCooldown = DASH_HIT_COOLDOWN;
             }
 
             EnchantmentHelper.func_151385_b(this, entity);
@@ -118,7 +124,7 @@ public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo
     @Override
     @SideOnly(Side.CLIENT)
     public void handleHealthUpdate(byte eventId) {
-        if (eventId == 4) attackTimer = 8;
+        if (eventId == 4) attackTimer = ATTACK_ANIMATION_DURATION;
         else super.handleHealthUpdate(eventId);
     }
 

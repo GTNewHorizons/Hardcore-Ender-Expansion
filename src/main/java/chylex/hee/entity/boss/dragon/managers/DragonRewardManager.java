@@ -16,15 +16,18 @@ import chylex.hee.system.util.MathUtil;
 
 public class DragonRewardManager {
 
-    private static byte[] difficultyHandicap = new byte[] { 7, 20, 70, 100 };
+    private static final byte INITIAL_DIFFICULTY_COOLDOWN = 120;
+    private static final byte DIFFICULTY_COOLDOWN = 80;
+
+    private static final byte[] difficultyHandicap = new byte[] { 7, 20, 70, 100 };
 
     private final EntityBossDragon dragon;
     private final List<UUID> deadPlayers = new ArrayList<>();
-    private int[] difficultyTimer = new int[4];
+    private final int[] difficultyTimer = new int[4];
     private float extraHandicap;
     private int finalDifficulty = -1;
 
-    private byte difficultyCooldown = 120;
+    private byte difficultyCooldown = INITIAL_DIFFICULTY_COOLDOWN;
     private boolean deadPlayerCheck;
 
     public DragonRewardManager(EntityBossDragon dragon) {
@@ -75,7 +78,7 @@ public class DragonRewardManager {
         }
 
         if (--difficultyCooldown > 0 || diff < 0 || diff > 3) return;
-        difficultyCooldown = 80;
+        difficultyCooldown = DIFFICULTY_COOLDOWN;
         difficultyTimer[diff] += dragon.angryStatus ? 2 : 1;
     }
 

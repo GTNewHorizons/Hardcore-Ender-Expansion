@@ -13,6 +13,10 @@ import gnu.trove.map.hash.TLongObjectHashMap;
 
 public class WorldGenSavefile extends WorldSavefile {
 
+    private static final long CHUNK_COORDINATE_OFFSET = 1875000L;
+    private static final long PACKED_COORDINATE_BITS = 24L;
+    private static final long PACKED_Z_MASK = (1L << PACKED_COORDINATE_BITS) - 1L;
+
     public enum WorldGenElement {
 
         DUNGEON_TOWER(1),
@@ -51,17 +55,19 @@ public class WorldGenSavefile extends WorldSavefile {
     }
 
     private final long getFromChunkPos(int x, int z) {
-        if (x >= -1875000 && z >= -1875000 && x < 1875000 && z < 1875000)
-            return ((x + 1875000L) << 24L) | (z + 1875000L);
+        if (x >= -CHUNK_COORDINATE_OFFSET && z >= -CHUNK_COORDINATE_OFFSET
+                && x < CHUNK_COORDINATE_OFFSET
+                && z < CHUNK_COORDINATE_OFFSET)
+            return ((x + CHUNK_COORDINATE_OFFSET) << PACKED_COORDINATE_BITS) | (z + CHUNK_COORDINATE_OFFSET);
         else return Long.MAX_VALUE;
     }
 
     private final int getX(long pos) {
-        return (int) ((pos >> 24L) - 1875000L);
+        return (int) ((pos >> PACKED_COORDINATE_BITS) - CHUNK_COORDINATE_OFFSET);
     }
 
     private final int getZ(long pos) {
-        return (int) ((pos & 16777215L) - 1875000L);
+        return (int) ((pos & PACKED_Z_MASK) - CHUNK_COORDINATE_OFFSET);
     }
 
     @Override

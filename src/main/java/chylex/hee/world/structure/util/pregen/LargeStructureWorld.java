@@ -56,17 +56,19 @@ public final class LargeStructureWorld {
     private LargeStructureChunk getChunk(int blockX, int blockZ) {
         if (lastActiveChunk != null && (blockX >> 4) == lastActiveChunk.x && (blockZ >> 4) == lastActiveChunk.z)
             return lastActiveChunk;
-        if (blockX < 0 || blockZ < 0 || blockX >= chunks.length * 16 || blockZ >= chunks[0].length * 16)
+        if (blockX < 0 || blockZ < 0
+                || blockX >= chunks.length * LargeStructureChunk.CHUNK_WIDTH
+                || blockZ >= chunks[0].length * LargeStructureChunk.CHUNK_WIDTH)
             return emptyFallbackChunk;
         return lastActiveChunk = chunks[blockX >> 4][blockZ >> 4];
     }
 
     private int xInChunk(int blockX) {
-        return lastActiveChunk != null ? blockX - lastActiveChunk.x * 16 : 0;
+        return lastActiveChunk != null ? blockX - lastActiveChunk.x * LargeStructureChunk.CHUNK_WIDTH : 0;
     }
 
     private int zInChunk(int blockZ) {
-        return lastActiveChunk != null ? blockZ - lastActiveChunk.z * 16 : 0;
+        return lastActiveChunk != null ? blockZ - lastActiveChunk.z * LargeStructureChunk.CHUNK_WIDTH : 0;
     }
 
     public void setBlock(int blockX, int blockY, int blockZ, Block block) {

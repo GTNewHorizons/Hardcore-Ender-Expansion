@@ -22,7 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class KnowledgeFragmentCharm extends KnowledgeFragment {
 
-    private ItemStack[] runes = new ItemStack[5];
+    private final ItemStack[] runes = new ItemStack[5];
     private ItemStack charm;
 
     public KnowledgeFragmentCharm(int globalID) {

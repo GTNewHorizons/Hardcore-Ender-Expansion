@@ -18,6 +18,8 @@ import chylex.hee.system.util.ReflectionUtils;
 
 public class EntityProjectileFlamingBall extends EntityFireball {
 
+    private static final int MAX_LIFETIME = 35;
+
     public EntityProjectileFlamingBall(World world) {
         super(world);
         setSize(0.15F, 0.15F);
@@ -40,7 +42,7 @@ public class EntityProjectileFlamingBall extends EntityFireball {
                 worldObj.playSound(posX, posY, posZ, "mob.ghast.fireball", 0.8F, rand.nextFloat() * 0.1F + 1.2F, false);
         }
 
-        if (ticksExisted > 35) setDead();
+        if (ticksExisted > MAX_LIFETIME) setDead();
     }
 
     @Override

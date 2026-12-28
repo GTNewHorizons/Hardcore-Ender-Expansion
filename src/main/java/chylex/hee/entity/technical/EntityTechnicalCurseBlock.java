@@ -22,6 +22,15 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class EntityTechnicalCurseBlock extends EntityTechnicalBase implements ICurseCaller {
 
+    private static final double MAX_PARTICLE_DISTANCE = 32D;
+    private static final double PARTICLE_DENSITY_THRESHOLD = 16D;
+
+    private static final int CURSE_TYPE_WATCHER_ID = 16;
+    private static final int OWNER_ENTITY_WATCHER_ID = 17;
+
+    private static final int DISAPPEAR_DELAY = 120;
+    private static final int CURSE_UPDATE_INTERVAL = 20;
+
     private UUID owner;
     private int ownerEntityID = -1;
     private CurseType curseType;
@@ -48,22 +57,23 @@ public class EntityTechnicalCurseBlock extends EntityTechnicalBase implements IC
 
     @Override
     protected void entityInit() {
-        dataWatcher.addObject(16, Byte.valueOf((byte) 0));
-        dataWatcher.addObject(17, -1);
+        dataWatcher.addObject(CURSE_TYPE_WATCHER_ID, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(OWNER_ENTITY_WATCHER_ID, -1);
     }
 
     @Override
     public void onUpdate() {
         if (worldObj.isRemote) {
-            if (curseType == null) curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(16) - 1);
+            if (curseType == null)
+                curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1);
 
             if (curseType != null) {
                 EntityPlayer client = HardcoreEnderExpansion.proxy.getClientSidePlayer();
 
                 double dist = client.getDistanceToEntity(this);
-                if (dist > 32D) return;
+                if (dist > MAX_PARTICLE_DISTANCE) return;
 
-                if (ownerEntityID == -1) ownerEntityID = dataWatcher.getWatchableObjectInt(17);
+                if (ownerEntityID == -1) ownerEntityID = dataWatcher.getWatchableObjectInt(OWNER_ENTITY_WATCHER_ID);
 
                 boolean forceRenderFX = client.getEntityId() == ownerEntityID
                         || (client.getHeldItem() != null && client.getHeldItem().getItem() == ItemList.curse_amulet);
@@ -72,30 +82,31 @@ public class EntityTechnicalCurseBlock extends EntityTechnicalBase implements IC
                     for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj
                             .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(1.75D, 0.1D, 1.75D))) {
                         if (entity == client) {
-                            disappearTimer = 120;
+                            disappearTimer = DISAPPEAR_DELAY;
                             break;
                         }
                     }
                 }
 
                 if (forceRenderFX || (disappearTimer > 0 && --disappearTimer > 0)) {
-                    for (int a = 0; a < 1 + rand.nextInt(dist > 16D ? 2 : 3); a++) HardcoreEnderExpansion.fx.curse(
-                            worldObj,
-                            posX + (rand.nextDouble() - 0.5D) * 3D,
-                            posY,
-                            posZ + (rand.nextDouble() - 0.5D) * 3D,
-                            curseType);
+                    for (int a = 0; a < 1 + rand.nextInt(dist > PARTICLE_DENSITY_THRESHOLD ? 2 : 3); a++)
+                        HardcoreEnderExpansion.fx.curse(
+                                worldObj,
+                                posX + (rand.nextDouble() - 0.5D) * 3D,
+                                posY,
+                                posZ + (rand.nextDouble() - 0.5D) * 3D,
+                                curseType);
                 }
             }
 
             return;
-        } else if (ticksExisted == 1) dataWatcher.updateObject(16, (byte) (curseType.damage + 1));
+        } else if (ticksExisted == 1) dataWatcher.updateObject(CURSE_TYPE_WATCHER_ID, (byte) (curseType.damage + 1));
 
-        if (ticksExisted % 20 == 1) {
+        if (ticksExisted % CURSE_UPDATE_INTERVAL == 1) {
             if (ownerEntityID == -1) {
                 for (EntityPlayer player : (List<EntityPlayer>) worldObj.playerEntities) {
                     if (player.getUniqueID().equals(owner)) {
-                        dataWatcher.updateObject(17, ownerEntityID = player.getEntityId());
+                        dataWatcher.updateObject(OWNER_ENTITY_WATCHER_ID, ownerEntityID = player.getEntityId());
                         break;
                     }
                 }

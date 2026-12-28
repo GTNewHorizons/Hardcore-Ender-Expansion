@@ -13,7 +13,7 @@ import chylex.hee.system.collections.weight.IWeightProvider;
  */
 public class LootItemStack implements IWeightProvider {
 
-    private Item item;
+    private final Item item;
     private short minDamage = 0, maxDamage = 0;
     private byte minAmount = 1, maxAmount = 1;
     private short weight = 1;

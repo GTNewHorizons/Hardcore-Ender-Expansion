@@ -8,7 +8,7 @@ public abstract class AbstractPotionData {
 
     protected Potion potion;
     protected short damageValue, requiredDamageValue;
-    private int maxLevel, maxLevelEnhanced;
+    private final int maxLevel, maxLevelEnhanced;
 
     public AbstractPotionData(Potion potion, int requiredDamageValue, int damageValue, int maxLevel,
             int maxLevelEnhanced) {

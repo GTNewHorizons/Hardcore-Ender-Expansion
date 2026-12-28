@@ -6,6 +6,8 @@ import chylex.hee.proxy.ModCommonProxy;
 
 public class DragonAttackFireball extends DragonPassiveAttackBase {
 
+    private static final double MIN_FIREBALL_DISTANCE_SQ = 400D;
+
     private byte timer;
 
     public DragonAttackFireball(EntityBossDragon dragon, int attackId) {
@@ -19,7 +21,7 @@ public class DragonAttackFireball extends DragonPassiveAttackBase {
                 >= (24 - dragon.worldObj.difficultySetting.getDifficultyId() * 4) + (dragon.angryStatus ? 5 : 20)
                         - (ModCommonProxy.opMobs ? 5 : 0)
                         - ((100 - dragon.attacks.getHealthPercentage()) >> 4)) {
-                            if (dragon.target.getDistanceSqToEntity(dragon.dragonPartHead) > 400D) {
+                            if (dragon.target.getDistanceSqToEntity(dragon.dragonPartHead) > MIN_FIREBALL_DISTANCE_SQ) {
                                 dragon.shots.createNew(ShotType.FIREBALL).setTarget(dragon.target).shoot();
                                 timer = 0;
                             } else--timer;

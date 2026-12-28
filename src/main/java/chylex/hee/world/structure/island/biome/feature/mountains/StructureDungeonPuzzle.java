@@ -14,6 +14,11 @@ import chylex.hee.world.util.Direction;
 
 public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
+    private static final int MAX_AIR_SEARCH_ATTEMPTS = 60;
+    private static final int EXTRA_DEPTH_ATTEMPT_THRESHOLD = 140;
+
+    private static final int MAX_GENERATION_ATTEMPTS = 500;
+
     private static final byte[] checkX = new byte[] { -1, -1, 1, 1 }, checkZ = new byte[] { -1, 1, -1, 1 };
 
     @Override
@@ -30,7 +35,7 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
         int checkMpX = 1 + (xSize >> 1), checkMpZ = 1 + (zSize >> 1), distX = xSize >> 1, distZ = zSize >> 1;
 
-        for (int attempt = 0, xx, yy, zz; attempt < 500; attempt++) {
+        for (int attempt = 0, xx, yy, zz; attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
             boolean canGenerate = true, foundAir = false;
 
             // find spawn place
@@ -51,7 +56,8 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
             }
 
             if (!canGenerate) continue;
-            if ((yy -= 8 - rand.nextInt(20) - (attempt > 140 ? rand.nextInt(20) : 0)) < 0) continue;
+            if ((yy -= 8 - rand.nextInt(20) - (attempt > EXTRA_DEPTH_ATTEMPT_THRESHOLD ? rand.nextInt(20) : 0)) < 0)
+                continue;
 
             for (int a = 0; a < 4; a++) {
                 if (world.isAir(xx + checkX[a] * checkMpX, yy - 1, zz + checkZ[a] * checkMpZ)
@@ -67,7 +73,7 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
             float airX = 0, airY = 0, airZ = 0;
 
-            for (int airAttempt = 0; airAttempt < 60; airAttempt++) {
+            for (int airAttempt = 0; airAttempt < MAX_AIR_SEARCH_ATTEMPTS; airAttempt++) {
                 airX = xx + rand.nextInt(31) - 15;
                 airY = yy + rand.nextInt(8) - 2;
                 airZ = zz + rand.nextInt(31) - 15;

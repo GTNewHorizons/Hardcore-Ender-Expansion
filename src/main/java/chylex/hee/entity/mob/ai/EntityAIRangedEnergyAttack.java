@@ -11,6 +11,8 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityAIRangedEnergyAttack extends EntityAIBase {
 
+    private static final double FULL_SPEED_DISTANCE_SQ = 100D;
+
     private final EntityLiving entity;
     private final double moveSpeed;
 
@@ -46,7 +48,7 @@ public class EntityAIRangedEnergyAttack extends EntityAIBase {
     public void updateTask() {
         entity.getNavigator().tryMoveToEntityLiving(
                 target,
-                entity.getDistanceSqToEntity(target) > 100D ? moveSpeed : moveSpeed * 0.5D);
+                entity.getDistanceSqToEntity(target) > FULL_SPEED_DISTANCE_SQ ? moveSpeed : moveSpeed * 0.5D);
         entity.getLookHelper().setLookPositionWithEntity(target, 25F, 25F);
 
         if (entity.getEntitySenses().canSee(target)) {

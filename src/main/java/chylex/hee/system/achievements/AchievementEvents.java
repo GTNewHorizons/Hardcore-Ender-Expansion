@@ -58,7 +58,7 @@ public final class AchievementEvents implements IQuickSavefile {
         WorldDataHandler.<QuickSavefile>get(QuickSavefile.class).setModified();
     }
 
-    private ArrayListMultimap<UUID, Achievement> delayedAchievements = ArrayListMultimap.create();
+    private final ArrayListMultimap<UUID, Achievement> delayedAchievements = ArrayListMultimap.create();
 
     private AchievementEvents() {}
 

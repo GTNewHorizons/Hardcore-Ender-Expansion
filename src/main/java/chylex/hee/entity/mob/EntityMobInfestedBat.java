@@ -9,6 +9,8 @@ import chylex.hee.mechanics.misc.Baconizer;
 
 public class EntityMobInfestedBat extends EntityBat {
 
+    private static final int SCALE_WATCHER_ID = 17;
+
     public EntityMobInfestedBat(World world) {
         super(world);
     }
@@ -16,11 +18,11 @@ public class EntityMobInfestedBat extends EntityBat {
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(17, 0.35F + rand.nextFloat() * 0.35F);
+        dataWatcher.addObject(SCALE_WATCHER_ID, 0.35F + rand.nextFloat() * 0.35F);
     }
 
     public float getScale() {
-        return dataWatcher.getWatchableObjectFloat(17);
+        return dataWatcher.getWatchableObjectFloat(SCALE_WATCHER_ID);
     }
 
     @Override
@@ -34,7 +36,7 @@ public class EntityMobInfestedBat extends EntityBat {
         super.readEntityFromNBT(nbt);
 
         float scale = nbt.getFloat("scale");
-        if (scale != 0F) dataWatcher.updateObject(17, scale);
+        if (scale != 0F) dataWatcher.updateObject(SCALE_WATCHER_ID, scale);
     }
 
     @Override

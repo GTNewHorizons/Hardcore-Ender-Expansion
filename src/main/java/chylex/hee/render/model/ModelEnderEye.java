@@ -12,9 +12,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class ModelEnderEye extends ModelBase {
 
-    private ModelRenderer head;
-    private ModelRenderer rightArm;
-    private ModelRenderer leftArm;
+    private final ModelRenderer head;
+    private final ModelRenderer rightArm;
+    private final ModelRenderer leftArm;
     private float wakeupAngle, animationAngle;
 
     public ModelEnderEye() {

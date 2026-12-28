@@ -20,6 +20,10 @@ import chylex.hee.system.util.BlockPosM;
 
 public class EntityProjectileCurse extends EntityThrowable {
 
+    private static final double CURSE_RANGE_SQ = 16D;
+
+    private static final int CURSE_TYPE_WATCHER_ID = 16;
+
     private UUID throwerID;
     private CurseType curseType;
     private boolean eternal;
@@ -36,13 +40,14 @@ public class EntityProjectileCurse extends EntityThrowable {
     }
 
     public CurseType getType() {
-        return curseType == null ? (curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(16) - 1))
+        return curseType == null
+                ? (curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1))
                 : curseType;
     }
 
     @Override
     protected void entityInit() {
-        dataWatcher.addObject(16, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(CURSE_TYPE_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
@@ -60,7 +65,7 @@ public class EntityProjectileCurse extends EntityThrowable {
                         posZ + (rand.nextDouble() - 0.5D) * 0.15D,
                         curseType);
             }
-        } else if (ticksExisted == 1) dataWatcher.updateObject(16, (byte) (curseType.damage + 1));
+        } else if (ticksExisted == 1) dataWatcher.updateObject(CURSE_TYPE_WATCHER_ID, (byte) (curseType.damage + 1));
     }
 
     @Override
@@ -69,7 +74,7 @@ public class EntityProjectileCurse extends EntityThrowable {
             if (mop.typeOfHit == MovingObjectType.ENTITY) {
                 for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj
                         .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(4D, 2D, 4D))) {
-                    if (getDistanceSqToEntity(entity) < 16D && !entity.getUniqueID().equals(throwerID)
+                    if (getDistanceSqToEntity(entity) < CURSE_RANGE_SQ && !entity.getUniqueID().equals(throwerID)
                             && !(entity instanceof IBossDisplayData))
                         worldObj.spawnEntityInWorld(
                                 new EntityTechnicalCurseEntity(worldObj, entity, curseType, eternal));

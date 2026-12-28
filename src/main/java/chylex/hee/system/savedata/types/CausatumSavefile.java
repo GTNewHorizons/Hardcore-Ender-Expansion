@@ -17,7 +17,7 @@ import gnu.trove.map.hash.TObjectFloatHashMap;
 
 public class CausatumSavefile extends WorldSavefile {
 
-    private Map<UUID, TObjectFloatHashMap<CausatumMeters>> levels = new HashMap<>();
+    private final Map<UUID, TObjectFloatHashMap<CausatumMeters>> levels = new HashMap<>();
 
     public CausatumSavefile() {
         super("causatum.nbt");

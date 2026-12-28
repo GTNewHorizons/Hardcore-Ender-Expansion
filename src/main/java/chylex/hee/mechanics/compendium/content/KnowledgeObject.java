@@ -18,7 +18,7 @@ import gnu.trove.map.hash.TIntObjectHashMap;
 public class KnowledgeObject<T extends IKnowledgeObjectInstance<?>> implements IGuiItemStackRenderer {
 
     private static int lastUsedID = 0;
-    private static final int iconDist = 12;
+    private static final int ICON_DISTANCE = 12;
     private static final TIntObjectHashMap<KnowledgeObject<?>> allObjects = new TIntObjectHashMap<>();
 
     public static <T extends IKnowledgeObjectInstance<?>> KnowledgeObject<T> getObject(Object o) {
@@ -68,8 +68,8 @@ public class KnowledgeObject<T extends IKnowledgeObjectInstance<?>> implements I
     public KnowledgeObject setPos(int x, int y) {
         if (x < 0 || y < 0) throw new IllegalArgumentException(
                 "Invalid KnowledgeObject position, x and y have to be >= 0 (" + x + "," + y + ")");
-        this.x = (x + 1) * iconDist;
-        this.y = y * iconDist;
+        this.x = (x + 1) * ICON_DISTANCE;
+        this.y = y * ICON_DISTANCE;
         return this;
     }
 

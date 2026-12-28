@@ -38,10 +38,10 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
      */
 
     public static byte smoothRenderingMode = 0;
-    private static final String linkColor = EnumChatFormatting.DARK_PURPLE.toString();
+    private static final String LINK_COLOR = EnumChatFormatting.DARK_PURPLE.toString();
 
     private String parsed;
-    private List<KnowledgeObject<?>> parsedObjects = new ArrayList<>();
+    private final List<KnowledgeObject<?>> parsedObjects = new ArrayList<>();
 
     public KnowledgeFragmentText(int globalID) {
         super(globalID);
@@ -165,7 +165,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
                 else break;
             }
 
-            build.append(linkColor);
+            build.append(LINK_COLOR);
 
             if (str.charAt(index) == ':') {
                 lastIndex = ++index;
@@ -202,7 +202,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
     private KnowledgeObject<?> getHoveredObject(FontRenderer fontRenderer, int mouseX, int mouseY, int x, int y) {
         if (!(mouseX >= x && mouseX <= x + GuiEnderCompendium.guiPageWidth - 10
                 && mouseY >= y
-                && parsed.contains(linkColor)))
+                && parsed.contains(LINK_COLOR)))
             return null;
 
         boolean origFont = fontRenderer.getUnicodeFlag();
@@ -219,7 +219,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
                 lineStr = list.get(line);
                 prevIndex = -1;
 
-                while ((index = lineStr.indexOf(linkColor, ++prevIndex)) != -1) {
+                while ((index = lineStr.indexOf(LINK_COLOR, ++prevIndex)) != -1) {
 
                     if (multiLine) multiLine = false;
                     else++count;

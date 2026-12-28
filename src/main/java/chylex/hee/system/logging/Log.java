@@ -24,7 +24,7 @@ public final class Log {
 
     public static final boolean isDeobfEnvironment;
     public static boolean forceDebugEnabled;
-    private static FastDateFormat dateFormat = FastDateFormat.getInstance("HH:mm:ss");
+    private static final FastDateFormat dateFormat = FastDateFormat.getInstance("HH:mm:ss");
     private static long lastLogReport = -1;
     private static byte obfEnvironmentWarning = 0;
 

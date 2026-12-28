@@ -8,15 +8,17 @@ import chylex.hee.world.util.Direction;
 
 public class StructureBush extends AbstractIslandStructure {
 
+    private static final int MAX_SURFACE_SEARCH_ATTEMPTS = 20;
+
     @Override
     protected boolean generate(Random rand) {
         int x = getRandomXZ(rand, 1), z = getRandomXZ(rand, 1), y = 0;
 
-        for (int yAttempt = 0; yAttempt < 20; yAttempt++) {
+        for (int yAttempt = 0; yAttempt < MAX_SURFACE_SEARCH_ATTEMPTS; yAttempt++) {
             y = 10 + rand.nextInt(50);
 
             if (world.getBlock(x, y, z) == surface()) break;
-            else if (yAttempt == 19) return false;
+            else if (yAttempt == MAX_SURFACE_SEARCH_ATTEMPTS - 1) return false;
         }
 
         world.setBlock(x, y + 1, z, BlockList.spooky_log);

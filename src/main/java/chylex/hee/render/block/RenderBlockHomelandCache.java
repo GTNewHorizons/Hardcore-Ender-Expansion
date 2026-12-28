@@ -17,7 +17,7 @@ public class RenderBlockHomelandCache extends Render {
     private static final ResourceLocation texHomelandCache = new ResourceLocation(
             "hardcoreenderexpansion:textures/entity/homeland_cache.png");
 
-    private ModelHomelandCache model = new ModelHomelandCache();
+    private final ModelHomelandCache model = new ModelHomelandCache();
 
     @Override
     public void doRender(Entity entity, double x, double y, double z, float rotationYaw, float partialTickTime) {

@@ -32,6 +32,11 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class EntityProjectileSpatialDash extends EntityThrowable {
 
+    private static final int INSTANT_UPDATE_CYCLES = 48;
+    private static final int EXTENDED_LIFETIME_STEPS = 48;
+    private static final int BASE_LIFETIME_STEPS = 28;
+    private static final int THROWER_COLLISION_GRACE_STEPS = 5;
+
     private List<Enum> enhancements = new ArrayList<>();
     private byte ticks;
 
@@ -61,9 +66,11 @@ public class EntityProjectileSpatialDash extends EntityThrowable {
         onEntityUpdate();
 
         if (!worldObj.isRemote) {
-            for (int cycles = enhancements.contains(SpatialDashGemEnhancements.INSTANT) ? 48 : 1; cycles
-                    > 0; cycles--) {
-                if (++ticks > (enhancements.contains(SpatialDashGemEnhancements.RANGE) ? 48 : 28)) setDead();
+            for (int cycles = enhancements.contains(SpatialDashGemEnhancements.INSTANT) ? INSTANT_UPDATE_CYCLES
+                    : 1; cycles > 0; cycles--) {
+                if (++ticks > (enhancements.contains(SpatialDashGemEnhancements.RANGE) ? EXTENDED_LIFETIME_STEPS
+                        : BASE_LIFETIME_STEPS))
+                    setDead();
 
                 Vec3 vecPos = Vec3.createVectorHelper(posX, posY, posZ);
                 Vec3 vecPosWithMotion = Vec3.createVectorHelper(posX + motionX, posY + motionY, posZ + motionZ);
@@ -84,7 +91,7 @@ public class EntityProjectileSpatialDash extends EntityThrowable {
                 EntityLivingBase thrower = getThrower();
 
                 for (Entity e : collisionList) {
-                    if (e.canBeCollidedWith() && (e != thrower || ticks >= 5)) {
+                    if (e.canBeCollidedWith() && (e != thrower || ticks >= THROWER_COLLISION_GRACE_STEPS)) {
                         AxisAlignedBB aabb = e.boundingBox.expand(0.3F, 0.3F, 0.3F);
                         MovingObjectPosition mopTest = aabb.calculateIntercept(vecPos, hitVec);
 

@@ -50,7 +50,7 @@ import gnu.trove.list.array.TByteArrayList;
 
 public class ComponentTower extends ComponentLargeStructureWorld implements ITileEntityGenerator {
 
-    private static final byte roomHeight = 6;
+    private static final byte ROOM_HEIGHT = 6;
 
     public static final WeightedLootList lootTower = new WeightedLootList(
             new LootItemStack[] { new LootItemStack(Blocks.web).setWeight(220),
@@ -185,7 +185,7 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
 
         // WALL LAYOUT
 
-        int topY = islandY + roomHeight * roomAmount;
+        int topY = islandY + ROOM_HEIGHT * roomAmount;
 
         for (int a = 0; a < 2; a++) {
             for (int b = 0; b < 5; b++) {
@@ -205,7 +205,7 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
         // ROOM CONTENT
 
         for (int a = 0, ladderMeta, yy; a < roomAmount; a++) {
-            yy = islandY + roomHeight * a;
+            yy = islandY + ROOM_HEIGHT * a;
             ladderMeta = getMetadataWithOffset(Blocks.ladder, a % 2 == 0 ? 2 : 3);
             for (int py = yy + 1; py <= yy + 6; py++)
                 structure.setBlock(centerX, py, centerZ - 3 + 6 * (a % 2), Blocks.ladder, ladderMeta);
@@ -1076,7 +1076,7 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
 
             MobSpawnerBaseLogic logic = ((TileEntityCustomSpawner) tile).getSpawnerLogic();
             if (logic instanceof TowerEndermanSpawnerLogic)
-                ((TowerEndermanSpawnerLogic) logic).setSpawnEffects(effects).setTestingY(minY, minY + roomHeight - 2);
+                ((TowerEndermanSpawnerLogic) logic).setSpawnEffects(effects).setTestingY(minY, minY + ROOM_HEIGHT - 2);
         } else if (key.startsWith("Head:")) {
             ((TileEntityEndermanHead) tile).setRotation(DragonUtil.tryParse(StringUtils.split(key, ":", 2)[1], 0));
         } else if (key.equals("Head")) {

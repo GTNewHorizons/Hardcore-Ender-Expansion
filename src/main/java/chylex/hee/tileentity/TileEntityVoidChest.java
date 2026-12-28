@@ -8,6 +8,10 @@ import chylex.hee.system.util.MathUtil;
 
 public class TileEntityVoidChest extends TileEntity {
 
+    private static final double PLAYER_ACCESS_DISTANCE_SQ = 64D;
+
+    private static final int UPDATE_INTERVAL = 80;
+
     public float lidAnim;
     public float prevLidAnim;
     public int openedAmount;
@@ -17,7 +21,7 @@ public class TileEntityVoidChest extends TileEntity {
     public void updateEntity() {
         super.updateEntity();
 
-        if (++ticksExisted % 80 == 0)
+        if (++ticksExisted % UPDATE_INTERVAL == 0)
             worldObj.addBlockEvent(xCoord, yCoord, zCoord, Blocks.ender_chest, 1, openedAmount);
 
         prevLidAnim = lidAnim;
@@ -74,6 +78,6 @@ public class TileEntityVoidChest extends TileEntity {
 
     public boolean canPlayerUse(EntityPlayer player) {
         return worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
-                && player.getDistanceSq(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D) <= 64D;
+                && player.getDistanceSq(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D) <= PLAYER_ACCESS_DISTANCE_SQ;
     }
 }

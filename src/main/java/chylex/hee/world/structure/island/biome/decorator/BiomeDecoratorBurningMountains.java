@@ -17,6 +17,14 @@ import chylex.hee.world.structure.island.biome.feature.mountains.StructureResour
 
 public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
 
+    private static final int MAX_SCORCHING_FLAMEWEED_VERTICAL_ATTEMPTS = 8;
+    private static final int MAX_MINE_FLAMEWEED_VERTICAL_ATTEMPTS = 10;
+    private static final int MINING_SPOT_RETRY_THRESHOLD = 50;
+
+    private static final int MAX_LAVA_POOL_ATTEMPTS = 550;
+    private static final int MAX_FLAMEWEED_ATTEMPTS = 420;
+    private static final int MAX_RESOURCE_PIT_ATTEMPTS = 12;
+
     @Override
     protected final IslandBiomeBase getBiome() {
         return IslandBiomeBase.burningMountains;
@@ -61,7 +69,7 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
 
         // LAVA POOLS
         if (!data.hasDeviation(IslandBiomeBurningMountains.SINGLE_LAVA_ONLY)) {
-            for (int attempt = 0, placed = 0, placedMax = 4 + rand.nextInt(10); attempt < 550
+            for (int attempt = 0, placed = 0, placedMax = 4 + rand.nextInt(10); attempt < MAX_LAVA_POOL_ATTEMPTS
                     && placed < placedMax; attempt++) {
                 if (generateStructure(genLavaPool)) ++placed;
             }
@@ -89,7 +97,7 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
         }
 
         // FLAMEWEED
-        for (int attempt = 0, xx, yy, zz, lava; attempt < 420; attempt++) {
+        for (int attempt = 0, xx, yy, zz, lava; attempt < MAX_FLAMEWEED_ATTEMPTS; attempt++) {
             xx = getRandomXZ(rand, 48);
             zz = getRandomXZ(rand, 48);
             yy = 10 + rand.nextInt(65);
@@ -107,7 +115,7 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
                 px = xx + MathUtil.floor((rand.nextDouble() - 0.5D) * rand.nextDouble() * 65D);
                 pz = zz + MathUtil.floor((rand.nextDouble() - 0.5D) * rand.nextDouble() * 65D);
 
-                for (int yAttempt = 0; yAttempt < 8; yAttempt++) {
+                for (int yAttempt = 0; yAttempt < MAX_SCORCHING_FLAMEWEED_VERTICAL_ATTEMPTS; yAttempt++) {
                     py = yy + rand.nextInt(11) - 5;
 
                     if (world.isAir(px, py, pz) && world.getBlock(px, py - 1, pz) == BlockList.end_terrain) {
@@ -132,8 +140,9 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
 
     public void genMine() {
         // RESOURCE PIT
-        for (int attempt = 0, placed = 0, placedMax = 3 + rand.nextInt(3 + rand.nextInt(4)); attempt < 12
-                && placed < placedMax; attempt++) {
+        for (int attempt = 0, placed = 0,
+                placedMax = 3 + rand.nextInt(3 + rand.nextInt(4)); attempt < MAX_RESOURCE_PIT_ATTEMPTS
+                        && placed < placedMax; attempt++) {
             if (generateStructure(genResourcePit)) ++placed;
         }
 
@@ -147,7 +156,7 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
                 zz = getRandomXZ(rand, 8);
                 yy = 60 - rand.nextInt(20 + rand.nextInt(32));
 
-                for (int yAttempt = 0; yAttempt < 10; yAttempt++) {
+                for (int yAttempt = 0; yAttempt < MAX_MINE_FLAMEWEED_VERTICAL_ATTEMPTS; yAttempt++) {
                     ++yy;
 
                     if (world.isAir(xx, yy, zz) && world.getBlock(xx, yy - 1, zz) == BlockList.end_terrain) {
@@ -163,7 +172,7 @@ public class BiomeDecoratorBurningMountains extends IslandBiomeDecorator {
 
         for (int attempt = 0, attemptAmount = 90 + rand.nextInt(20), placed = 0; attempt < attemptAmount; attempt++) {
             if (generateStructure(genMiningSpot)) {
-                if (++placed < 50 && rand.nextInt(5) != 0) --attempt;
+                if (++placed < MINING_SPOT_RETRY_THRESHOLD && rand.nextInt(5) != 0) --attempt;
                 else if (rand.nextBoolean()) --attemptAmount;
             }
         }

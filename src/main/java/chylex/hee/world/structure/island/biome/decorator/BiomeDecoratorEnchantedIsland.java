@@ -26,6 +26,17 @@ import gnu.trove.map.hash.TObjectIntHashMap;
 
 public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
 
+    private static final int MAX_MOSS_POSITION_ATTEMPTS = 6;
+    private static final int MAX_MOSS_SURFACE_SEARCH_ATTEMPTS = 7;
+    private static final int MAX_MOSS_VERTICAL_PLACEMENT_ATTEMPTS = 5;
+
+    private static final int MAX_ENDERMAN_POSITION_ATTEMPTS = 30;
+
+    private static final int MAX_CELLAR_ATTEMPTS = 20;
+    private static final int MAX_SWAMP_GOO_LAKE_ATTEMPTS = 450;
+    private static final int MAX_GOO_LAKE_ATTEMPTS = 170;
+    private static final int MAX_ROAD_ATTEMPTS = 36;
+
     @Override
     protected final IslandBiomeBase getBiome() {
         return IslandBiomeBase.enchantedIsland;
@@ -45,15 +56,16 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
         // HIDDEN CELLAR
         genCellar.setVariation(EnchantedIslandVariation.HOMELAND);
 
-        for (int attempt = 0, placed = 0; attempt < 20 && placed < 4 + rand.nextInt(3); attempt++) {
+        for (int attempt = 0, placed = 0; attempt < MAX_CELLAR_ATTEMPTS && placed < 4 + rand.nextInt(3); attempt++) {
             if (genCellar.generateInWorld(world, rand, getBiome())) ++placed;
         }
 
         // GOO LAKES
         boolean swamp = data.hasDeviation(IslandBiomeEnchantedIsland.GOO_SWAMP);
 
-        for (int attempt = 0, placed = 0, amount = rand.nextInt(3) + 5; attempt < (swamp ? 450 : 170)
-                && placed < (swamp ? amount * 3 : amount); attempt++) {
+        for (int attempt = 0, placed = 0,
+                amount = rand.nextInt(3) + 5; attempt < (swamp ? MAX_SWAMP_GOO_LAKE_ATTEMPTS : MAX_GOO_LAKE_ATTEMPTS)
+                        && placed < (swamp ? amount * 3 : amount); attempt++) {
             if (generateStructure(genGooLake)) ++placed;
         }
 
@@ -97,7 +109,7 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
         }
 
         // OBSIDIAN ROADS
-        for (int attempt = 0, placed = 0, placedMax = 8 + rand.nextInt(5); attempt < 36
+        for (int attempt = 0, placed = 0, placedMax = 8 + rand.nextInt(5); attempt < MAX_ROAD_ATTEMPTS
                 && placed < placedMax; attempt++) {
             if (generateStructure(genRoads)) ++placed;
         }
@@ -141,7 +153,7 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
             enderman.setHomelandRole(role);
             map.adjustOrPutValue(role, 1, 1);
 
-            for (int posAttempt = 0, xx, yy, zz; posAttempt < 30; posAttempt++) {
+            for (int posAttempt = 0, xx, yy, zz; posAttempt < MAX_ENDERMAN_POSITION_ATTEMPTS; posAttempt++) {
                 xx = rand.nextInt(ComponentIsland.size - 40) + 20;
                 zz = rand.nextInt(ComponentIsland.size - 40) + 20;
                 yy = world.getHighestY(xx, zz);
@@ -184,7 +196,7 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
         // HIDDEN CELLAR
         genCellar.setVariation(EnchantedIslandVariation.LABORATORY);
 
-        for (int attempt = 0, placed = 0; attempt < 20 && placed < 4 + rand.nextInt(3); attempt++) {
+        for (int attempt = 0, placed = 0; attempt < MAX_CELLAR_ATTEMPTS && placed < 4 + rand.nextInt(3); attempt++) {
             if (genCellar.generateInWorld(world, rand, getBiome())) ++placed;
         }
 
@@ -194,13 +206,13 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
         // VIOLET MOSS
         for (int amount = 30 + rand.nextInt(6) + rand.nextInt(8), attempt, yAttempt, xx, yy, zz, tmpY, clumps,
                 placeAttempt, px, py, pz, placed = 0; amount > 0; amount--) {
-            for (attempt = 0; attempt < 6; attempt++) {
+            for (attempt = 0; attempt < MAX_MOSS_POSITION_ATTEMPTS; attempt++) {
                 xx = rand.nextInt(ComponentIsland.size - 30) + 15;
                 zz = rand.nextInt(ComponentIsland.size - 30) + 15;
                 if ((yy = world.getHighestY(xx, zz)) == 0 || world.getBlock(xx, yy, zz) != BlockList.end_terrain)
                     continue;
 
-                for (yAttempt = 0; yAttempt < 7; yAttempt++) {
+                for (yAttempt = 0; yAttempt < MAX_MOSS_SURFACE_SEARCH_ATTEMPTS; yAttempt++) {
                     tmpY = yy - rand.nextInt(20);
 
                     if (tmpY > 0 && world.getBlock(xx, tmpY, zz) == BlockList.end_terrain
@@ -218,7 +230,7 @@ public class BiomeDecoratorEnchantedIsland extends IslandBiomeDecorator {
                         pz = zz + MathUtil.floor(25F * (rand.nextFloat() - 0.5F) * rand.nextFloat());
                         py = yy + rand.nextInt(4);
 
-                        for (yAttempt = 0; yAttempt < 5; yAttempt++) {
+                        for (yAttempt = 0; yAttempt < MAX_MOSS_VERTICAL_PLACEMENT_ATTEMPTS; yAttempt++) {
                             if (world.getBlock(px, py - 1, pz) == BlockList.end_terrain && world.isAir(px, py, pz)) {
                                 world.setBlock(
                                         px,

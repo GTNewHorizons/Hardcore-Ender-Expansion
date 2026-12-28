@@ -16,7 +16,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemCharm extends Item {
 
-    private static final byte iconsBackAmount = 17, iconsForeAmount = 13;
+    private static final byte ICONS_BACK_AMOUNT = 17, ICONS_FORE_AMOUNT = 13;
 
     @SideOnly(Side.CLIENT)
     private IIcon[] iconArrayBack, iconArrayFore;
@@ -67,14 +67,14 @@ public class ItemCharm extends Item {
     @SideOnly(Side.CLIENT)
     @Override
     public void registerIcons(IIconRegister iconRegister) {
-        iconArrayBack = new IIcon[iconsBackAmount];
-        iconArrayFore = new IIcon[iconsForeAmount];
+        iconArrayBack = new IIcon[ICONS_BACK_AMOUNT];
+        iconArrayFore = new IIcon[ICONS_FORE_AMOUNT];
 
-        for (int a = 0; a < iconsBackAmount; a++) {
+        for (int a = 0; a < ICONS_BACK_AMOUNT; a++) {
             iconArrayBack[a] = iconRegister.registerIcon(iconString + "_back_" + a);
         }
 
-        for (int a = 0; a < iconsForeAmount; a++) {
+        for (int a = 0; a < ICONS_FORE_AMOUNT; a++) {
             iconArrayFore[a] = iconRegister.registerIcon(iconString + "_fore_" + a);
         }
     }

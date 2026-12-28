@@ -31,6 +31,12 @@ import cpw.mods.fml.client.FMLClientHandler;
 
 public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
 
+    private static final double POTION_EFFECT_DISTANCE_SQ = 5D;
+
+    private static final int MAX_LIFETIME_TICKS = 200;
+
+    private static final int RIDER_NAME_WATCHER_ID = 16;
+
     private List<Enum> pearlTypes = new ArrayList<>();
     private EntityPlayer ride = null;
     private short life = 0;
@@ -72,7 +78,7 @@ public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
     @Override
     public void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, ride == null ? "" : ride.getCommandSenderName());
+        dataWatcher.addObject(RIDER_NAME_WATCHER_ID, ride == null ? "" : ride.getCommandSenderName());
     }
 
     @Override
@@ -81,7 +87,7 @@ public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
 
         if (!worldObj.isRemote) {
             if (ride != null) {
-                dataWatcher.updateObject(16, ride.getCommandSenderName());
+                dataWatcher.updateObject(RIDER_NAME_WATCHER_ID, ride.getCommandSenderName());
                 updateRidePosition();
                 ride.fallDistance = 0F;
                 ride.setPosition(posX, posY + ride.height, posZ);
@@ -98,10 +104,10 @@ public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
                 }
             }
 
-            if (++life > 200) setDead();
+            if (++life > MAX_LIFETIME_TICKS) setDead();
         } else {
             EntityClientPlayerMP clientPlayer = FMLClientHandler.instance().getClient().thePlayer;
-            if (dataWatcher.getWatchableObjectString(16).equals(clientPlayer.getCommandSenderName()))
+            if (dataWatcher.getWatchableObjectString(RIDER_NAME_WATCHER_ID).equals(clientPlayer.getCommandSenderName()))
                 clientPlayer.setPosition(posX, posY + clientPlayer.height, posZ);
         }
     }
@@ -153,7 +159,7 @@ public class EntityProjectileEnhancedEnderPearl extends EntityEnderPearl {
                             for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj
                                     .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(5D, 3D, 5D))) {
                                 double dist = entity.getDistanceSqToEntity(this);
-                                if (dist <= 5D) entity.addPotionEffect(
+                                if (dist <= POTION_EFFECT_DISTANCE_SQ) entity.addPotionEffect(
                                         new PotionEffect(
                                                 Potion.moveSlowdown.id,
                                                 80 + (int) (10D * (6D - dist)),

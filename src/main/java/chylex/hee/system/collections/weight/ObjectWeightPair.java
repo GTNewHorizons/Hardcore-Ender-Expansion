@@ -6,8 +6,8 @@ public class ObjectWeightPair<T> implements IWeightProvider {
         return new ObjectWeightPair<>(obj, weight);
     }
 
-    private T obj;
-    private int weight;
+    private final T obj;
+    private final int weight;
 
     private ObjectWeightPair(T obj, int weight) {
         this.obj = obj;

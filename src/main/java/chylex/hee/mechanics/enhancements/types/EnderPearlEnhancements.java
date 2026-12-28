@@ -24,7 +24,7 @@ public enum EnderPearlEnhancements implements IEnhancementEnum {
     RIDING(new SimpleItemSelector(Items.lead));
 
     private final String name;
-    private IRepresentativeItemSelector itemSelector;
+    private final IRepresentativeItemSelector itemSelector;
 
     private EnderPearlEnhancements(IRepresentativeItemSelector itemSelector) {
         this.name = EnhancementEnumHelper.getName(this, EnumChatFormatting.RED);

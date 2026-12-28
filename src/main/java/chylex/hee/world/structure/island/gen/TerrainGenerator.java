@@ -12,7 +12,7 @@ import chylex.hee.world.structure.island.biome.IslandBiomeBase;
 public class TerrainGenerator {
 
     private final IslandBiomeBase biome;
-    private NoiseGeneratorOctaves noiseGen1, noiseGen2, noiseGen3, noiseGen4;
+    private final NoiseGeneratorOctaves noiseGen1, noiseGen2, noiseGen3, noiseGen4;
     private double[] noiseData1, noiseData2, noiseData3, noiseData4;
     private double[] densities;
 

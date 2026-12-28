@@ -30,7 +30,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class StardustDecomposition {
 
     private static final List<ItemPattern> patterns = new ArrayList<>();
-    private static IdentityHashMap<Item, short[]> blacklist = new IdentityHashMap<>();
+    private static final IdentityHashMap<Item, short[]> blacklist = new IdentityHashMap<>();
 
     public static void addToBlacklist(ItemPattern pattern) {
         patterns.add(pattern);

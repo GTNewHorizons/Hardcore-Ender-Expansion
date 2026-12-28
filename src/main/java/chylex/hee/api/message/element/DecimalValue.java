@@ -20,7 +20,7 @@ public class DecimalValue extends Precondition<Double> {
         return new DecimalValue(Double.MIN_VALUE, 0);
     }
 
-    private double minValue, maxValue;
+    private final double minValue, maxValue;
 
     private DecimalValue(double minValue, double maxValue) {
         this.minValue = minValue;

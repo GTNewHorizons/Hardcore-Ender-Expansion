@@ -22,6 +22,9 @@ import gnu.trove.set.hash.TIntHashSet;
 
 public class LargeStructureChunk {
 
+    static final int CHUNK_WIDTH = 16;
+    private static final int CHUNK_AREA = CHUNK_WIDTH * CHUNK_WIDTH;
+
     public final int x, z;
     private final int ySize;
     private int minBlockY, maxBlockY;
@@ -33,7 +36,7 @@ public class LargeStructureChunk {
     private final Map<String, ITileEntityGenerator> storedTileEntities = new HashMap<>();
     private final Map<ChunkCoordIntPair, Entity> storedEntities = new HashMap<>();
 
-    private TIntHashSet alreadyGeneratedXZ = new TIntHashSet(256);
+    private final TIntHashSet alreadyGeneratedXZ = new TIntHashSet(CHUNK_AREA);
 
     public LargeStructureChunk(int x, int z, int ySize) {
         this.x = x;
@@ -42,12 +45,16 @@ public class LargeStructureChunk {
         this.minBlockY = ySize;
         this.maxBlockY = 0;
 
-        this.storedBlocks = new Block[256 * ySize];
-        this.storedMetadata = new byte[256 * ySize];
+        this.storedBlocks = new Block[CHUNK_AREA * ySize];
+        this.storedMetadata = new byte[CHUNK_AREA * ySize];
     }
 
     public void setBlock(int xInChunk, int yInChunk, int zInChunk, Block block, int metadata, boolean scheduleUpdate) {
-        if (xInChunk < 0 || xInChunk >= 16 || yInChunk < 0 || yInChunk >= ySize || zInChunk < 0 || zInChunk >= 16) {
+        if (xInChunk < 0 || xInChunk >= CHUNK_WIDTH
+                || yInChunk < 0
+                || yInChunk >= ySize
+                || zInChunk < 0
+                || zInChunk >= CHUNK_WIDTH) {
             if (Log.isDebugEnabled()) Thread.dumpStack();
             Log.debug("Placing block at invalid coordinates: $0,$1,$2", xInChunk, yInChunk, zInChunk);
             return;
@@ -56,7 +63,7 @@ public class LargeStructureChunk {
         if (yInChunk < minBlockY) minBlockY = yInChunk;
         if (yInChunk > maxBlockY) maxBlockY = yInChunk;
 
-        int index = yInChunk * 256 + xInChunk * 16 + zInChunk;
+        int index = yInChunk * CHUNK_AREA + xInChunk * CHUNK_WIDTH + zInChunk;
         storedBlocks[index] = block;
         storedMetadata[index] = (byte) metadata;
 
@@ -64,29 +71,37 @@ public class LargeStructureChunk {
     }
 
     public Block getBlock(int xInChunk, int yInChunk, int zInChunk) {
-        if (xInChunk < 0 || xInChunk >= 16 || yInChunk < 0 || yInChunk >= ySize || zInChunk < 0 || zInChunk >= 16) {
+        if (xInChunk < 0 || xInChunk >= CHUNK_WIDTH
+                || yInChunk < 0
+                || yInChunk >= ySize
+                || zInChunk < 0
+                || zInChunk >= CHUNK_WIDTH) {
             if (Log.isDebugEnabled()) Thread.dumpStack();
             Log.debug("Getting block at invalid coordinates: $0,$1,$2", xInChunk, yInChunk, zInChunk);
             return Blocks.air;
         }
 
-        Block block = storedBlocks[yInChunk * 256 + xInChunk * 16 + zInChunk];
+        Block block = storedBlocks[yInChunk * CHUNK_AREA + xInChunk * CHUNK_WIDTH + zInChunk];
         return block == null ? Blocks.air : block;
     }
 
     public int getMetadata(int xInChunk, int yInChunk, int zInChunk) {
-        if (xInChunk < 0 || xInChunk >= 16 || yInChunk < 0 || yInChunk >= ySize || zInChunk < 0 || zInChunk >= 16) {
+        if (xInChunk < 0 || xInChunk >= CHUNK_WIDTH
+                || yInChunk < 0
+                || yInChunk >= ySize
+                || zInChunk < 0
+                || zInChunk >= CHUNK_WIDTH) {
             if (Log.isDebugEnabled()) Thread.dumpStack();
             Log.debug("Getting block metadata at invalid coordinates: $0,$1,$2", xInChunk, yInChunk, zInChunk);
             return 0;
         }
 
-        return storedMetadata[yInChunk * 256 + xInChunk * 16 + zInChunk];
+        return storedMetadata[yInChunk * CHUNK_AREA + xInChunk * CHUNK_WIDTH + zInChunk];
     }
 
     public void addTileEntityGenerator(int xInChunk, int yInChunk, int zInChunk, String key,
             ITileEntityGenerator tileGen) {
-        storedTileEntityClues.put(yInChunk * 256 + xInChunk * 16 + zInChunk, key);
+        storedTileEntityClues.put(yInChunk * CHUNK_AREA + xInChunk * CHUNK_WIDTH + zInChunk, key);
         storedTileEntities.put(key, tileGen);
     }
 
@@ -99,7 +114,7 @@ public class LargeStructureChunk {
     }
 
     public boolean isBlockScheduledForUpdate(int xInChunk, int yInChunk, int zInChunk) {
-        return scheduledForUpdate.contains(yInChunk * 256 + xInChunk * 16 + zInChunk);
+        return scheduledForUpdate.contains(yInChunk * CHUNK_AREA + xInChunk * CHUNK_WIDTH + zInChunk);
     }
 
     public int getHighestBlockY() {
@@ -114,12 +129,12 @@ public class LargeStructureChunk {
                 continueY = true;
         Block block;
 
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                if (!alreadyGeneratedXZ.contains(x * 16 + z)) {
+        for (int x = 0; x < CHUNK_WIDTH; x++) {
+            for (int z = 0; z < CHUNK_WIDTH; z++) {
+                if (!alreadyGeneratedXZ.contains(x * CHUNK_WIDTH + z)) {
                     for (int y = minBlockY; y <= maxBlockY && continueY; y++) {
                         if (continueY && y == maxBlockY) {
-                            alreadyGeneratedXZ.add(x * 16 + z);
+                            alreadyGeneratedXZ.add(x * CHUNK_WIDTH + z);
 
                             for (Iterator<Entry<ChunkCoordIntPair, Entity>> iter = storedEntities.entrySet()
                                     .iterator(); iter.hasNext();) {
@@ -157,26 +172,27 @@ public class LargeStructureChunk {
                             continueY = structure.placeBlockAndUpdateUnsafe(
                                     block,
                                     getMetadata(x, y, z),
-                                    addX + this.x * 16 + x,
+                                    addX + this.x * CHUNK_WIDTH + x,
                                     addY + y,
-                                    addZ + this.z * 16 + z,
+                                    addZ + this.z * CHUNK_WIDTH + z,
                                     world,
                                     bb);
                         else continueY = structure.placeBlockUnsafe(
                                 block,
                                 getMetadata(x, y, z),
-                                addX + this.x * 16 + x,
+                                addX + this.x * CHUNK_WIDTH + x,
                                 addY + y,
-                                addZ + this.z * 16 + z,
+                                addZ + this.z * CHUNK_WIDTH + z,
                                 world,
                                 bb);
 
-                        if (continueY && hasTileEntities && storedTileEntityClues.containsKey(y * 256 + x * 16 + z)) {
-                            String key = storedTileEntityClues.get(y * 256 + x * 16 + z);
+                        if (continueY && hasTileEntities
+                                && storedTileEntityClues.containsKey(y * CHUNK_AREA + x * CHUNK_WIDTH + z)) {
+                            String key = storedTileEntityClues.get(y * CHUNK_AREA + x * CHUNK_WIDTH + z);
                             TileEntity tileEntity = structure.getBlockTileEntityUnsafe(
-                                    addX + this.x * 16 + x,
+                                    addX + this.x * CHUNK_WIDTH + x,
                                     addY + y,
-                                    addZ + this.z * 16 + z,
+                                    addZ + this.z * CHUNK_WIDTH + z,
                                     world,
                                     bb);
 

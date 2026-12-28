@@ -1,6 +1,7 @@
 package chylex.hee.tileentity;
 
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -30,7 +31,7 @@ public class TileEntityEndermanHead extends TileEntityAbstractSynchronized {
 
     public void setRotation(int rotation) {
         this.rotation = (byte) rotation;
-        this.meta = 1;
+        this.meta = (byte) ForgeDirection.UP.ordinal();
         synchronize();
     }
 

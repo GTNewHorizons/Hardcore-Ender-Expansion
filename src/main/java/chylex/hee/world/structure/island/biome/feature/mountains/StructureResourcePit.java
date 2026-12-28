@@ -11,6 +11,8 @@ import chylex.hee.world.structure.island.biome.feature.AbstractIslandStructure;
 
 public class StructureResourcePit extends AbstractIslandStructure {
 
+    private static final int MAX_GENERATION_ATTEMPTS = 60;
+
     @Override
     protected boolean generate(Random rand) {
         double rad = rand.nextDouble() * 2.5D + 3.5D;
@@ -25,7 +27,7 @@ public class StructureResourcePit extends AbstractIslandStructure {
             for (int z = -irad; z <= irad; z++) holes[x + irad][z + irad] = x * x + z * z <= rad * rad;
         }
 
-        for (int attempt = 0, x, z; attempt < 60; attempt++) {
+        for (int attempt = 0, x, z; attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
             x = getRandomXZ(rand, 8);
             z = getRandomXZ(rand, 8);
 

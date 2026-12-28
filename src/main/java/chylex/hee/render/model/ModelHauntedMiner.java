@@ -14,9 +14,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class ModelHauntedMiner extends ModelBase {
 
-    private ModelRenderer head, chest, torso, bottom;
-    private ModelRenderer leftArm, leftHand, leftThumb;
-    private ModelRenderer rightArm, rightHand, rightThumb;
+    private final ModelRenderer head, chest, torso, bottom;
+    private final ModelRenderer leftArm, leftHand, leftThumb;
+    private final ModelRenderer rightArm, rightHand, rightThumb;
 
     public ModelHauntedMiner() {
         textureWidth = 64;

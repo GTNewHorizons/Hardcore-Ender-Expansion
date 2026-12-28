@@ -10,11 +10,13 @@ import chylex.hee.system.util.BlockPosM;
 
 public class WorldGenEnergyCluster extends WorldGenerator {
 
+    private static final int MAX_GENERATION_ATTEMPTS = 50;
+
     @Override
     public boolean generate(World world, Random rand, int x, int y, int z) {
         BlockPosM tmpPos = BlockPosM.tmp();
 
-        for (int attempt = 0; attempt < 50; attempt++) {
+        for (int attempt = 0; attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
             tmpPos.set(x + 4 + rand.nextInt(8), 10 + rand.nextInt(108), z + 4 + rand.nextInt(8));
 
             if (tmpPos.isAir(world)) {

@@ -12,6 +12,13 @@ import chylex.hee.system.util.MathUtil;
 
 public class DragonAttackFireburst extends DragonSpecialAttackBase {
 
+    private static final double FIREBURST_APPROACH_THRESHOLD = 90D;
+    private static final double STOP_SHOOTING_THRESHOLD = 30D;
+
+    private static final int INITIAL_WAIT_DURATION = 60;
+    private static final int MAX_SEARCH_ATTEMPTS = 10;
+    private static final int FINAL_WAIT_DURATION = 110;
+
     private Entity target;
     private byte shootTimer;
     private byte shotAmount;
@@ -43,12 +50,12 @@ public class DragonAttackFireburst extends DragonSpecialAttackBase {
                 } else {
                     if (MathUtil.distance(dragon.targetX - dragon.posX, dragon.targetZ - dragon.posZ) < 60D) {
                         target = null;
-                        waitTimer = 60;
+                        waitTimer = INITIAL_WAIT_DURATION;
 
                         double dist = 10D;
                         Vec3 vec = Vec3.createVectorHelper(dragon.motionX, 0D, dragon.motionZ).normalize();
 
-                        for (int attempt = 0; attempt < 10; attempt++) {
+                        for (int attempt = 0; attempt < MAX_SEARCH_ATTEMPTS; attempt++) {
                             dragon.targetX = dragon.posX + vec.xCoord * dist + (rand.nextDouble() - 0.5D) * 4D;
                             dragon.targetZ = dragon.posZ + vec.zCoord * dist + (rand.nextDouble() - 0.5D) * 4D;
 
@@ -67,8 +74,8 @@ public class DragonAttackFireburst extends DragonSpecialAttackBase {
             double dist = MathUtil.distance(dragon.targetX - dragon.posX, dragon.targetZ - dragon.posZ);
             boolean stopShooting = false;
 
-            if (dist < 90D && (waitTimer <= 0 || --waitTimer <= 0)) {
-                if (dist < 30D) stopShooting = true;
+            if (dist < FIREBURST_APPROACH_THRESHOLD && (waitTimer <= 0 || --waitTimer <= 0)) {
+                if (dist < STOP_SHOOTING_THRESHOLD) stopShooting = true;
                 else if (++shootTimer > 13 - getDifficulty() * 2 - (ModCommonProxy.opMobs ? 3 : 0)) {
                     dragon.shots.createNew(ShotType.FIREBALL).setTarget(target).setRandom().shoot();
                     shootTimer = 0;
@@ -78,7 +85,7 @@ public class DragonAttackFireburst extends DragonSpecialAttackBase {
             }
 
             if (stopShooting) {
-                waitTimer = 110;
+                waitTimer = FINAL_WAIT_DURATION;
                 shootTimer = shotAmount = 0;
                 target = null;
 

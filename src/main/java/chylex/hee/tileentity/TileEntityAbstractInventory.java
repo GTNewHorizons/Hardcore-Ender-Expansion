@@ -14,7 +14,7 @@ public abstract class TileEntityAbstractInventory extends TileEntity implements 
 
     protected ItemStack[] items;
     private String customName;
-    private TIntHashSet slotIndexesToUpdateBecauseTheMotherfuckingHoppersDoNotCallAnythingToNotifyTheTileEntity = new TIntHashSet();
+    private final TIntHashSet slotIndexesToUpdateBecauseTheMotherfuckingHoppersDoNotCallAnythingToNotifyTheTileEntity = new TIntHashSet();
 
     public TileEntityAbstractInventory() {
         items = new ItemStack[getSizeInventory()];

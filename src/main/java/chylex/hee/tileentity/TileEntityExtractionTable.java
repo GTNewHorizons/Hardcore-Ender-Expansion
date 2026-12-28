@@ -24,10 +24,15 @@ import chylex.hee.system.util.MathUtil;
 
 public class TileEntityExtractionTable extends TileEntityAbstractTable {
 
-    private static final int[] slotsTop = new int[] { 0 }, slotsSides = new int[] { 1, 2 };
-    private static final float maxStoredEnergy = EnergyChunkData.energyDrainUnit * 15F;
+    private static final int MAX_PLACEMENT_ATTEMPTS = 8;
+    private static final int MAX_PLACEMENTS = 4;
 
-    private byte leakTimer = 100;
+    private static final byte LEAK_INTERVAL = 100;
+
+    private static final int[] slotsTop = new int[] { 0 }, slotsSides = new int[] { 1, 2 };
+    private static final float MAX_STORED_ENERGY = EnergyChunkData.energyDrainUnit * 15F;
+
+    private byte leakTimer = LEAK_INTERVAL;
 
     @Override
     protected float getDrainAmount() {
@@ -41,7 +46,7 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
         if (!worldObj.isRemote && leakTimer < 0
                 || (leakTimer -= (items[2] == null || items[2].getItem() != ItemList.instability_orb ? 16
                         : Math.max(0, 16 - items[2].stackSize))) < 0) {
-            leakTimer = 100;
+            leakTimer = LEAK_INTERVAL;
 
             if (storedEnergy >= EnergyChunkData.minSignificantEnergy) {
                 float release = EnergyChunkData.energyDrainUnit * 0.08F + (float) Math.sqrt(storedEnergy) * 0.005F;
@@ -84,7 +89,8 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
                 if (release >= EnergyChunkData.minSignificantEnergy) {
                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                    for (int attempt = 0, placed = 0; attempt < 8 && placed < 4; attempt++) {
+                    for (int attempt = 0, placed = 0; attempt < MAX_PLACEMENT_ATTEMPTS
+                            && placed < MAX_PLACEMENTS; attempt++) {
                         tmpPos.set(
                                 xCoord + worldObj.rand.nextInt(7) - 3,
                                 yCoord + worldObj.rand.nextInt(7) - 3,
@@ -122,7 +128,7 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
     @Override
     protected boolean onWorkFinished() {
         float energy = EnergyValues.getItemEnergy(items[0]);
-        if (storedEnergy + energy > maxStoredEnergy) return false;
+        if (storedEnergy + energy > MAX_STORED_ENERGY) return false;
 
         storedEnergy += energy;
         if ((items[0].stackSize -= 1) <= 0) items[0] = null;
@@ -133,7 +139,7 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
 
     @Override
     public float getMaxStoredEnergy() {
-        return maxStoredEnergy;
+        return MAX_STORED_ENERGY;
     }
 
     @Override

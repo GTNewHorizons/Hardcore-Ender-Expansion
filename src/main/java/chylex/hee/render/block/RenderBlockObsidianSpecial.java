@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.world.IBlockAccess;
 
+import chylex.hee.block.BlockObsidianSpecial;
 import chylex.hee.proxy.ModCommonProxy;
 import chylex.hee.render.BlockRenderHelper;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
@@ -23,9 +24,9 @@ public class RenderBlockObsidianSpecial implements ISimpleBlockRenderingHandler 
             RenderBlocks renderer) {
         int meta = world.getBlockMetadata(x, y, z);
 
-        if (meta == 3)
+        if (meta == BlockObsidianSpecial.metaPillarNS)
             renderer.uvRotateEast = renderer.uvRotateWest = renderer.uvRotateTop = renderer.uvRotateBottom = 1;
-        else if (meta == 4) renderer.uvRotateSouth = renderer.uvRotateNorth = 1;
+        else if (meta == BlockObsidianSpecial.metaPillarEW) renderer.uvRotateSouth = renderer.uvRotateNorth = 1;
 
         boolean flag = renderer.renderStandardBlock(block, x, y, z);
         renderer.uvRotateSouth = renderer.uvRotateEast = renderer.uvRotateWest = 0;

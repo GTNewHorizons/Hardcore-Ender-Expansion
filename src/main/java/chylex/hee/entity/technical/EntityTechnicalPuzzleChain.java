@@ -13,6 +13,8 @@ import chylex.hee.world.util.Direction;
 
 public class EntityTechnicalPuzzleChain extends EntityTechnicalBase {
 
+    private static final int CHAIN_UPDATE_INTERVAL = 8;
+
     private byte dir;
 
     public EntityTechnicalPuzzleChain(World world) {
@@ -32,7 +34,7 @@ public class EntityTechnicalPuzzleChain extends EntityTechnicalBase {
     public void onUpdate() {
         if (worldObj.isRemote) return;
 
-        if (ticksExisted % 8 == 1) {
+        if (ticksExisted % CHAIN_UPDATE_INTERVAL == 1) {
             setPosition(posX + Direction.offsetX[dir], posY, posZ + Direction.offsetZ[dir]);
 
             BlockPosM tmpPos = BlockPosM.tmp(this);

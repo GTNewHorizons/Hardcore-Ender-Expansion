@@ -71,10 +71,33 @@ import chylex.hee.world.util.Direction;
 public class EntityBossDragon extends EntityLiving
         implements IBossDisplayData, IEntityMultiPart, IMob, IIgnoreEnderGoo {
 
+    private static final int ANGRY_WATCHER_ID = 17;
+    private static final int WING_SPEED_WATCHER_ID = 18;
+    private static final int INITIAL_SPAWN_COOLDOWN = 1200;
+    private static final double MAX_TARGET_DISTANCE_SQ = 22500D;
+    private static final double MIN_TARGET_DISTANCE_SQ = 90D;
+    private static final double TARGET_CHANGE_DISTANCE_SQ = 4600D;
+    private static final int SPAWN_UPDATE_INTERVAL = 20;
+    private static final int ANGER_CHECK_INTERVAL = 10;
+    private static final int HEALTH_REGEN_INTERVAL = 10;
+    private static final int VIABLE_PLAYER_CHECK_INTERVAL = 10;
+    private static final int PLAYER_ABSENCE_CHECK_INTERVAL = 40;
+    private static final int ATTACK_INTERRUPTION_COOLDOWN = 500;
+    private static final int MOVEMENT_BUFFER_SIZE = 64;
+    private static final int MOVEMENT_BUFFER_MASK = MOVEMENT_BUFFER_SIZE - 1;
+    private static final int DEATH_DURATION_TICKS = 200;
+    private static final byte PORTAL_BASE_Y = 64;
+    private static final byte PORTAL_RADIUS = 4;
+    private static final int PORTAL_CLEARANCE_HEIGHT = 32;
+    private static final int DEATH_XP_START_TICK = 150;
+    private static final int DEATH_EXPLOSION_START_TICK = 180;
+    private static final int DEATH_ESSENCE_START_TICK = 40;
+    private static final int DEATH_ESSENCE_END_TICK = 140;
+
     public static final byte ATTACK_FIREBALL = 0, ATTACK_BITE = 1;
     public static long lastUpdate;
 
-    private double[][] movementBuffer = new double[64][2];
+    private final double[][] movementBuffer = new double[MOVEMENT_BUFFER_SIZE][2];
     private int movementBufferIndex = -1;
 
     public EntityDragonPart[] dragonPartArray;
@@ -101,7 +124,7 @@ public class EntityBossDragon extends EntityLiving
     public int nextAttackTicks;
     public byte dragonHurtTime;
 
-    public int spawnCooldown = 1200, lastAttackInterruption = -600;
+    public int spawnCooldown = INITIAL_SPAWN_COOLDOWN, lastAttackInterruption = -600;
     public byte loadTimer = 10;
     public double moveSpeedMp = 1D;
 
@@ -163,20 +186,22 @@ public class EntityBossDragon extends EntityLiving
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(17, Byte.valueOf((byte) 0));
-        dataWatcher.addObject(18, 1F);
+        dataWatcher.addObject(ANGRY_WATCHER_ID, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(WING_SPEED_WATCHER_ID, 1F);
     }
 
     @Override
     public void onLivingUpdate() {
         if (freezeAI) {
-            if (ticksExisted % 10 == 0 && !attacks.getViablePlayers().isEmpty()) freezeAI = noViablePlayers = false;
+            if (ticksExisted % VIABLE_PLAYER_CHECK_INTERVAL == 0 && !attacks.getViablePlayers().isEmpty())
+                freezeAI = noViablePlayers = false;
             else return;
         } else {
-            if (noViablePlayers && ticksExisted % 10 == 0 && !attacks.getViablePlayers().isEmpty())
+            if (noViablePlayers && ticksExisted % VIABLE_PLAYER_CHECK_INTERVAL == 0
+                    && !attacks.getViablePlayers().isEmpty())
                 noViablePlayers = false;
 
-            if (ticksExisted % 40 == 0 && attacks.getViablePlayers().isEmpty()) {
+            if (ticksExisted % PLAYER_ABSENCE_CHECK_INTERVAL == 0 && attacks.getViablePlayers().isEmpty()) {
                 noViablePlayers = true;
 
                 if (worldObj.getClosestPlayerToEntity(this, 180D) == null) {
@@ -191,7 +216,7 @@ public class EntityBossDragon extends EntityLiving
         angryStatus = isAngry();
 
         if (!worldObj.isRemote) {
-            if (spawnCooldown > 0 && --spawnCooldown > 0 && ticksExisted % 20 == 0) {
+            if (spawnCooldown > 0 && --spawnCooldown > 0 && ticksExisted % SPAWN_UPDATE_INTERVAL == 0) {
                 for (EntityPlayer player : attacks.getViablePlayers()) {
                     if (BlockPosM.tmp(player).moveDown().getBlock(worldObj) == Blocks.end_stone) {
                         spawnCooldown = 0;
@@ -206,7 +231,7 @@ public class EntityBossDragon extends EntityLiving
                 }
             }
 
-            if (loadTimer == 0 && !angryStatus && ticksExisted % 10 == 0) {
+            if (loadTimer == 0 && !angryStatus && ticksExisted % ANGER_CHECK_INTERVAL == 0) {
                 DragonSavefile save = WorldDataHandler.get(DragonSavefile.class);
 
                 if (save.countCrystals() <= 2 + save.getDragonDeathAmount() || attacks.getHealthPercentage() <= 80) {
@@ -348,11 +373,11 @@ public class EntityBossDragon extends EntityLiving
                         targetY,
                         targetZ + rand.nextGaussian() * 2D);
 
-                if ((target != null && target.isDead) || distFromTargetSq > 22500D)
+                if ((target != null && target.isDead) || distFromTargetSq > MAX_TARGET_DISTANCE_SQ)
                     forceAttackEnd = forceNewTarget = true;
 
-                if (forceNewTarget || distFromTargetSq < 90D
-                        || distFromTargetSq > 22500D
+                if (forceNewTarget || distFromTargetSq < MIN_TARGET_DISTANCE_SQ
+                        || distFromTargetSq > MAX_TARGET_DISTANCE_SQ
                         || isCollidedHorizontally
                         || isCollidedVertically) {
                     setNewTarget();
@@ -510,10 +535,10 @@ public class EntityBossDragon extends EntityLiving
         currentAttack.onDamageTaken(event.damage);
         amount = event.damage;
 
-        boolean shouldChangeTarget = (target != null && getDistanceSqToEntity(target) < 4600D
+        boolean shouldChangeTarget = (target != null && getDistanceSqToEntity(target) < TARGET_CHANGE_DISTANCE_SQ
                 && (!angryStatus || rand.nextInt(3) != 0));
 
-        if (shouldChangeTarget && ticksExisted - lastAttackInterruption >= 500) {
+        if (shouldChangeTarget && ticksExisted - lastAttackInterruption >= ATTACK_INTERRUPTION_COOLDOWN) {
             trySetTarget(null);
             lastAttackInterruption = ticksExisted;
 
@@ -564,19 +589,20 @@ public class EntityBossDragon extends EntityLiving
 
                     if (tmpPos.y > 40 && tmpPos.getBlock(worldObj) == Blocks.fire) tmpPos.setAir(worldObj);
                 }
-            } else if (deathTicks > 150 && deathTicks % 5 == 0)
+            } else if (deathTicks > DEATH_XP_START_TICK && deathTicks % 5 == 0)
                 DragonUtil.spawnXP(this, 550 + (250 * (rewards.getFinalDifficulty() >> 2)));
             else if (deathTicks == 191) {
                 for (EntityPlayer player : (List<EntityPlayer>) worldObj.playerEntities)
                     player.addStat(AchievementManager.GO_INTO_THE_END, 1);
-            } else if (deathTicks == 200) DragonUtil.spawnXP(this, 4000);
+            } else if (deathTicks == DEATH_DURATION_TICKS) DragonUtil.spawnXP(this, 4000);
 
-            if (deathTicks > 40 && deathTicks < 140) rewards.spawnEssence(worldObj, (int) posX, (int) posZ);
+            if (deathTicks > DEATH_ESSENCE_START_TICK && deathTicks < DEATH_ESSENCE_END_TICK)
+                rewards.spawnEssence(worldObj, (int) posX, (int) posZ);
         } else if (deathTicks > 20 && worldObj.isRemote) {
             int amount = 1 + deathTicks / 40, xx = DragonUtil.portalEffectX, zz = DragonUtil.portalEffectZ;
-            byte bottomY = 64, portalSize = 4;
+            byte bottomY = PORTAL_BASE_Y, portalSize = PORTAL_RADIUS;
 
-            for (int iy = bottomY - 1; iy <= bottomY + 32; ++iy) {
+            for (int iy = bottomY - 1; iy <= bottomY + PORTAL_CLEARANCE_HEIGHT; ++iy) {
                 for (int ix = xx - portalSize; ix <= xx + portalSize; ix++) {
                     for (int iz = zz - portalSize; iz <= zz + portalSize; iz++) {
                         double distSq = MathUtil.square(ix - xx) + MathUtil.square(iz - zz);
@@ -610,7 +636,7 @@ public class EntityBossDragon extends EntityLiving
             }
         }
 
-        if (deathTicks >= 180 && deathTicks <= 200) {
+        if (deathTicks >= DEATH_EXPLOSION_START_TICK && deathTicks <= DEATH_DURATION_TICKS) {
             worldObj.spawnParticle(
                     "hugeexplosion",
                     posX + (rand.nextFloat() - 0.5F) * 8F,
@@ -624,7 +650,7 @@ public class EntityBossDragon extends EntityLiving
         moveEntity(0D, 0.1D, 0D);
         renderYawOffset = rotationYaw += 20F;
 
-        if (deathTicks == 200 && !worldObj.isRemote) {
+        if (deathTicks == DEATH_DURATION_TICKS && !worldObj.isRemote) {
             DragonUtil.spawnXP(this, 2000);
             createEnderPortal(MathUtil.floor(posX), MathUtil.floor(posZ));
             DragonChunkManager.release(this);
@@ -634,10 +660,10 @@ public class EntityBossDragon extends EntityLiving
 
     private void createEnderPortal(int x, int z) {
         BlockEndPortal.field_149948_a = true;
-        byte portalSize = 4, bottomY = 64;
+        byte portalSize = PORTAL_RADIUS, bottomY = PORTAL_BASE_Y;
         BlockPosM tmpPos = BlockPosM.tmp();
 
-        for (int yy = bottomY - 1; yy <= bottomY + 32; yy++) {
+        for (int yy = bottomY - 1; yy <= bottomY + PORTAL_CLEARANCE_HEIGHT; yy++) {
             for (int xx = x - portalSize; xx <= x + portalSize; xx++) {
                 for (int zz = z - portalSize; zz <= z + portalSize; zz++) {
                     double distSq = MathUtil.square(xx - x) + MathUtil.square(zz - z);
@@ -669,7 +695,8 @@ public class EntityBossDragon extends EntityLiving
 
     public double[] getMovementOffsets(int offset, float partialTickTime) {
         partialTickTime = getHealth() <= 0F ? 0F : 1F - partialTickTime;
-        int index = movementBufferIndex - offset & 63, prevIndex = movementBufferIndex - offset - 1 & 63;
+        int index = movementBufferIndex - offset & MOVEMENT_BUFFER_MASK,
+                prevIndex = movementBufferIndex - offset - 1 & MOVEMENT_BUFFER_MASK;
 
         return new double[] {
                 movementBuffer[index][0]
@@ -688,7 +715,7 @@ public class EntityBossDragon extends EntityLiving
                 }
 
                 healingEnderCrystal = null;
-            } else if (ticksExisted % 10 == 0 && getHealth() < getMaxHealth())
+            } else if (ticksExisted % HEALTH_REGEN_INTERVAL == 0 && getHealth() < getMaxHealth())
                 setHealth(getHealth() + (ModCommonProxy.opMobs ? 2F : 1F));
         }
 
@@ -867,19 +894,19 @@ public class EntityBossDragon extends EntityLiving
     }
 
     public void setAngry(boolean angry) {
-        dataWatcher.updateObject(17, Byte.valueOf(angry ? (byte) 1 : (byte) 0));
+        dataWatcher.updateObject(ANGRY_WATCHER_ID, Byte.valueOf(angry ? (byte) 1 : (byte) 0));
     }
 
     public boolean isAngry() {
-        return (dataWatcher.getWatchableObjectByte(17) & 1) != 0;
+        return (dataWatcher.getWatchableObjectByte(ANGRY_WATCHER_ID) & 1) != 0;
     }
 
     public void setWingSpeed(float wingSpeed) {
-        dataWatcher.updateObject(18, wingSpeed);
+        dataWatcher.updateObject(WING_SPEED_WATCHER_ID, wingSpeed);
     }
 
     public float getWingSpeed() {
-        return dataWatcher.getWatchableObjectFloat(18);
+        return dataWatcher.getWatchableObjectFloat(WING_SPEED_WATCHER_ID);
     }
 
     @Override

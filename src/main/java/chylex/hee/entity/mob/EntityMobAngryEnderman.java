@@ -30,6 +30,12 @@ import chylex.hee.system.util.BlockPosM;
 
 public class EntityMobAngryEnderman extends EntityMob implements IEndermanRenderer, IIgnoreEnderGoo {
 
+    private static final double ATTACK_TELEPORT_DISTANCE_SQ = 256D;
+
+    private static final int SCREAMING_WATCHER_ID = 18;
+    private static final int DESPAWN_WATCHER_ID = 19;
+    private static final int MAX_TELEPORT_ATTEMPTS = 64;
+
     private static final UUID aggroSpeedBoostID = UUID.fromString("020E0DFB-87AE-4653-9556-831010E291A0");
     private static final AttributeModifier aggroSpeedBoost = new AttributeModifier(
             aggroSpeedBoostID,
@@ -54,8 +60,8 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(18, Byte.valueOf((byte) 1));
-        dataWatcher.addObject(19, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(SCREAMING_WATCHER_ID, Byte.valueOf((byte) 1));
+        dataWatcher.addObject(DESPAWN_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
@@ -106,7 +112,7 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
 
         if (!worldObj.isRemote && isEntityAlive()) {
             if (entityToAttack != null) {
-                if (entityToAttack.getDistanceSqToEntity(this) > 256D && teleportDelay++ >= 30
+                if (entityToAttack.getDistanceSqToEntity(this) > ATTACK_TELEPORT_DISTANCE_SQ && teleportDelay++ >= 30
                         && teleportToEntity(entityToAttack)) {
                     teleportDelay = 0;
                 }
@@ -243,7 +249,7 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
             setScreaming(true);
 
             if (source instanceof EntityDamageSourceIndirect && entityToAttack == null) {
-                for (int attempt = 0; attempt < 64; ++attempt) {
+                for (int attempt = 0; attempt < MAX_TELEPORT_ATTEMPTS; ++attempt) {
                     if (teleportRandomly()) return true;
                 }
 
@@ -273,11 +279,11 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
 
     @Override
     public boolean isScreaming() {
-        return dataWatcher.getWatchableObjectByte(18) > 0;
+        return dataWatcher.getWatchableObjectByte(SCREAMING_WATCHER_ID) > 0;
     }
 
     public void setScreaming(boolean isScreaming) {
-        dataWatcher.updateObject(18, Byte.valueOf((byte) (isScreaming ? 1 : 0)));
+        dataWatcher.updateObject(SCREAMING_WATCHER_ID, Byte.valueOf((byte) (isScreaming ? 1 : 0)));
     }
 
     @Override
@@ -286,13 +292,13 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
     }
 
     public void setCanDespawn(boolean canDespawn) {
-        dataWatcher.updateObject(19, Byte.valueOf((byte) (canDespawn ? 0 : 1)));
+        dataWatcher.updateObject(DESPAWN_WATCHER_ID, Byte.valueOf((byte) (canDespawn ? 0 : 1)));
     }
 
     @Override
     public void writeEntityToNBT(NBTTagCompound nbt) {
         super.writeEntityToNBT(nbt);
-        nbt.setBoolean("canDespawn", dataWatcher.getWatchableObjectByte(19) == 0);
+        nbt.setBoolean("canDespawn", dataWatcher.getWatchableObjectByte(DESPAWN_WATCHER_ID) == 0);
     }
 
     @Override
@@ -303,7 +309,7 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
 
     @Override
     protected void despawnEntity() {
-        if (dataWatcher.getWatchableObjectByte(19) == 0) super.despawnEntity();
+        if (dataWatcher.getWatchableObjectByte(DESPAWN_WATCHER_ID) == 0) super.despawnEntity();
     }
 
     @Override

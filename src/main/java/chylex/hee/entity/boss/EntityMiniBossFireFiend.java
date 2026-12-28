@@ -45,6 +45,14 @@ import cpw.mods.fml.common.Optional;
 public class EntityMiniBossFireFiend extends EntityFlying
         implements IBossDisplayData, IIgnoreEnderGoo, IMobInfoProvider {
 
+    private static final int ANGLE_CHANGE_TIMEOUT = 122;
+    private static final int MAX_GOLEM_CALL_ATTEMPTS = 3;
+    private static final double GOLEM_PLAYER_RANGE = 16D;
+    private static final double MAX_NEARBY_PLAYER_RANGE = 164D;
+
+    private static final int ATTACK_WATCHER_ID = 16;
+    private static final int ANGRY_WATCHER_ID = 17;
+
     private static final byte ATTACK_NONE = 0, ATTACK_FIREBALLS = 1, ATTACK_FLAMES = 2;
 
     private boolean isAngry;
@@ -71,8 +79,8 @@ public class EntityMiniBossFireFiend extends EntityFlying
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, (byte) 0);
-        dataWatcher.addObject(17, (byte) 0);
+        dataWatcher.addObject(ATTACK_WATCHER_ID, (byte) 0);
+        dataWatcher.addObject(ANGRY_WATCHER_ID, (byte) 0);
     }
 
     @Override
@@ -87,7 +95,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
         super.onLivingUpdate();
 
         if (worldObj.isRemote) {
-            byte attack = dataWatcher.getWatchableObjectByte(16);
+            byte attack = dataWatcher.getWatchableObjectByte(ATTACK_WATCHER_ID);
 
             if (attack == ATTACK_FLAMES) {
                 for (int a = 0; a < 5; a++) HardcoreEnderExpansion.fx.flame(
@@ -98,7 +106,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
                         8);
             } else timer = 0;
 
-            if (!isAngry && dataWatcher.getWatchableObjectByte(17) == 1) isAngry = true;
+            if (!isAngry && dataWatcher.getWatchableObjectByte(ANGRY_WATCHER_ID) == 1) isAngry = true;
 
             if (isAngry) {
                 for (int a = 0; a < 2; a++) HardcoreEnderExpansion.fx.flame(
@@ -137,10 +145,11 @@ public class EntityMiniBossFireFiend extends EntityFlying
         if (Math.abs(targetYDiff) > 1D) motionY -= Math.abs(targetYDiff) * 0.0045D * Math.signum(targetYDiff);
 
         if (ticksExisted == 1) targetAngleChangeDir = rand.nextBoolean();
-        else if (rand.nextInt(195) == 0 || (targetAngleTimer > 122 || (targetAngleTimer += rand.nextInt(2)) > 122)) {
-            targetAngleChangeDir = !targetAngleChangeDir;
-            targetAngleTimer = 0;
-        }
+        else if (rand.nextInt(195) == 0 || (targetAngleTimer > ANGLE_CHANGE_TIMEOUT
+                || (targetAngleTimer += rand.nextInt(2)) > ANGLE_CHANGE_TIMEOUT)) {
+                    targetAngleChangeDir = !targetAngleChangeDir;
+                    targetAngleTimer = 0;
+                }
 
         targetAngle += (targetAngleChangeDir ? 1 : -1) * 0.02F;
         double[] vec = DragonUtil.getNormalizedVector(
@@ -176,11 +185,12 @@ public class EntityMiniBossFireFiend extends EntityFlying
                                 player.boundingBox.expand(16D, 16D, 16D));
                         if (golems.isEmpty()) continue;
 
-                        for (int attempt = 0, called = ModCommonProxy.opMobs ? 3 : 2; attempt < 3 && !golems.isEmpty()
+                        for (int attempt = 0, called = ModCommonProxy.opMobs ? 3 : 2; attempt < MAX_GOLEM_CALL_ATTEMPTS
+                                && !golems.isEmpty()
                                 && called > 0; attempt++) {
                             EntityMobFireGolem golem = golems.remove(rand.nextInt(golems.size()));
 
-                            if (player.getDistanceToEntity(golem) <= 16D) {
+                            if (player.getDistanceToEntity(golem) <= GOLEM_PLAYER_RANGE) {
                                 golem.setTarget(player);
                                 PacketPipeline.sendToAllAround(
                                         this,
@@ -197,7 +207,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
                 if (!hasCalledGolems) {
                     currentAttack = rand.nextInt(3) != 0 ? ATTACK_FIREBALLS : ATTACK_FLAMES;
                     if (currentAttack == ATTACK_FLAMES && prevAttack == ATTACK_FLAMES) currentAttack = ATTACK_FIREBALLS;
-                    dataWatcher.updateObject(16, currentAttack);
+                    dataWatcher.updateObject(ATTACK_WATCHER_ID, currentAttack);
                     prevAttack = currentAttack;
                     timer = 0;
                 }
@@ -221,7 +231,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
                     worldObj.spawnEntityInWorld(controlledFireballs.get(a));
                 }
             } else if (timer >= (amt + 2) * speed) {
-                dataWatcher.updateObject(16, currentAttack = ATTACK_NONE);
+                dataWatcher.updateObject(ATTACK_WATCHER_ID, currentAttack = ATTACK_NONE);
                 timer = 0;
                 controlledFireballs.clear();
             } else if (timer >= 2) {
@@ -248,7 +258,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
                 }
 
                 timer = 0;
-                dataWatcher.updateObject(16, currentAttack = ATTACK_NONE);
+                dataWatcher.updateObject(ATTACK_WATCHER_ID, currentAttack = ATTACK_NONE);
             }
         }
 
@@ -275,7 +285,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
         List<EntityPlayer> allNearby = worldObj
                 .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(164D, 164D, 164D));
 
-        allNearby.removeIf(player -> player.getDistanceToEntity(this) > 164D || player.isDead);
+        allNearby.removeIf(player -> player.getDistanceToEntity(this) > MAX_NEARBY_PLAYER_RANGE || player.isDead);
 
         return allNearby;
     }
@@ -293,7 +303,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
 
         if (getHealth() <= getMaxHealth() * 0.4F) {
             isAngry = true;
-            dataWatcher.updateObject(17, Byte.valueOf((byte) 1));
+            dataWatcher.updateObject(ANGRY_WATCHER_ID, Byte.valueOf((byte) 1));
         }
     }
 
@@ -353,7 +363,8 @@ public class EntityMiniBossFireFiend extends EntityFlying
     @Override
     public void readEntityFromNBT(NBTTagCompound nbt) {
         super.readEntityFromNBT(nbt);
-        if ((isAngry = nbt.getBoolean("isAngry")) == true) dataWatcher.updateObject(17, Byte.valueOf((byte) 1));
+        if ((isAngry = nbt.getBoolean("isAngry")) == true)
+            dataWatcher.updateObject(ANGRY_WATCHER_ID, Byte.valueOf((byte) 1));
     }
 
     @Override

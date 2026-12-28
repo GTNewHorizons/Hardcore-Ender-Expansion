@@ -20,6 +20,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockRavagedBrick extends Block implements IBlockSubtypes {
 
+    private static final int SPAWNER_HARDNESS_THRESHOLD = 24;
+
     public static byte metaNormal = 0, metaCracked = 1, metaDamaged1 = 2, metaDamaged2 = 3, metaDamaged3 = 4,
             metaDamaged4 = 5, metaAmount = 6;
 
@@ -52,7 +54,7 @@ public class BlockRavagedBrick extends Block implements IBlockSubtypes {
                 ++spawnerCount;
         }
 
-        if (spawnerCount > 24) world.spawnParticle(
+        if (spawnerCount > SPAWNER_HARDNESS_THRESHOLD) world.spawnParticle(
                 "reddust",
                 x - 0.2D + world.rand.nextDouble() * 1.4D,
                 y - 0.2D + world.rand.nextDouble() * 1.4D,
@@ -61,8 +63,8 @@ public class BlockRavagedBrick extends Block implements IBlockSubtypes {
                 0.2D,
                 0.2D);
 
-        return spawnerCount <= 24 ? blockHardness
-                : blockHardness + (3F + (float) Math.pow(spawnerCount - 24, 0.8D) * 1.5F);
+        return spawnerCount <= SPAWNER_HARDNESS_THRESHOLD ? blockHardness
+                : blockHardness + (3F + (float) Math.pow(spawnerCount - SPAWNER_HARDNESS_THRESHOLD, 0.8D) * 1.5F);
     }
 
     @Override

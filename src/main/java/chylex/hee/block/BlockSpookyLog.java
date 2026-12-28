@@ -32,6 +32,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockSpookyLog extends Block {
 
+    private static final int MAX_LOG_SEARCH_ATTEMPTS = 50;
+
     @SideOnly(Side.CLIENT)
     private IIcon iconFace, iconTop;
 
@@ -160,7 +162,7 @@ public class BlockSpookyLog extends Block {
             } else {
                 BlockPosM tmpPos = BlockPosM.tmp();
 
-                for (int attempt = 0; attempt < 50; attempt++) {
+                for (int attempt = 0; attempt < MAX_LOG_SEARCH_ATTEMPTS; attempt++) {
                     if (tmpPos.set(x + rand.nextInt(31) - 15, y, z + rand.nextInt(31) - 15).getBlock(world) == this) {
                         boolean hasFace = false;
 

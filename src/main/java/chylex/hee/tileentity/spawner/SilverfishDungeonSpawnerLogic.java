@@ -14,6 +14,8 @@ import chylex.hee.tileentity.TileEntityCustomSpawner;
 
 public class SilverfishDungeonSpawnerLogic extends CustomSpawnerLogic {
 
+    private static final int MAX_SPAWN_ATTEMPTS = 400;
+
     public SilverfishDungeonSpawnerLogic(TileEntityCustomSpawner spawnerTile) {
         super(spawnerTile);
         this.minSpawnDelay = 65;
@@ -31,7 +33,8 @@ public class SilverfishDungeonSpawnerLogic extends CustomSpawnerLogic {
         Random rand = world.rand;
         BlockPosM tmpPos = BlockPosM.tmp();
 
-        for (int attempt = 0, found = 0, targ = 4 + rand.nextInt(4); attempt < 400 && found < targ; attempt++) {
+        for (int attempt = 0, found = 0, targ = 4 + rand.nextInt(4); attempt < MAX_SPAWN_ATTEMPTS
+                && found < targ; attempt++) {
             tmpPos.set(
                     getSpawnerX() + rand.nextInt(11) - 5,
                     getSpawnerY() + 1 - rand.nextInt(5),

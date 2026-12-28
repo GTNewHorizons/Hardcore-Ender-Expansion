@@ -12,7 +12,7 @@ public class WeightedLootList extends WeightedList<LootItemStack> {
 
     private static final long serialVersionUID = -491398574791344180L;
 
-    private List<IItemPostProcessor> itemPostProcessors = new ArrayList<>();
+    private final List<IItemPostProcessor> itemPostProcessors = new ArrayList<>();
 
     public WeightedLootList(LootItemStack... items) {
         addAll(items);

@@ -18,6 +18,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemSpatialDashGem extends ItemAbstractEnergyAcceptor {
 
+    private static final int USE_COOLDOWN_TICKS = 18;
+
     @Override
     public int getMaxDamage(ItemStack is) {
         return calculateMaxDamage(is, SpatialDashGemEnhancements.CAPACITY);
@@ -65,7 +67,7 @@ public class ItemSpatialDashGem extends ItemAbstractEnergyAcceptor {
                 world.spawnEntityInWorld(
                         new EntityProjectileSpatialDash(world, player, EnhancementHandler.getEnhancements(is)));
 
-                ItemUtil.getTagRoot(is, true).setByte("cooldown", (byte) 18);
+                ItemUtil.getTagRoot(is, true).setByte("cooldown", (byte) USE_COOLDOWN_TICKS);
             } else world.playSound(
                     player.posX,
                     player.posY,

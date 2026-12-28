@@ -36,6 +36,8 @@ import chylex.hee.tileentity.TileEntityEssenceAltar;
 
 public class DragonEssenceHandler extends AltarActionHandler {
 
+    private static final int PEDESTAL_UPDATE_INTERVAL = 20;
+
     public static final List<AltarItemRecipe> recipes = CollectionUtil.newList(
             new AltarItemRecipe[] {
                     new AltarItemRecipe(
@@ -62,7 +64,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
     @Override
     public void onUpdate() {
         if (--updatePedestalTimer <= 0) {
-            updatePedestalTimer = 20;
+            updatePedestalTimer = PEDESTAL_UPDATE_INTERVAL;
 
             int maxPedestals = altar.getEnhancements().contains(EssenceAltarEnhancements.RANGE) ? 12 : 8;
             int range = maxPedestals == 12 ? 4 : 3;
