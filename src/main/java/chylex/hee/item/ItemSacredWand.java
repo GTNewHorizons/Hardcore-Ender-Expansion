@@ -178,8 +178,8 @@ public class ItemSacredWand extends ItemAbstractEnergyAcceptor {
     }
 
     @Override
-    public Multimap getAttributeModifiers(ItemStack is) {
-        Multimap map = super.getAttributeModifiers(is);
+    public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack is) {
+        Multimap<String, AttributeModifier> map = super.getAttributeModifiers(is);
         map.put(
                 SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
                 new AttributeModifier(field_111210_e, "Weapon modifier", 0F, 0));

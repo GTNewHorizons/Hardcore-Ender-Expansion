@@ -68,7 +68,7 @@ public class PurchaseDisplayElement {
                 .drawString(price, pageCenterX - gui.mc.fontRenderer.getStringWidth(price) + 20, y - 5, color);
 
         if (object instanceof KnowledgeObject) {
-            String name = ((KnowledgeObject) object).getTooltip();
+            String name = ((KnowledgeObject<?>) object).getTooltip();
             List<String> parsed = gui.mc.fontRenderer.listFormattedStringToWidth(name, GuiEnderCompendium.guiPageWidth);
 
             for (int a = 0, yy = y - 25 - (parsed.size() - 1) * gui.mc.fontRenderer.FONT_HEIGHT; a

@@ -55,7 +55,7 @@ public class WeightedList<T extends IWeightProvider> extends ArrayList<T> {
     public boolean remove(Object o) {
         boolean b = super.remove(o);
         if (b) {
-            totalWeight -= ((T) o).getWeight();
+            totalWeight -= ((IWeightProvider) o).getWeight();
         }
         return b;
     }

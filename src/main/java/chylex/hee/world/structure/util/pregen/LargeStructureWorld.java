@@ -118,7 +118,7 @@ public final class LargeStructureWorld {
         for (int x = 0; x < chunks.length; x++) {
             for (int z = 0; z < chunks[x].length; z++) {
                 for (Entity e : chunks[x][z].getAllEntities()) {
-                    if (e.getClass() == exactClassToMatch) list.add((T) e);
+                    if (e.getClass() == exactClassToMatch) list.add(exactClassToMatch.cast(e));
                 }
             }
         }

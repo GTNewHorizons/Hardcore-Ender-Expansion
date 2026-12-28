@@ -5,7 +5,6 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -85,7 +84,8 @@ public final class StardustDecomposition {
 
                 // SEARCH ALL BLOCKS WITH SPECIFIED ID
 
-                for (String key : (Set<String>) GameData.getBlockRegistry().getKeys()) {
+                for (Object registryKey : GameData.getBlockRegistry().getKeys()) {
+                    String key = (String) registryKey;
                     if (key.startsWith(identifier)) {
                         Block block = GameData.getBlockRegistry().getRaw(key);
 
@@ -103,7 +103,8 @@ public final class StardustDecomposition {
 
                 // SEARCH ALL ITEMS WITH SPECIFIED ID
 
-                for (String key : (Set<String>) GameData.getItemRegistry().getKeys()) {
+                for (Object registryKey : GameData.getItemRegistry().getKeys()) {
+                    String key = (String) registryKey;
                     if (key.startsWith(identifier)) {
                         Item item = GameData.getItemRegistry().getRaw(key);
 
