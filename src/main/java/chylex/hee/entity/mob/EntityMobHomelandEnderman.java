@@ -1,7 +1,6 @@
 package chylex.hee.entity.mob;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
@@ -848,9 +847,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                         EntityMobHomelandEnderman.class,
                         boundingBox.expand(guardDist, 128D, guardDist));
 
-                for (Iterator<EntityMobHomelandEnderman> iter = list.iterator(); iter.hasNext();) {
-                    if (iter.next().homelandRole != HomelandRole.GUARD) iter.remove();
-                }
+                list.removeIf(guard -> guard.homelandRole != HomelandRole.GUARD);
 
                 for (int a = 0, amt = Math.max(2, Math.round(list.size() * guardPerc)); a < amt
                         && !list.isEmpty(); a++) {

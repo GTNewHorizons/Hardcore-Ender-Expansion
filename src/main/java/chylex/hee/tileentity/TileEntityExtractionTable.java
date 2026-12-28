@@ -2,7 +2,6 @@ package chylex.hee.tileentity;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -72,9 +71,8 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
                 if (!clusters.isEmpty()) {
                     Collections.shuffle(clusters);
 
-                    for (Iterator<TileEntityEnergyCluster> iter = clusters.iterator(); iter.hasNext();) {
-                        if ((release = iter.next().addEnergy(release, this)) < EnergyChunkData.minSignificantEnergy)
-                            break;
+                    for (TileEntityEnergyCluster cluster : clusters) {
+                        if ((release = cluster.addEnergy(release, this)) < EnergyChunkData.minSignificantEnergy) break;
                     }
                 }
 

@@ -2,7 +2,6 @@ package chylex.hee.entity.boss.dragon.managers;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -13,8 +12,6 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
-
-import org.apache.commons.lang3.ArrayUtils;
 
 import chylex.hee.entity.boss.EntityBossDragon;
 import chylex.hee.entity.boss.dragon.attacks.passive.DragonPassiveAttackBase;
@@ -79,10 +76,7 @@ public class DragonAttackManager {
                 EntityPlayer.class,
                 AxisAlignedBB.getBoundingBox(-160D, -32D, -160D, 160D, 512D, 160D));
 
-        for (Iterator<EntityPlayer> iter = players.iterator(); iter.hasNext();) {
-            EntityPlayer player = iter.next();
-            if (player.capabilities.isCreativeMode || player.isDead) iter.remove();
-        }
+        players.removeIf(player -> player.capabilities.isCreativeMode || player.isDead);
 
         return players;
     }
@@ -174,9 +168,12 @@ public class DragonAttackManager {
 
     public NBTTagCompound writeToNBT() {
         NBTTagCompound tag = new NBTTagCompound();
-        tag.setByteArray(
-                "attq",
-                ArrayUtils.toPrimitive(specialAttackQueue.toArray(new Byte[specialAttackQueue.size()])));
+        byte[] queue = new byte[specialAttackQueue.size()];
+        int index = 0;
+        for (byte attack : specialAttackQueue) {
+            queue[index++] = attack;
+        }
+        tag.setByteArray("attq", queue);
         return tag;
     }
 

@@ -21,8 +21,7 @@ public final class Stopwatch {
     public static void time(String identifier) {
         if (!Log.isDebugEnabled() || !isEnabled) return;
 
-        if (!runningStopwatches.containsKey(identifier)) runningStopwatches.put(identifier, new BasicTimer());
-        runningStopwatches.get(identifier).onStart();
+        runningStopwatches.computeIfAbsent(identifier, key -> new BasicTimer()).onStart();
     }
 
     public static void timeThreshold(String identifier, long threshold) {

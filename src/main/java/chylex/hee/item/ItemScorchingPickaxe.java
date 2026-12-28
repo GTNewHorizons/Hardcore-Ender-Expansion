@@ -44,7 +44,8 @@ public class ItemScorchingPickaxe extends Item {
     }
 
     public static boolean isBlockValid(Block block) {
-        if (cachedBlocks.containsKey(block)) return cachedBlocks.get(block).booleanValue();
+        Boolean cached = cachedBlocks.get(block);
+        if (cached != null) return cached.booleanValue();
 
         if (FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(block)) != null) {
             cachedBlocks.put(block, true);

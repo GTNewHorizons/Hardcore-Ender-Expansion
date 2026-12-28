@@ -71,7 +71,7 @@ public class ReflectionUtils {
     }
 
     public static String getCorrectFieldName(String aFieldName) {
-        if (!obfFieldNames.keySet().contains(aFieldName)) {
+        if (!obfFieldNames.containsKey(aFieldName)) {
             return aFieldName;
         }
         if (checkObfuscated()) {
