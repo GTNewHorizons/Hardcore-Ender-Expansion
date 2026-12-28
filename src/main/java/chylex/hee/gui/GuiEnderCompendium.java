@@ -114,10 +114,9 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
             y += 44;
 
             for (KnowledgeObject categoryEntry : category.getAllObjects()) {
-                if (!categoryEntry.isCategoryObject()) {
-                    objectElements.add(new ObjectDisplayElement(categoryEntry, y));
-                    if (categoryEntry.getY() > maxY) maxY = categoryEntry.getY();
-                }
+                if (categoryEntry.isCategoryObject()) continue;
+                objectElements.add(new ObjectDisplayElement(categoryEntry, y));
+                if (categoryEntry.getY() > maxY) maxY = categoryEntry.getY();
             }
 
             y += maxY + 30;

@@ -154,6 +154,6 @@ public class CaveGenerator {
         if (zdiff < 0) zdiff *= -1;
 
         if (xdiff > 3 || ydiff > 3 || zdiff > 3) return Math.sqrt(xdiff * xdiff + ydiff * ydiff + zdiff * zdiff);
-        else return distanceValues[16 * xdiff + 4 * ydiff + zdiff];
+        return distanceValues[16 * xdiff + 4 * ydiff + zdiff];
     }
 }

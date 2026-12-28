@@ -374,7 +374,8 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
         if (super.attackEntityFrom(source, amount)) {
             CausatumUtils.increase(source, CausatumMeters.ENDER_EYE_DAMAGE, amount * 2F);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

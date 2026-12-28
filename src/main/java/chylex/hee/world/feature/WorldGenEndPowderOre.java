@@ -19,12 +19,12 @@ public class WorldGenEndPowderOre extends WorldGenerator {
         int blockAmount = rand.nextInt(5) + 4;
 
         float randomAngle = rand.nextFloat() * (float) Math.PI;
-        double genX1 = (x + MathHelper.sin(randomAngle) * blockAmount);
-        double genX2 = (x - MathHelper.sin(randomAngle) * blockAmount);
-        double genZ1 = (z + MathHelper.cos(randomAngle) * blockAmount);
-        double genZ2 = (z - MathHelper.cos(randomAngle) * blockAmount);
-        double genY1 = (y + rand.nextInt(8) - 4);
-        double genY2 = (y + rand.nextInt(8) - 4);
+        double genX1 = x + MathHelper.sin(randomAngle) * blockAmount;
+        double genX2 = x - MathHelper.sin(randomAngle) * blockAmount;
+        double genZ1 = z + MathHelper.cos(randomAngle) * blockAmount;
+        double genZ2 = z - MathHelper.cos(randomAngle) * blockAmount;
+        double genY1 = y + rand.nextInt(8) - 4;
+        double genY2 = y + rand.nextInt(8) - 4;
 
         for (int a = 0, placed = 0; a <= blockAmount; ++a) {
             double centerX = genX1 + (genX2 - genX1) * a / blockAmount;

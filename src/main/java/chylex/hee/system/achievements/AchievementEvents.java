@@ -78,10 +78,9 @@ public final class AchievementEvents implements IQuickSavefile {
         for (String key : (Set<String>) nbt.func_150296_c()) {
             for (String achievementId : nbt.getString(key).split("\\|")) {
                 for (Achievement achievement : (List<Achievement>) AchievementList.achievementList) {
-                    if (achievement.statId.equals(achievementId)) {
-                        delayedAchievements.put(UUID.fromString(key), achievement);
-                        break;
-                    }
+                    if (!achievement.statId.equals(achievementId)) continue;
+                    delayedAchievements.put(UUID.fromString(key), achievement);
+                    break;
                 }
             }
         }

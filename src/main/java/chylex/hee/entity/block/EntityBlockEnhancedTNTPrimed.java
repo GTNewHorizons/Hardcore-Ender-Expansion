@@ -189,9 +189,9 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
                 for (int y = 0; y < dist; ++y) {
                     for (int z = 0; z < dist; ++z) {
                         if (x == 0 || x == dist - 1 || y == 0 || y == dist - 1 || z == 0 || z == dist - 1) {
-                            distX = (x / (dist - 1F) * 2F - 1F);
-                            distY = (y / (dist - 1F) * 2F - 1F);
-                            distZ = (z / (dist - 1F) * 2F - 1F);
+                            distX = x / (dist - 1F) * 2F - 1F;
+                            distY = y / (dist - 1F) * 2F - 1F;
+                            distZ = z / (dist - 1F) * 2F - 1F;
                             totalDist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
 
                             distX /= totalDist;

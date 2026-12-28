@@ -96,8 +96,8 @@ public class ItemScorchingPickaxe extends Item {
     @Override
     public float getDigSpeed(ItemStack stack, Block block, int meta) {
         if (isBlockValid(block)) return 8F;
-        else if (block == BlockList.ravaged_brick) return 16F;
-        else return super.getDigSpeed(stack, block, meta);
+        if (block == BlockList.ravaged_brick) return 16F;
+        return super.getDigSpeed(stack, block, meta);
     }
 
     @Override

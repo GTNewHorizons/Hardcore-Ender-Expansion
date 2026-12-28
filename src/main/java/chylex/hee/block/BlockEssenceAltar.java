@@ -18,7 +18,6 @@ import net.minecraft.world.World;
 
 import chylex.hee.init.BlockList;
 import chylex.hee.init.ItemList;
-import chylex.hee.mechanics.enhancements.IEnhanceableTile;
 import chylex.hee.mechanics.essence.EssenceType;
 import chylex.hee.tileentity.TileEntityEssenceAltar;
 import cpw.mods.fml.relauncher.Side;
@@ -60,7 +59,7 @@ public class BlockEssenceAltar extends BlockContainer {
 
             if (altar != null) {
                 altar.onBlockDestroy();
-                dropBlockAsItem(world, x, y, z, ((IEnhanceableTile) altar).createEnhancedItemStack());
+                dropBlockAsItem(world, x, y, z, altar.createEnhancedItemStack());
             }
         }
 

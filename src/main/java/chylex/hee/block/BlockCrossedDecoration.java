@@ -74,9 +74,9 @@ public class BlockCrossedDecoration extends BlockFlower implements IShearable, I
 
         if (meta == dataLilyFire)
             return AxisAlignedBB.getBoundingBox(x + 0.3F, y, z + 0.3F, x + 0.7F, y + 0.8F, z + 0.7F);
-        else if (meta == dataShadowOrchid)
+        if (meta == dataShadowOrchid)
             return AxisAlignedBB.getBoundingBox(x + 0.25F, y, z + 0.25F, x + 0.75F, y + 0.95F, z + 0.75F);
-        else return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+        return super.getSelectedBoundingBoxFromPool(world, x, y, z);
     }
 
     @Override

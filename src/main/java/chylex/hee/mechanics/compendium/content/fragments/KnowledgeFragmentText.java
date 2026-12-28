@@ -305,6 +305,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
         if (text == null || knowledgeObject == null) {
             Log.warn("Invalid object type or identifier: $0:$1", type, identifier);
             return Pair.<String, KnowledgeObject<?>>of(text == null ? identifier : text, knowledgeObject);
-        } else return Pair.<String, KnowledgeObject<?>>of(text, knowledgeObject);
+        }
+        return Pair.<String, KnowledgeObject<?>>of(text, knowledgeObject);
     }
 }

@@ -98,7 +98,8 @@ public class EnergyChunkData {
         if (energyLevel >= energyDrainUnit) {
             drainEnergy(energyDrainUnit);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public float drainEnergy(float amount) {
@@ -121,7 +122,8 @@ public class EnergyChunkData {
         if (obj instanceof EnergyChunkData) {
             EnergyChunkData data = (EnergyChunkData) obj;
             return data.x == x && data.z == z;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

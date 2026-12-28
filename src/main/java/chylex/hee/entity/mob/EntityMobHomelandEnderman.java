@@ -913,7 +913,8 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
         if (super.attackEntityFrom(source, amount)) {
             CausatumUtils.increase(source, CausatumMeters.END_MOB_DAMAGE, amount);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

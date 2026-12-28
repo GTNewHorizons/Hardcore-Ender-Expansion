@@ -35,7 +35,7 @@ public final class CharmPouchInfo {
     @Override
     public boolean equals(Object o) {
         if (o != null && o.getClass() == CharmPouchInfo.class) return ((CharmPouchInfo) o).pouchID == pouchID;
-        else return false;
+        return false;
     }
 
     @Override

@@ -58,7 +58,7 @@ public class BlockDungeonPuzzle extends Block implements IBlockSubtypes {
     public static final int toggleState(int meta) {
         if (meta == metaWall || meta == metaRock || meta == metaCeiling || meta == metaDisabled || meta == metaPortal)
             return meta;
-        else return (meta & 1) == 0 ? meta + 1 : meta - 1;
+        return (meta & 1) == 0 ? meta + 1 : meta - 1;
     }
 
     public static final boolean isLit(int meta) {

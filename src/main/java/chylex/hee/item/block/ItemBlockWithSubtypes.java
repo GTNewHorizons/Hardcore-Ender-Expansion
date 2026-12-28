@@ -30,7 +30,7 @@ public class ItemBlockWithSubtypes extends ItemBlock {
     @Override
     public String getUnlocalizedName(ItemStack is) {
         if (hasBlockSubtypes) return ((IBlockSubtypes) field_150939_a).getUnlocalizedName(is);
-        else return super.getUnlocalizedName(is);
+        return super.getUnlocalizedName(is);
     }
 
     public static interface IBlockSubtypes {

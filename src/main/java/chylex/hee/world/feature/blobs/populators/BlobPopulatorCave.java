@@ -102,7 +102,8 @@ public class BlobPopulatorCave extends BlobPopulator {
         if (generateCave(gen, rand, x, y, z, rad, Vec3.createVectorHelper(-x, -y, -z).normalize(), 0)) {
             --tmpCavesLeft;
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     private boolean generateCave(DecoratorFeatureGenerator gen, Random rand, double x, double y, double z, double rad,

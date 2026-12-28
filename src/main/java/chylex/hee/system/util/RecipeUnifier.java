@@ -25,9 +25,9 @@ public final class RecipeUnifier {
         @Override
         public ItemStack apply(Object recipeInput) {
             if (recipeInput instanceof ItemStack) return (ItemStack) recipeInput;
-            else if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
+            if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
                 return (ItemStack) ((ArrayList<?>) recipeInput).get(0);
-            else return null;
+            return null;
         }
     };
 
@@ -36,9 +36,9 @@ public final class RecipeUnifier {
         @Override
         public ItemStack[] apply(Object recipeInput) {
             if (recipeInput instanceof ItemStack) return new ItemStack[] { (ItemStack) recipeInput };
-            else if (recipeInput instanceof ArrayList<?>)
+            if (recipeInput instanceof ArrayList<?>)
                 return ((ArrayList<?>) recipeInput).toArray(new ItemStack[((ArrayList<?>) recipeInput).size()]);
-            else return new ItemStack[0];
+            return new ItemStack[0];
         }
     };
 

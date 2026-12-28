@@ -136,7 +136,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
 
     @Override
     public int getNextAttackTimer() {
-        return (220 + rand.nextInt(70) + ((4 - getDifficulty()) * 15));
+        return 220 + rand.nextInt(70) + ((4 - getDifficulty()) * 15);
     }
 
     @Override

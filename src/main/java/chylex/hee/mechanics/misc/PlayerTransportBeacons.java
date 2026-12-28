@@ -108,7 +108,8 @@ public class PlayerTransportBeacons implements IExtendedEntityProperties {
             if (obj != null && obj.getClass() == LocationXZ.class) {
                 LocationXZ loc = (LocationXZ) obj;
                 return loc.x == x && loc.z == z;
-            } else return false;
+            }
+            return false;
         }
 
         @Override

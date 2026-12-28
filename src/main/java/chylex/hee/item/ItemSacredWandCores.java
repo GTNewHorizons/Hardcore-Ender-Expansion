@@ -24,7 +24,7 @@ public class ItemSacredWandCores extends Item {
     public String getUnlocalizedName(ItemStack is) {
         if (is.getItemDamage() < 20)
             return "item.sacredWand.type." + getTypeFromDamage(is.getItemDamage()).toString().toLowerCase();
-        else return "item.sacredWand.core." + getCoreFromDamage(is.getItemDamage()).toString().toLowerCase();
+        return "item.sacredWand.core." + getCoreFromDamage(is.getItemDamage()).toString().toLowerCase();
     }
 
     @Override

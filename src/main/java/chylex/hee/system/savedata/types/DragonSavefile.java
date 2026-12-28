@@ -150,7 +150,8 @@ public class DragonSavefile extends WorldSavefile {
         dragonDeathCount = nbt.getShort("dragonDeaths");
         isDragonDead = nbt.getBoolean("dragonDead");
         preventTempleDestruction = nbt.getBoolean("noTempleDestruct");
-        if ((shouldDestroyEnd = nbt.getBoolean("destroyEnd")) == true) TempleEvents.destroyWorld();
+        shouldDestroyEnd = nbt.getBoolean("destroyEnd");
+        if (shouldDestroyEnd) TempleEvents.destroyWorld();
 
         portalEggLocation = BlockPosM.fromNBT(nbt, "portalCoords");
 

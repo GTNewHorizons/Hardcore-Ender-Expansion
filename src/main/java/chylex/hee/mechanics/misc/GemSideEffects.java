@@ -95,10 +95,9 @@ public enum GemSideEffects implements IWeightProvider {
                 for (int a = 0, slot; a < 10 + rand.nextInt(12); a++) {
                     slot = rand.nextInt(player.inventory.getSizeInventory());
                     ItemStack is = player.inventory.getStackInSlot(slot);
-                    if (is != null) {
-                        player.entityDropItem(is, 0F);
-                        player.inventory.setInventorySlotContents(slot, null);
-                    }
+                    if (is == null) continue;
+                    player.entityDropItem(is, 0F);
+                    player.inventory.setInventorySlotContents(slot, null);
                 }
                 break;
 

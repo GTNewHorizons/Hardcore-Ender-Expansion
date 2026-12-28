@@ -90,7 +90,7 @@ public class DragonAttackManager {
         List<EntityPlayer> list = getViablePlayers();
 
         if (list.isEmpty()) return null;
-        else if (list.size() == 1) return list.get(0);
+        if (list.size() == 1) return list.get(0);
 
         WeightedList<ObjectWeightPair<EntityPlayer>> players = new WeightedList<>();
         for (EntityPlayer p : list)

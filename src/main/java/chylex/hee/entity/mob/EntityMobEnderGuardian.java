@@ -138,7 +138,8 @@ public class EntityMobEnderGuardian extends EntityMob implements IIgnoreEnderGoo
         if (amount >= 0.1F && super.attackEntityFrom(source, amount)) {
             CausatumUtils.increase(source, CausatumMeters.END_MOB_DAMAGE, amount * 0.5F);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

@@ -340,8 +340,8 @@ public class WorldGenBlob extends WorldGenerator {
         double dist = MathUtil.distance(x, z);
 
         if (dist < COMMON_BLOB_DISTANCE_THRESHOLD) return BlobType.COMMON;
-        else if (dist < CLOSE_BLOB_DISTANCE_THRESHOLD) return typesClose.getRandomItem(rand).getObject();
-        else return typesFar.getRandomItem(rand).getObject();
+        if (dist < CLOSE_BLOB_DISTANCE_THRESHOLD) return typesClose.getRandomItem(rand).getObject();
+        return typesFar.getRandomItem(rand).getObject();
     }
 
     @Override

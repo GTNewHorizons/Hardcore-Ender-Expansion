@@ -86,38 +86,36 @@ public final class StardustDecomposition {
 
                 for (Object registryKey : GameData.getBlockRegistry().getKeys()) {
                     String key = (String) registryKey;
-                    if (key.startsWith(identifier)) {
-                        Block block = GameData.getBlockRegistry().getRaw(key);
+                    if (!key.startsWith(identifier)) continue;
+                    Block block = GameData.getBlockRegistry().getRaw(key);
 
-                        if (block == null) {
-                            if (itemId[0].equals("minecraft") || Loader.isModLoaded(itemId[0])) Log.warn(
-                                    "Stumbled upon invalid entry in block registry while parsing Decomposition Blacklist, object not found: $0",
-                                    key);
-                            continue;
-                        }
-
-                        blacklist.put(Item.getItemFromBlock(block), dmgs);
-                        ++added;
+                    if (block == null) {
+                        if (itemId[0].equals("minecraft") || Loader.isModLoaded(itemId[0])) Log.warn(
+                                "Stumbled upon invalid entry in block registry while parsing Decomposition Blacklist, object not found: $0",
+                                key);
+                        continue;
                     }
+
+                    blacklist.put(Item.getItemFromBlock(block), dmgs);
+                    ++added;
                 }
 
                 // SEARCH ALL ITEMS WITH SPECIFIED ID
 
                 for (Object registryKey : GameData.getItemRegistry().getKeys()) {
                     String key = (String) registryKey;
-                    if (key.startsWith(identifier)) {
-                        Item item = GameData.getItemRegistry().getRaw(key);
+                    if (!key.startsWith(identifier)) continue;
+                    Item item = GameData.getItemRegistry().getRaw(key);
 
-                        if (item == null) {
-                            if (itemId[0].equals("minecraft") || Loader.isModLoaded(itemId[0])) Log.warn(
-                                    "Stumbled upon invalid entry in item registry while parsing Decomposition Blacklist, object not found: $0",
-                                    key);
-                            continue;
-                        }
-
-                        blacklist.put(item, dmgs);
-                        ++added;
+                    if (item == null) {
+                        if (itemId[0].equals("minecraft") || Loader.isModLoaded(itemId[0])) Log.warn(
+                                "Stumbled upon invalid entry in item registry while parsing Decomposition Blacklist, object not found: $0",
+                                key);
+                        continue;
                     }
+
+                    blacklist.put(item, dmgs);
+                    ++added;
                 }
             } else { // BLACKLIST SPECIFIED ENTRY
                 Item item = GameRegistry.findItem(itemId[0], itemId[1]);

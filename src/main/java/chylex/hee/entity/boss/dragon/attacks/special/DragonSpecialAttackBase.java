@@ -72,7 +72,7 @@ public abstract class DragonSpecialAttackBase implements IWeightProvider {
 
             if (lastPlayerHealth.containsKey(id)) {
                 float last = lastPlayerHealth.get(id);
-                if (player.getHealth() < last) damageDealt += (last - player.getHealth());
+                if (player.getHealth() < last) damageDealt += last - player.getHealth();
             }
 
             lastPlayerHealth.put(id, player.getHealth());

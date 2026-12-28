@@ -119,7 +119,7 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
             observationReuse.setBlock(KnowledgeObject.<ObjectBlock>getObject(wrapper));
         } else if (tracedEntity != null) {
             if (tracedEntity instanceof EntityLiving)
-                observationReuse.setMob(KnowledgeObject.<ObjectMob>getObject((EntityLiving) tracedEntity));
+                observationReuse.setMob(KnowledgeObject.<ObjectMob>getObject(tracedEntity));
             else if (tracedEntity instanceof EntityItem) {
                 ItemStack is = ((EntityItem) tracedEntity).getEntityItem();
 

@@ -155,7 +155,7 @@ public class TerrainGenerator {
                     double d10;
 
                     if (yy > sizeY / 2 - 2) {
-                        d10 = ((yy - (sizeY / 2 - 2)) / (64F * biome.getIslandSurfaceHeightMultiplier()));
+                        d10 = (yy - (sizeY / 2 - 2)) / (64F * biome.getIslandSurfaceHeightMultiplier());
 
                         if (d10 < 0D) d10 = 0D;
                         if (d10 > 1D) d10 = 1D;
@@ -166,7 +166,7 @@ public class TerrainGenerator {
                     byte bottomPart = 8;
 
                     if (yy < bottomPart) {
-                        d10 = ((bottomPart - yy) / (bottomPart - 1F));
+                        d10 = (bottomPart - yy) / (bottomPart - 1F);
                         density = density * (1D - d10) - 30D * d10;
                     }
 

@@ -37,7 +37,8 @@ public final class DungeonElement {
         if (o instanceof DungeonElement) {
             DungeonElement other = (DungeonElement) o;
             return x == other.x && y == other.y && type == other.type;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

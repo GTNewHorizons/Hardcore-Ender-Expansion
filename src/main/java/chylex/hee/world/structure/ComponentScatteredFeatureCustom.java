@@ -59,7 +59,8 @@ public abstract class ComponentScatteredFeatureCustom extends StructureComponent
         if (bb.isVecInside(xx, yy, zz)) {
             world.setBlock(xx, yy, zz, block, metadata, 2);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public final boolean placeBlockAndUpdate(Block block, int metadata, int x, int y, int z, World world,
@@ -89,7 +90,8 @@ public abstract class ComponentScatteredFeatureCustom extends StructureComponent
         if (world.blockExists(xx, yy, zz)) {
             world.setBlock(xx, yy, zz, block, metadata, 2);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     /**

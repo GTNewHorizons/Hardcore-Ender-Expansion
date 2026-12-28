@@ -111,8 +111,8 @@ public class PotionTypes {
     public static int getRequiredPowder(Item ingredient, ItemStack is) {
         if (is.getItemDamage() <= 16) {
             if (is.getItemDamage() == 16 && customPotions.containsKey(ingredient)) return 8;
-            else if (ingredient == Items.gunpowder) return 3;
-            else return 0;
+            if (ingredient == Items.gunpowder) return 3;
+            return 0;
         }
 
         PotionEffect eff = getEffectIfValid(is);
@@ -135,17 +135,19 @@ public class PotionTypes {
 
             if (is.getItemDamage() <= 16) {
                 if (isSpecialIngredient(ingredientItem)) return is.getItemDamage() == 16;
-                else if (ingredientItem == Items.gunpowder && is.getItem() instanceof ItemAbstractPotion)
+                if (ingredientItem == Items.gunpowder && is.getItem() instanceof ItemAbstractPotion)
                     return is.getItemDamage() == 0;
-                else return false;
+                return false;
             }
 
             if (ingredientItem == Items.gunpowder) {
                 return !ItemPotion.isSplash(is.getItemDamage());
-            } else if (ingredientItem == Items.glowstone_dust) {
+            }
+            if (ingredientItem == Items.glowstone_dust) {
                 AbstractPotionData data = getPotionData(is);
                 return data != null && data.canIncreaseLevel(is, enhanced);
-            } else if (ingredientItem == Items.redstone) {
+            }
+            if (ingredientItem == Items.redstone) {
                 AbstractPotionData data = getPotionData(is);
                 return data instanceof TimedPotion && ((TimedPotion) data).canIncreaseDuration(is);
             }

@@ -38,10 +38,12 @@ public class BlockObsidianSpecial extends Block implements IBlockSubtypes {
     public IIcon getIcon(int side, int meta) {
         if (meta == metaChiseled || meta == metaChiseledParticlesU) {
             return side == 1 ? iconChiseledTop : iconChiseled;
-        } else if (meta == metaPillarV || meta == metaPillarNS || meta == metaPillarEW) {
+        }
+        if (meta == metaPillarV || meta == metaPillarNS || meta == metaPillarEW) {
             return (meta == metaPillarV && side <= 1) || (meta == metaPillarNS && side >= 4)
                     || (meta == metaPillarEW && (side == 2 || side == 3)) ? iconPillarTop : iconPillar;
-        } else return iconSmooth;
+        }
+        return iconSmooth;
     }
 
     @Override
@@ -59,9 +61,9 @@ public class BlockObsidianSpecial extends Block implements IBlockSubtypes {
     @Override
     protected ItemStack createStackedBlock(int meta) {
         if (meta == metaPillarNS || meta == metaPillarEW) return new ItemStack(this, 1, 2);
-        else if (meta == metaSmoothParticlesD) return new ItemStack(this, 1, 0);
-        else if (meta == metaChiseledParticlesU) return new ItemStack(this, 1, 1);
-        else return super.createStackedBlock(meta);
+        if (meta == metaSmoothParticlesD) return new ItemStack(this, 1, 0);
+        if (meta == metaChiseledParticlesU) return new ItemStack(this, 1, 1);
+        return super.createStackedBlock(meta);
     }
 
     @Override

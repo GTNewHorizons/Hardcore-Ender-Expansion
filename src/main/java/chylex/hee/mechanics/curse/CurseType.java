@@ -220,7 +220,8 @@ public enum CurseType {
             if (eff == null || eff.getAmplifier() < 1 || eff.getDuration() < 25) {
                 entity.addPotionEffect(new PotionEffect(Potion.moveSlowdown.getId(), 125, 1, true));
                 return true;
-            } else return false;
+            }
+            return false;
         }
 
         @Override
@@ -238,7 +239,8 @@ public enum CurseType {
             if (eff == null || eff.getAmplifier() < 1 || eff.getDuration() < 25) {
                 entity.addPotionEffect(new PotionEffect(Potion.weakness.getId(), 125, 1, true));
                 return true;
-            } else return false;
+            }
+            return false;
         }
 
         @Override
@@ -256,7 +258,8 @@ public enum CurseType {
             if (eff == null || eff.getDuration() < 25) {
                 entity.addPotionEffect(new PotionEffect(Potion.blindness.getId(), 125, 0, true));
                 return true;
-            } else return false;
+            }
+            return false;
         }
 
         @Override
@@ -272,7 +275,8 @@ public enum CurseType {
             if (entity.hurtTime == 0) {
                 entity.attackEntityFrom(DamageSource.magic, 1.5F);
                 return true;
-            } else return false;
+            }
+            return false;
         }
 
         @Override
@@ -331,7 +335,7 @@ public enum CurseType {
                             living.renderBrokenItemStack(equipment[index]);
 
                             if (equipment[index].getItemDamageForDisplay() >= equipment[index].getMaxDamage()) {
-                                ((EntityLiving) entity).setCurrentItemOrArmor(index, null);
+                                living.setCurrentItemOrArmor(index, null);
                             }
 
                             break;
@@ -386,7 +390,8 @@ public enum CurseType {
             if (nbt.getBoolean("HEE_C9_a")) {
                 nbt.removeTag("HEE_C9_a");
                 return true;
-            } else return false;
+            }
+            return false;
         }
 
         @Override

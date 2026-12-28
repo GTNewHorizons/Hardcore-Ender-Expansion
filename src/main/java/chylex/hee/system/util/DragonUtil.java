@@ -68,7 +68,7 @@ public final class DragonUtil {
         else {
             t3y = (int) (py + MathUtil.lendirx(28, rp - 60));
             t4y = (int) (py + MathUtil.lendirx(28, rp + 60));
-            isYInPitch = (y >= t3y && y <= t4y);
+            isYInPitch = y >= t3y && y <= t4y;
         }
 
         boolean[] isBlockedArr = new boolean[8];
@@ -106,7 +106,7 @@ public final class DragonUtil {
         Stopwatch.finish("DragonUtil - canEntitySeePoint");
 
         if (isBlocked) return false;
-        else return (isXZInYaw && isYInPitch);
+        else return isXZInYaw && isYInPitch;
     }
 
     public static float rotateSmoothly(float sourceAngle, float targetAngle, float amount) {

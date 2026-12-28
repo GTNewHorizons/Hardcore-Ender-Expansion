@@ -810,9 +810,9 @@ public class EntityBossDragon extends EntityLiving
         if (rand.nextBoolean() && trySetTarget(attacks.getWeakPlayer())) return;
 
         for (double newTargetX, newTargetY, newTargetZ;;) {
-            newTargetX = (rand.nextFloat() * 120F - 60F);
-            newTargetY = (70F + rand.nextFloat() * 50F);
-            newTargetZ = (rand.nextFloat() * 120F - 60F);
+            newTargetX = rand.nextFloat() * 120F - 60F;
+            newTargetY = 70F + rand.nextFloat() * 50F;
+            newTargetZ = rand.nextFloat() * 120F - 60F;
 
             if (MathUtil.square(posX - newTargetX) + MathUtil.square(posY - newTargetY)
                     + MathUtil.square(posZ - newTargetZ) > 100D) {
