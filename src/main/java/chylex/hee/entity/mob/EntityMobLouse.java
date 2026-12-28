@@ -227,7 +227,8 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
         if (super.attackEntityFrom(source, amount)) {
             CausatumUtils.increase(source, CausatumMeters.END_MOB_DAMAGE, amount * 0.25F);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     private void teleport(int level) {
@@ -294,7 +295,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
     @Override
     protected void jump() {
         motionY = 0.5D;
-        if (isPotionActive(Potion.jump)) motionY += ((getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F);
+        if (isPotionActive(Potion.jump)) motionY += (getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;
 
         isAirBorne = true;
         ForgeHooks.onLivingJump(this);

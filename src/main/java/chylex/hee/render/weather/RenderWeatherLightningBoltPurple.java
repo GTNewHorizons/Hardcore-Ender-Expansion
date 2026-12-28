@@ -35,8 +35,8 @@ public class RenderWeatherLightningBoltPurple extends RenderLightningBolt {
         for (int i = 7; i >= 0; --i) {
             xOffsets[i] = d3;
             zOffsets[i] = d4;
-            d3 += (rand.nextInt(11) - 5);
-            d4 += (rand.nextInt(11) - 5);
+            d3 += rand.nextInt(11) - 5;
+            d4 += rand.nextInt(11) - 5;
         }
 
         for (int j = 0; j < 4; ++j) {
@@ -62,11 +62,11 @@ public class RenderWeatherLightningBoltPurple extends RenderLightningBolt {
                     double d8 = d6;
 
                     if (k == 0) {
-                        d5 += (rand.nextInt(11) - 5);
-                        d6 += (rand.nextInt(11) - 5);
+                        d5 += rand.nextInt(11) - 5;
+                        d6 += rand.nextInt(11) - 5;
                     } else {
-                        d5 += (rand.nextInt(31) - 15);
-                        d6 += (rand.nextInt(31) - 15);
+                        d5 += rand.nextInt(31) - 15;
+                        d6 += rand.nextInt(31) - 15;
                     }
 
                     tessellator.startDrawing(5);

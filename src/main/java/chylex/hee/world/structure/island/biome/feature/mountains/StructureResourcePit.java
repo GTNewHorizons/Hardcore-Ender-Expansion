@@ -100,8 +100,8 @@ public class StructureResourcePit extends AbstractIslandStructure {
         int i = rand.nextInt(19);
 
         if (i < 5) return BlockList.igneous_rock_ore;
-        else if (i < 11) return BlockList.end_powder_ore;
-        else if (i < 15) return BlockList.instability_orb_ore;
-        else return BlockList.stardust_ore;
+        if (i < 11) return BlockList.end_powder_ore;
+        if (i < 15) return BlockList.instability_orb_ore;
+        return BlockList.stardust_ore;
     }
 }

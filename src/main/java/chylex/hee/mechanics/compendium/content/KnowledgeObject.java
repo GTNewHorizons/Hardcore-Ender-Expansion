@@ -154,7 +154,8 @@ public class KnowledgeObject<T extends IKnowledgeObjectInstance<?>> implements I
         if (o instanceof KnowledgeObject) {
             KnowledgeObject otherObject = (KnowledgeObject) o;
             return otherObject.globalID == globalID || otherObject.theObject == theObject;
-        } else return false;
+        }
+        return false;
     }
 
     @Override

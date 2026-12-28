@@ -165,51 +165,50 @@ public final class CompendiumEventsClient {
                 && (keyOpenCompendium.isPressed()
                         || Keyboard.getEventKeyState() && Keyboard.getEventKey() == keyOpenCompendium.getKeyCode())
                 && (mc.inGameHasFocus || mc.currentScreen instanceof GuiContainer)) {
-            if (canOpenCompendium()) {
-                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = null;
+            if (!canOpenCompendium()) return;
+            KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = null;
 
-                if (mc.inGameHasFocus) {
-                    if (newlyDiscoveredTime != 0L && System.nanoTime() - newlyDiscoveredTime <= 7000000000L) {
-                        knowledgeObject = KnowledgeObject.getObjectById(newlyDiscoveredId);
-                        newlyDiscoveredId = -1;
-                        newlyDiscoveredTime = 0L;
-                    } else knowledgeObject = CompendiumEvents.getObservation(mc.thePlayer).getObject();
-                } else {
-                    GuiContainer container = (GuiContainer) mc.currentScreen;
-                    List<Slot> slots = container.inventorySlots.inventorySlots;
-                    ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+            if (mc.inGameHasFocus) {
+                if (newlyDiscoveredTime != 0L && System.nanoTime() - newlyDiscoveredTime <= 7000000000L) {
+                    knowledgeObject = KnowledgeObject.getObjectById(newlyDiscoveredId);
+                    newlyDiscoveredId = -1;
+                    newlyDiscoveredTime = 0L;
+                } else knowledgeObject = CompendiumEvents.getObservation(mc.thePlayer).getObject();
+            } else {
+                GuiContainer container = (GuiContainer) mc.currentScreen;
+                List<Slot> slots = container.inventorySlots.inventorySlots;
+                ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
 
-                    int mouseX = Mouse.getX() * resolution.getScaledWidth() / mc.displayWidth,
-                            mouseY = resolution.getScaledHeight()
-                                    - Mouse.getY() * resolution.getScaledHeight() / mc.displayHeight
-                                    - 1;
+                int mouseX = Mouse.getX() * resolution.getScaledWidth() / mc.displayWidth,
+                        mouseY = resolution.getScaledHeight()
+                                - Mouse.getY() * resolution.getScaledHeight() / mc.displayHeight
+                                - 1;
 
-                    int xSize = ReflectionUtils.getFieldValue(container, "xSize");
-                    int ySize = ReflectionUtils.getFieldValue(container, "ySize");
+                int xSize = ReflectionUtils.getFieldValue(container, "xSize");
+                int ySize = ReflectionUtils.getFieldValue(container, "ySize");
 
-                    mouseX -= (container.width - xSize) / 2;
-                    mouseY -= (container.height - ySize) / 2;
+                mouseX -= (container.width - xSize) / 2;
+                mouseY -= (container.height - ySize) / 2;
 
-                    for (Slot slot : slots) {
-                        if (slot.getHasStack() && slot.func_111238_b()
-                                && mouseX >= slot.xDisplayPosition - 1
-                                && mouseX <= slot.xDisplayPosition + 16
-                                && mouseY >= slot.yDisplayPosition - 1
-                                && mouseY <= slot.yDisplayPosition + 16) {
-                            knowledgeObject = KnowledgeUtils.tryGetFromItemStack(slot.getStack());
-                            break;
-                        }
+                for (Slot slot : slots) {
+                    if (slot.getHasStack() && slot.func_111238_b()
+                            && mouseX >= slot.xDisplayPosition - 1
+                            && mouseX <= slot.xDisplayPosition + 16
+                            && mouseY >= slot.yDisplayPosition - 1
+                            && mouseY <= slot.yDisplayPosition + 16) {
+                        knowledgeObject = KnowledgeUtils.tryGetFromItemStack(slot.getStack());
+                        break;
                     }
-
-                    if (knowledgeObject == null) return;
                 }
 
-                openCompendium(knowledgeObject, mc.currentScreen);
+                if (knowledgeObject == null) return;
+            }
 
-                if (!mc.thePlayer.getStatFileWriter().hasAchievementUnlocked(AchievementManager.ENDER_COMPENDIUM)) {
-                    PacketPipeline.sendToServer(new S03SimpleEvent(EventType.OPEN_COMPENDIUM));
-                    achievementTimer = Byte.MIN_VALUE;
-                }
+            openCompendium(knowledgeObject, mc.currentScreen);
+
+            if (!mc.thePlayer.getStatFileWriter().hasAchievementUnlocked(AchievementManager.ENDER_COMPENDIUM)) {
+                PacketPipeline.sendToServer(new S03SimpleEvent(EventType.OPEN_COMPENDIUM));
+                achievementTimer = Byte.MIN_VALUE;
             }
         }
     }

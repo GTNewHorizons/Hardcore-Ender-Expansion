@@ -77,12 +77,11 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
         IKnowledgeObjectInstance<?> instance = object.getObject();
 
         if (instance instanceof ObjectBlock) return tryDiscoverBlock((KnowledgeObject<ObjectBlock>) object, addReward);
-        else if (instance instanceof ObjectItem)
-            return tryDiscoverItem((KnowledgeObject<ObjectItem>) object, addReward);
-        else if (instance instanceof ObjectMob) return tryDiscoverMob((KnowledgeObject<ObjectMob>) object, addReward);
-        else if (instance instanceof ObjectDummy)
+        if (instance instanceof ObjectItem) return tryDiscoverItem((KnowledgeObject<ObjectItem>) object, addReward);
+        if (instance instanceof ObjectMob) return tryDiscoverMob((KnowledgeObject<ObjectMob>) object, addReward);
+        if (instance instanceof ObjectDummy)
             return discoveredMisc.addObject(((KnowledgeObject<ObjectDummy>) object).getObject());
-        else return false;
+        return false;
     }
 
     public boolean hasDiscoveredObject(KnowledgeObject<?> object) {
@@ -91,17 +90,18 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
         IKnowledgeObjectInstance<?> instance = object.getObject();
 
         if (instance instanceof ObjectBlock) return discoveredBlocks.hasDiscoveredObject((ObjectBlock) instance);
-        else if (instance instanceof ObjectItem) return discoveredItems.hasDiscoveredObject((ObjectItem) instance);
-        else if (instance instanceof ObjectMob) return discoveredMobs.hasDiscoveredObject((ObjectMob) instance);
-        else if (instance instanceof ObjectDummy) return discoveredMisc.hasDiscoveredObject((ObjectDummy) instance);
-        else return false;
+        if (instance instanceof ObjectItem) return discoveredItems.hasDiscoveredObject((ObjectItem) instance);
+        if (instance instanceof ObjectMob) return discoveredMobs.hasDiscoveredObject((ObjectMob) instance);
+        if (instance instanceof ObjectDummy) return discoveredMisc.hasDiscoveredObject((ObjectDummy) instance);
+        return false;
     }
 
     public boolean tryDiscoverBlock(KnowledgeObject<ObjectBlock> block, boolean addReward) {
         if (discoveredBlocks.addObject(block.getObject())) {
             onDiscover(block, addReward);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public boolean hasDiscoveredBlock(KnowledgeObject<ObjectBlock> block) {
@@ -112,7 +112,8 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
         if (discoveredItems.addObject(item.getObject())) {
             onDiscover(item, addReward);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public boolean hasDiscoveredItem(KnowledgeObject<ObjectItem> item) {
@@ -123,7 +124,8 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
         if (discoveredMobs.addObject(mob.getObject())) {
             onDiscover(mob, addReward);
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public boolean hasDiscoveredMob(KnowledgeObject<ObjectMob> mob) {
@@ -147,7 +149,8 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
         if (unlockedFragments.add(fragment.globalID)) {
             for (int cascade : fragment.getUnlockCascade()) tryUnlockFragment(KnowledgeFragment.getById(cascade));
             return true;
-        } else return false;
+        }
+        return false;
     }
 
     public boolean hasUnlockedFragment(KnowledgeFragment fragment) {

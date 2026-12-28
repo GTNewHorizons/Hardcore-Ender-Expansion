@@ -107,27 +107,27 @@ public class BlockPersegrit extends Block implements IBlockSubtypes {
         }
 
         if (connectedLeft && connectedRight && connectedTop && connectedBottom) return 15;
-        else if (connectedRight && connectedBottom && connectedLeft) return 14;
-        else if (connectedTop && connectedBottom && connectedLeft) return 13;
-        else if (connectedTop && connectedRight && connectedLeft) return 12;
-        else if (connectedTop && connectedRight && connectedBottom) return 11;
-        else if (connectedBottom && connectedRight) return 10;
-        else if (connectedBottom && connectedLeft) return 9;
-        else if (connectedTop && connectedRight) return 8;
-        else if (connectedTop && connectedLeft) return 7;
-        else if (connectedTop && connectedBottom) return 2;
-        else if (connectedLeft && connectedRight) return 1;
-        else return 0;
+        if (connectedRight && connectedBottom && connectedLeft) return 14;
+        if (connectedTop && connectedBottom && connectedLeft) return 13;
+        if (connectedTop && connectedRight && connectedLeft) return 12;
+        if (connectedTop && connectedRight && connectedBottom) return 11;
+        if (connectedBottom && connectedRight) return 10;
+        if (connectedBottom && connectedLeft) return 9;
+        if (connectedTop && connectedRight) return 8;
+        if (connectedTop && connectedLeft) return 7;
+        if (connectedTop && connectedBottom) return 2;
+        if (connectedLeft && connectedRight) return 1;
+        return 0;
     }
 
     public static int getEndMeta(LargeStructureWorld world, int addX, int addY, int addZ, boolean wall) {
         if (wall) {
             if (addY == 0) return addX == 1 || addZ == 1 ? 3 : 4;
-            else return addY == -1 ? 5 : 6;
+            return addY == -1 ? 5 : 6;
 
         } else {
             if (addX != 0) return addX == -1 ? 3 : 4;
-            else if (addZ != 0) return addZ == 1 ? 5 : 6;
+            if (addZ != 0) return addZ == 1 ? 5 : 6;
         }
 
         return 0;
@@ -138,9 +138,10 @@ public class BlockPersegrit extends Block implements IBlockSubtypes {
             int meta = world.getMetadata(x, y, z);
 
             if (meta == 0) return false;
-            else if (meta >= 3 && meta <= 6) {
+            if (meta >= 3 && meta <= 6) {
                 return false;
-            } else return true;
+            }
+            return true;
         } else return false;
     }
 }

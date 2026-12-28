@@ -26,40 +26,38 @@ public final class VoidChestEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPlayerDrops(PlayerDropsEvent e) {
-        if (!e.entity.worldObj.isRemote && e.entity.dimension == 1 && !e.drops.isEmpty()) {
-            boolean triggered = false;
+        if (e.entity.worldObj.isRemote || e.entity.dimension != 1 || e.drops.isEmpty()) return;
+        boolean triggered = false;
 
-            if (e.entity.posY <= -8D) {
-                InventoryVoidChest voidChest = PlayerVoidChest.getInventory(e.entityPlayer);
+        if (e.entity.posY <= -8D) {
+            InventoryVoidChest voidChest = PlayerVoidChest.getInventory(e.entityPlayer);
 
-                for (Iterator<EntityItem> iter = e.drops.iterator(); iter.hasNext();) {
-                    EntityItem entity = iter.next();
+            for (Iterator<EntityItem> iter = e.drops.iterator(); iter.hasNext();) {
+                EntityItem entity = iter.next();
 
-                    if (entity.posY <= -8D) {
-                        voidChest.putItem(entity.getEntityItem());
-                        iter.remove();
+                if (!(entity.posY <= -8D)) continue;
+                voidChest.putItem(entity.getEntityItem());
+                iter.remove();
 
-                        if (!triggered) {
-                            triggered = true;
-                            PacketPipeline.sendToPlayer(e.entityPlayer, new C09SimpleEvent(EventType.SHOW_VOID_CHEST));
-                        }
-                    }
+                if (!triggered) {
+                    triggered = true;
+                    PacketPipeline.sendToPlayer(e.entityPlayer, new C09SimpleEvent(EventType.SHOW_VOID_CHEST));
                 }
             }
+        }
 
-            if (!e.drops.isEmpty()) {
-                for (EntityItem entity : e.drops) e.entity.worldObj.spawnEntityInWorld(entity);
-                e.entity.worldObj.spawnEntityInWorld(
-                        new EntityTechnicalVoidChest(
-                                e.entity.worldObj,
-                                e.entity.posX,
-                                e.entity.posY,
-                                e.entity.posZ,
-                                (EntityPlayerMP) e.entityPlayer,
-                                e.drops,
-                                true));
-                e.drops.clear();
-            }
+        if (!e.drops.isEmpty()) {
+            for (EntityItem entity : e.drops) e.entity.worldObj.spawnEntityInWorld(entity);
+            e.entity.worldObj.spawnEntityInWorld(
+                    new EntityTechnicalVoidChest(
+                            e.entity.worldObj,
+                            e.entity.posX,
+                            e.entity.posY,
+                            e.entity.posZ,
+                            (EntityPlayerMP) e.entityPlayer,
+                            e.drops,
+                            true));
+            e.drops.clear();
         }
     }
 

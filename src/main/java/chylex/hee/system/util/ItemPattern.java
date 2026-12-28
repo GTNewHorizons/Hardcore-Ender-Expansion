@@ -52,9 +52,7 @@ public class ItemPattern {
         }
 
         if (!(damageValues.length == 0 || ArrayUtils.contains(damageValues, (short) is.getItemDamage()))) return false;
-        if (!(nbt == null || (is.hasTagCompound() && nbt.equals(is.getTagCompound())))) return false;
-
-        return true;
+        return nbt == null || (is.hasTagCompound() && nbt.equals(is.getTagCompound()));
     }
 
     public boolean matchesAnyDamage() {

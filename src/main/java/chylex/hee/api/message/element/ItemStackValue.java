@@ -49,9 +49,9 @@ public class ItemStackValue extends PreconditionComposite<ItemStack> {
         Pair<String, String> name = parseItemName(input);
 
         if ((item = GameRegistry.findItem(name.getLeft(), name.getRight())) != null) return item;
-        else if ((block = GameRegistry.findBlock(name.getLeft(), name.getRight())) != null)
+        if ((block = GameRegistry.findBlock(name.getLeft(), name.getRight())) != null)
             return Item.getItemFromBlock(block);
-        else return null;
+        return null;
     }
 
     private ItemStackValue() {

@@ -57,7 +57,8 @@ public class TileEntityVoidChest extends TileEntity {
         if (eventId == 1) {
             openedAmount = eventData;
             return true;
-        } else return super.receiveClientEvent(eventId, eventData);
+        }
+        return super.receiveClientEvent(eventId, eventData);
     }
 
     @Override

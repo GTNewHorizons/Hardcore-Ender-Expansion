@@ -58,8 +58,8 @@ public final class HomelandEndermen {
             int roll = rand.nextInt(20);
 
             if (roll < 12) return FIGHTER;
-            else if (roll < 17) return TELEPORTER;
-            else return CHAOSMAKER;
+            if (roll < 17) return TELEPORTER;
+            return CHAOSMAKER;
         }
     }
 
@@ -96,9 +96,8 @@ public final class HomelandEndermen {
     }
 
     public static List<EntityMobHomelandEnderman> getAll(EntityMobHomelandEnderman source) {
-        List<EntityMobHomelandEnderman> all = source.worldObj
+        return source.worldObj
                 .getEntitiesWithinAABB(EntityMobHomelandEnderman.class, source.boundingBox.expand(260D, 128D, 260D));
-        return all;
     }
 
     public static List<EntityMobHomelandEnderman> getByHomelandRole(EntityMobHomelandEnderman source,

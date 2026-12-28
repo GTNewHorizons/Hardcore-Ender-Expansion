@@ -23,7 +23,7 @@ public class RenderMobEnderman extends RenderEnderman {
     @Override
     protected int shouldRenderPass(EntityEnderman enderman, int pass, float partialTickTime) {
         if (pass != 0 || ModCommonProxy.hardcoreEnderbacon) return -1;
-        else return super.shouldRenderPass(enderman, pass, partialTickTime);
+        return super.shouldRenderPass(enderman, pass, partialTickTime);
     }
 
     @Override

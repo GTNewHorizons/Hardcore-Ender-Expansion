@@ -54,7 +54,7 @@ public final class DungeonElementList {
         DungeonElement element = getAt(x, y);
 
         if (element == null) return DungeonElementType.EMPTY;
-        else return element.type;
+        return element.type;
     }
 
     public Set<DungeonElement> getGrouped(DungeonElement element) {

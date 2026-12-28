@@ -51,7 +51,8 @@ public class DragonRewardManager {
     public void updateManager() {
         byte diff = (byte) dragon.worldObj.difficultySetting.getDifficultyId();
 
-        if ((checkDeadPlayers = checkDeadPlayers ^ true) == true) {
+        checkDeadPlayers = !checkDeadPlayers;
+        if (checkDeadPlayers) {
             for (EntityPlayer p : (List<EntityPlayer>) dragon.worldObj.playerEntities) {
                 boolean wasDead = deadPlayers.contains(p.getPersistentID());
 

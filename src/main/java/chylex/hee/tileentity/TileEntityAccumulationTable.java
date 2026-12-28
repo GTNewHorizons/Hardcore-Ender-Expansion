@@ -32,16 +32,15 @@ public class TileEntityAccumulationTable extends TileEntityAbstractTable {
                 item.onEnergyAccepted(items[0]);
                 channelCooldown = 4;
 
-                if (lastComparatorStatus == false) {
+                if (!lastComparatorStatus) {
                     lastComparatorStatus = true;
                     updateComparatorStatus();
                 }
             }
         }
 
-        if (lastComparatorStatus == true
-                && (items[0] == null || !(items[0].getItem() instanceof ItemAbstractEnergyAcceptor)
-                        || !((ItemAbstractEnergyAcceptor) items[0].getItem()).canAcceptEnergy(items[0]))) {
+        if (lastComparatorStatus && (items[0] == null || !(items[0].getItem() instanceof ItemAbstractEnergyAcceptor)
+                || !((ItemAbstractEnergyAcceptor) items[0].getItem()).canAcceptEnergy(items[0]))) {
             lastComparatorStatus = false;
             updateComparatorStatus();
         }

@@ -259,7 +259,8 @@ public class BlockPosM {
         if (obj instanceof BlockPosM) {
             BlockPosM pos = (BlockPosM) obj;
             return pos.x == x && pos.y == y && pos.z == z;
-        } else return super.equals(obj);
+        }
+        return super.equals(obj);
     }
 
     @Override

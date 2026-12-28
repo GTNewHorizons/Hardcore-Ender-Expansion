@@ -46,7 +46,7 @@ public class RenderTileTransportBeacon extends TileEntitySpecialRenderer {
         double d10 = 0.5D + Math.sin(d3 + 3.927D) * beamSize;
         double d11 = 0.5D + Math.cos(d3 + 5.498D) * beamSize;
         double d12 = 0.5D + Math.sin(d3 + 5.498D) * beamSize;
-        double d16 = (-1F + f3);
+        double d16 = -1F + f3;
         double d17 = (0.5D / beamSize) + d16;
 
         tessellator.addVertexWithUV(x + d5, y + 192D, z + d6, 1D, d17);
@@ -74,7 +74,7 @@ public class RenderTileTransportBeacon extends TileEntitySpecialRenderer {
         tessellator.startDrawingQuads();
         tessellator.setColorRGBA(255, 255, 255, 32);
 
-        double d29 = (-1F + f3);
+        double d29 = -1F + f3;
         double posMin = 0.4D;
         double posMax = 0.6D;
 

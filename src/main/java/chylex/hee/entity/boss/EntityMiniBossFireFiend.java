@@ -363,8 +363,8 @@ public class EntityMiniBossFireFiend extends EntityFlying
     @Override
     public void readEntityFromNBT(NBTTagCompound nbt) {
         super.readEntityFromNBT(nbt);
-        if ((isAngry = nbt.getBoolean("isAngry")) == true)
-            dataWatcher.updateObject(ANGRY_WATCHER_ID, Byte.valueOf((byte) 1));
+        isAngry = nbt.getBoolean("isAngry");
+        if (isAngry) dataWatcher.updateObject(ANGRY_WATCHER_ID, Byte.valueOf((byte) 1));
     }
 
     @Override

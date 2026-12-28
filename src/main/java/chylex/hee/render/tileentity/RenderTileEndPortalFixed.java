@@ -34,7 +34,7 @@ public class RenderTileEndPortalFixed extends RenderEndPortal {
 
         for (int layer = 0; layer < 16; ++layer) {
             GL11.glPushMatrix();
-            float revLayer = (16 - layer);
+            float revLayer = 16 - layer;
             float scale = 0.0625F;
             float colorMp = 1F / (revLayer + 1F);
 
