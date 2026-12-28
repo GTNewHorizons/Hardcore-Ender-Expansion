@@ -30,6 +30,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemBiomeCompass extends Item {
 
+    private static final int SEED_UPDATE_INTERVAL = 100;
+
     @SideOnly(Side.CLIENT)
     public static List<Set<ChunkCoordinates>> locations;
     @SideOnly(Side.CLIENT)
@@ -80,7 +82,7 @@ public class ItemBiomeCompass extends Item {
                         "seed2",
                         (short) (1
                                 + WorldDataHandler.<DragonSavefile>get(DragonSavefile.class).getDragonDeathAmount()));
-            } else if (isHeld && entity.dimension == 1 && entity.ticksExisted % 100 == 0) {
+            } else if (isHeld && entity.dimension == 1 && entity.ticksExisted % SEED_UPDATE_INTERVAL == 0) {
                 int seed2 = 1 + WorldDataHandler.<DragonSavefile>get(DragonSavefile.class).getDragonDeathAmount();
                 if (seed2 != nbt.getShort("seed2")) nbt.setShort("seed2", (short) seed2);
             }

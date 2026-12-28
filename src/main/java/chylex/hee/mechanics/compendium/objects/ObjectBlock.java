@@ -7,10 +7,12 @@ import chylex.hee.mechanics.compendium.objects.ObjectBlock.BlockMetaWrapper;
 
 public class ObjectBlock implements IKnowledgeObjectInstance<BlockMetaWrapper> {
 
+    private static final int WILDCARD_METADATA = -1;
+
     private final BlockMetaWrapper wrapper;
 
     public ObjectBlock(Block block) {
-        this.wrapper = new BlockMetaWrapper(block, -1);
+        this.wrapper = new BlockMetaWrapper(block, WILDCARD_METADATA);
     }
 
     public ObjectBlock(Block block, int metadata) {
@@ -24,7 +26,7 @@ public class ObjectBlock implements IKnowledgeObjectInstance<BlockMetaWrapper> {
 
     @Override
     public ItemStack createItemStackToRender() {
-        return new ItemStack(wrapper.block, 1, wrapper.metadata == -1 ? 0 : wrapper.metadata);
+        return new ItemStack(wrapper.block, 1, wrapper.metadata == WILDCARD_METADATA ? 0 : wrapper.metadata);
     }
 
     @Override
@@ -32,8 +34,8 @@ public class ObjectBlock implements IKnowledgeObjectInstance<BlockMetaWrapper> {
         if (o.getClass() != BlockMetaWrapper.class) return false;
 
         BlockMetaWrapper bmw = (BlockMetaWrapper) o;
-        return bmw.block == wrapper.block
-                && (bmw.metadata == -1 || wrapper.metadata == -1 || bmw.metadata == wrapper.metadata);
+        return bmw.block == wrapper.block && (bmw.metadata == WILDCARD_METADATA || wrapper.metadata == WILDCARD_METADATA
+                || bmw.metadata == wrapper.metadata);
     }
 
     public static class BlockMetaWrapper {

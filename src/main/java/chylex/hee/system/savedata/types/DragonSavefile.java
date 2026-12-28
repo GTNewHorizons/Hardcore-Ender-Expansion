@@ -22,8 +22,8 @@ import chylex.hee.system.util.BlockPosM;
 
 public class DragonSavefile extends WorldSavefile {
 
-    private Map<String, ChunkCoordinates> crystals = new HashMap<>();
-    private Set<UUID> templePlayers = new HashSet<>();
+    private final Map<String, ChunkCoordinates> crystals = new HashMap<>();
+    private final Set<UUID> templePlayers = new HashSet<>();
     private BlockPosM portalEggLocation = new BlockPosM(0, 100, 0);
     private ChunkCoordIntPair lastDragonChunk = new ChunkCoordIntPair(0, 0);
     private boolean isDragonDead;

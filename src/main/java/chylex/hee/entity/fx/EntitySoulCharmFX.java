@@ -20,11 +20,14 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public abstract class EntitySoulCharmFX extends EntityFX {
 
+    private static final byte BREAK_CHECK_INTERVAL = 10;
+
     private static final ResourceLocation tex = new ResourceLocation(
             "hardcoreenderexpansion:textures/particles/soul_charm.png");
 
-    private double targetX, targetY, targetZ;
-    private byte indexX, indexY, age, maxAge, breakCheckTimer = 10;
+    private final double targetX, targetY, targetZ;
+    private final byte indexX, indexY;
+    private byte age, maxAge, breakCheckTimer = BREAK_CHECK_INTERVAL;
 
     public EntitySoulCharmFX(World world, double x, double y, double z, double targetX, double targetY,
             double targetZ) {
@@ -69,7 +72,7 @@ public abstract class EntitySoulCharmFX extends EntityFX {
         handleMotion();
 
         if (--breakCheckTimer < 0) {
-            breakCheckTimer = 10;
+            breakCheckTimer = BREAK_CHECK_INTERVAL;
             if (BlockPosM.tmp(this).getBlock(worldObj) != getTargetBlock()) age = (byte) (maxAge - 18);
         }
 

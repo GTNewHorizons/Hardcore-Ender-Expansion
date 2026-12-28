@@ -18,7 +18,7 @@ public enum EnhancedBrewingStandEnhancements implements IEnhancementEnum {
     COST(new SimpleItemSelector(Items.emerald));
 
     private final String name;
-    private IRepresentativeItemSelector itemSelector;
+    private final IRepresentativeItemSelector itemSelector;
 
     EnhancedBrewingStandEnhancements(IRepresentativeItemSelector itemSelector) {
         this.name = EnhancementEnumHelper.getName(this, EnumChatFormatting.AQUA);

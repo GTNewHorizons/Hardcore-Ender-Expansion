@@ -21,6 +21,8 @@ import chylex.hee.init.ItemList;
 
 public class EntityItemEndPowder extends EntityItem {
 
+    private static final int CHECK_INTERVAL_THRESHOLD = 10;
+
     private byte checkTimer = 0;
     private byte progress = 0;
 
@@ -36,7 +38,7 @@ public class EntityItemEndPowder extends EntityItem {
     public void onUpdate() {
         super.onUpdate();
 
-        if (++checkTimer > 10) {
+        if (++checkTimer > CHECK_INTERVAL_THRESHOLD) {
             checkTimer = 0;
             if (!isInsideOfMaterial(BlockEnderGoo.enderGoo)) return;
 

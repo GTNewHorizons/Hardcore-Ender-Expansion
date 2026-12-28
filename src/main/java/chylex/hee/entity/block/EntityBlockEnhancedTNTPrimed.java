@@ -30,6 +30,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
 
+    private static final int NOCLIP_WATCHER_ID = 16;
+    private static final int EXPLOSION_WATCHER_ID = 17;
+    private static final int ENHANCEMENTS_WATCHER_ID = 18;
+    private static final int NOCLIP_FUSE_TICKS = 40;
+    private static final int EXPLOSION_SYNC_FUSE_TICKS = 5;
+
     private List<Enum> tntEnhancements = new ArrayList<>();
     private boolean wentIntoWall = false;
 
@@ -46,8 +52,8 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
 
         if (tntEnhancements.contains(TNTEnhancements.NOCLIP)) {
             noClip = true;
-            fuse = 40;
-            dataWatcher.updateObject(16, Byte.valueOf((byte) 1));
+            fuse = NOCLIP_FUSE_TICKS;
+            dataWatcher.updateObject(NOCLIP_WATCHER_ID, Byte.valueOf((byte) 1));
         }
 
         if (tntEnhancements.contains(TNTEnhancements.NO_FUSE)) fuse = 1;
@@ -56,19 +62,19 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
     @Override
     public void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, Byte.valueOf((byte) 0));
-        dataWatcher.addObject(17, Byte.valueOf((byte) 0));
-        dataWatcher.addObject(18, "");
+        dataWatcher.addObject(NOCLIP_WATCHER_ID, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(ENHANCEMENTS_WATCHER_ID, "");
     }
 
     @Override
     public void onUpdate() {
         if (!worldObj.isRemote && ticksExisted == 1)
-            dataWatcher.updateObject(18, EnhancementEnumHelper.serialize(tntEnhancements));
+            dataWatcher.updateObject(ENHANCEMENTS_WATCHER_ID, EnhancementEnumHelper.serialize(tntEnhancements));
 
-        if (worldObj.isRemote && !noClip && dataWatcher.getWatchableObjectByte(16) == 1) {
+        if (worldObj.isRemote && !noClip && dataWatcher.getWatchableObjectByte(NOCLIP_WATCHER_ID) == 1) {
             noClip = true;
-            fuse = 40;
+            fuse = NOCLIP_FUSE_TICKS;
         }
 
         lastTickPosX = posX;
@@ -90,7 +96,7 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
             if (!wentIntoWall && block.isOpaqueCube()) wentIntoWall = true;
             else if (wentIntoWall && block.getMaterial() == Material.air) {
                 fuse = 1;
-                dataWatcher.updateObject(17, Byte.valueOf((byte) 1));
+                dataWatcher.updateObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 1));
             }
         }
 
@@ -100,8 +106,8 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
             motionY *= -0.5D;
         }
 
-        if (fuse-- == 5 || (fuse == 0 && tntEnhancements.contains(TNTEnhancements.NO_FUSE)))
-            dataWatcher.updateObject(17, Byte.valueOf((byte) 1));
+        if (fuse-- == EXPLOSION_SYNC_FUSE_TICKS || (fuse == 0 && tntEnhancements.contains(TNTEnhancements.NO_FUSE)))
+            dataWatcher.updateObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 1));
 
         if (fuse <= 0) {
             setDead();
@@ -130,9 +136,9 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
     public void setDead() {
         super.setDead();
 
-        if (!isDead && worldObj.isRemote && dataWatcher.getWatchableObjectByte(17) == 1) {
+        if (!isDead && worldObj.isRemote && dataWatcher.getWatchableObjectByte(EXPLOSION_WATCHER_ID) == 1) {
             tntEnhancements = EnhancementEnumHelper
-                    .deserialize(dataWatcher.getWatchableObjectString(18), TNTEnhancements.class);
+                    .deserialize(dataWatcher.getWatchableObjectString(ENHANCEMENTS_WATCHER_ID), TNTEnhancements.class);
             explode();
         }
     }
@@ -161,7 +167,7 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
     private static final class EnhancedTNTExplosion extends Explosion {
 
         private final World worldObj;
-        private final int dist = 16;
+        private static final int dist = 16;
         private final Map<EntityPlayer, Vec3> hurtPlayers = new HashMap<>();
 
         public boolean damageEntities = true;

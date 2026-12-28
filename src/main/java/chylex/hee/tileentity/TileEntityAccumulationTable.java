@@ -8,7 +8,7 @@ import chylex.hee.mechanics.energy.EnergyChunkData;
 public class TileEntityAccumulationTable extends TileEntityAbstractTable {
 
     private static final int[] slotsAll = new int[] { 0 };
-    private static final float maxStoredEnergy = EnergyChunkData.energyDrainUnit * 50F;
+    private static final float MAX_STORED_ENERGY = EnergyChunkData.energyDrainUnit * 50F;
 
     private byte channelCooldown;
     private boolean lastComparatorStatus;
@@ -54,7 +54,7 @@ public class TileEntityAccumulationTable extends TileEntityAbstractTable {
 
     @Override
     public float getMaxStoredEnergy() {
-        return maxStoredEnergy;
+        return MAX_STORED_ENERGY;
     }
 
     @Override
@@ -69,7 +69,7 @@ public class TileEntityAccumulationTable extends TileEntityAbstractTable {
 
     @Override
     public boolean isWorking() {
-        return storedEnergy < maxStoredEnergy;
+        return storedEnergy < MAX_STORED_ENERGY;
     }
 
     @Override

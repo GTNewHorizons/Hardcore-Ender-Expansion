@@ -29,7 +29,7 @@ public class GuiTransportBeacon extends GuiScreen implements ITooltipRenderer {
     public final int centerX, centerY, centerZ;
     private int selectedX, selectedZ;
     private byte status;
-    private Set<LocationXZ> locs = new HashSet<>();
+    private final Set<LocationXZ> locs = new HashSet<>();
 
     private GuiButton buttonTravel;
 

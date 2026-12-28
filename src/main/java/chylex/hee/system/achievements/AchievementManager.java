@@ -24,8 +24,8 @@ public final class AchievementManager {
     public static final String achievementScreenName = "HEE Achievements";
     public static final String challengeScreenName = "HEE Challenges";
 
-    private static List<HeeAchievement> achievements = new ArrayList<>();
-    private static List<HeeAchievement> challenges = new ArrayList<>();
+    private static final List<HeeAchievement> achievements = new ArrayList<>();
+    private static final List<HeeAchievement> challenges = new ArrayList<>();
     public static Map<String, String> challengeStrings = new HashMap<>();
 
     public static HeeAchievement

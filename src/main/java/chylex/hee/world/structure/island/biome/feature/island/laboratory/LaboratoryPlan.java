@@ -11,7 +11,12 @@ import gnu.trove.map.hash.TByteByteHashMap;
 
 public final class LaboratoryPlan {
 
-    private static TByteByteHashMap tryMap = new TByteByteHashMap(4);
+    private static final int MAX_SEARCH_DISTANCE = 25;
+    private static final int MIN_DISTANCE_THRESHOLD = 7;
+
+    private static final int MAX_LOCATION_ATTEMPTS = 420;
+
+    private static final TByteByteHashMap tryMap = new TByteByteHashMap(4);
     final List<LaboratoryElement> elements = new ArrayList<>();
     final List<LaboratoryElement> roomElements = new ArrayList<>();
     private int score;
@@ -23,7 +28,7 @@ public final class LaboratoryPlan {
 
         int x, z;
 
-        for (int locAttempt = 0; locAttempt < 420; locAttempt++) {
+        for (int locAttempt = 0; locAttempt < MAX_LOCATION_ATTEMPTS; locAttempt++) {
             x = rand.nextInt(ComponentIsland.size) - ComponentIsland.halfSize;
             z = rand.nextInt(ComponentIsland.size) - ComponentIsland.halfSize;
             LaboratoryElement element = trySpawnElement(world, LaboratoryElementType.SMALL_ROOM, x, z, 0);
@@ -49,7 +54,7 @@ public final class LaboratoryPlan {
                     zz = room.z + room.type.halfSizeZ * Direction.offsetZ[dir], startY = room.y, prevY = room.y,
                     dist = 0;
 
-            while (++dist < 25) {
+            while (++dist < MAX_SEARCH_DISTANCE) {
                 LaboratoryElement hall = trySpawnElement(
                         world,
                         dir == 0 || dir == 2 ? LaboratoryElementType.HALL_Z : LaboratoryElementType.HALL_X,
@@ -62,7 +67,7 @@ public final class LaboratoryPlan {
                     break;
             }
 
-            if (dist <= 7) continue;
+            if (dist <= MIN_DISTANCE_THRESHOLD) continue;
 
             boolean hasGenerated = false;
 

@@ -42,9 +42,9 @@ import gnu.trove.map.hash.TObjectByteHashMap;
 
 public final class CompendiumEvents implements IExtendedPropertyInitializer<PlayerCompendiumData> {
 
-    private static final String playerPropertyIdentifier = "HardcoreEnderExpansion~Compendium";
-    private static final byte byteZero = 0;
-    private static final byte byteOne = 1;
+    private static final String PLAYER_PROPERTY_IDENTIFIER = "HardcoreEnderExpansion~Compendium";
+    private static final byte BYTE_ZERO = 0;
+    private static final byte BYTE_ONE = 1;
     private static final BlockMetaWrapper bmwReuse = new BlockMetaWrapper(Blocks.air, 0);
     private static final KnowledgeObservation observationReuse = new KnowledgeObservation();
 
@@ -55,12 +55,12 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
             instance = new CompendiumEvents();
             MinecraftForge.EVENT_BUS.register(instance);
             FMLCommonHandler.instance().bus().register(instance);
-            PlayerDataHandler.registerProperty(playerPropertyIdentifier, instance);
+            PlayerDataHandler.registerProperty(PLAYER_PROPERTY_IDENTIFIER, instance);
         }
     }
 
     public static PlayerCompendiumData getPlayerData(EntityPlayer player) {
-        return (PlayerCompendiumData) player.getExtendedProperties(playerPropertyIdentifier);
+        return (PlayerCompendiumData) player.getExtendedProperties(PLAYER_PROPERTY_IDENTIFIER);
     }
 
     public static KnowledgeObject<ObjectBlock> getBlockObject(ItemStack is) {
@@ -156,10 +156,10 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
 
         EntityPlayer player = e.player;
 
-        if (playerTickLimiter.adjustOrPutValue(player.getGameProfile().getId(), byteOne, byteOne) >= 7) {
+        if (playerTickLimiter.adjustOrPutValue(player.getGameProfile().getId(), BYTE_ONE, BYTE_ONE) >= 7) {
             Stopwatch.timeAverage("CompendiumEvents - look tracing", 100);
 
-            playerTickLimiter.put(player.getGameProfile().getId(), byteZero);
+            playerTickLimiter.put(player.getGameProfile().getId(), BYTE_ZERO);
             getObservation(player).discover(player);
 
             Stopwatch.finish("CompendiumEvents - look tracing");

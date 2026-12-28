@@ -19,13 +19,15 @@ import chylex.hee.world.util.WorldGenChance;
 
 public class MapGenTower extends MapGenScatteredFeatureCustom {
 
+    private static final double GENERATION_DISTANCE_THRESHOLD = 900D;
+
     public MapGenTower() {
         super(9, 15, 350, 32);
     }
 
     @Override
     protected boolean canStructureSpawn(int x, int z, double dist, Random rand) {
-        if (rand.nextInt(100) > 28 || (dist > 900D && !WorldGenChance
+        if (rand.nextInt(100) > 28 || (dist > GENERATION_DISTANCE_THRESHOLD && !WorldGenChance
                 .checkChance(0.25D + 0.75D * WorldGenChance.cubic2Decr.calculate(dist, 900D, 3800D), rand)))
             return false;
 

@@ -122,6 +122,8 @@ public enum CurseType {
 
     CONFUSION(1, new ICurseHandler() {
 
+        private static final byte CONFUSION_COOLDOWN = 60;
+
         @Override
         public boolean tickEntity(EntityLivingBase entity, ICurseCaller caller) {
             NBTTagCompound nbt = entity.getEntityData();
@@ -138,7 +140,7 @@ public enum CurseType {
                     EntityLiving newTarget = getMob(creature, 16D);
 
                     if (newTarget != null) {
-                        cooldown = 60;
+                        cooldown = CONFUSION_COOLDOWN;
                         creature.setTarget(newTarget);
                         creature.setAttackTarget(newTarget);
                     }
@@ -150,14 +152,14 @@ public enum CurseType {
                     EntityLiving newTarget = getMob(ghast, 64D);
 
                     if (newTarget != null) {
-                        cooldown = 60;
+                        cooldown = CONFUSION_COOLDOWN;
                         ReflectionUtils.setFieldValue(ghast, "targetedEntity", newTarget);
                     }
                 }
             } else return true;
 
             nbt.setByte("HEE_C1_c", cooldown);
-            return cooldown == 60;
+            return cooldown == CONFUSION_COOLDOWN;
         }
 
         private EntityLiving getMob(EntityLiving me, double dist) {
@@ -180,7 +182,7 @@ public enum CurseType {
 
     TRANQUILITY(2, new ICurseHandler() {
 
-        private AttributeModifier noNavigation = new AttributeModifier("HEE NoNavigationCurse", -1D, 2);
+        private final AttributeModifier noNavigation = new AttributeModifier("HEE NoNavigationCurse", -1D, 2);
 
         @Override
         public boolean tickEntity(EntityLivingBase entity, ICurseCaller caller) {
@@ -537,7 +539,7 @@ public enum CurseType {
 
     public final byte damage;
     public final ICurseHandler handler;
-    private ItemStack[] items = new ItemStack[4];
+    private final ItemStack[] items = new ItemStack[4];
     private byte usesBlockMin, usesBlockMax, usesEntityMin, usesEntityMax, usesPlayerMin, usesPlayerMax;
     private int color1, color2;
 

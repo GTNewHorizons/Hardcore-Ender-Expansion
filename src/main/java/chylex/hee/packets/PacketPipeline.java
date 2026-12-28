@@ -42,7 +42,7 @@ import io.netty.channel.ChannelFutureListener;
 public class PacketPipeline {
 
     private static PacketPipeline instance;
-    private static final String channelName = "hee";
+    private static final String CHANNEL_NAME = "hee";
 
     public static synchronized void initializePipeline() {
         if (instance != null) throw new RuntimeException("Packet pipeline has already been registered!");
@@ -61,7 +61,7 @@ public class PacketPipeline {
     private void load() {
         Stopwatch.time("PacketPipeline");
 
-        eventDrivenChannel = NetworkRegistry.INSTANCE.newEventDrivenChannel(channelName);
+        eventDrivenChannel = NetworkRegistry.INSTANCE.newEventDrivenChannel(CHANNEL_NAME);
         eventDrivenChannel.register(this);
 
         try {
@@ -123,7 +123,7 @@ public class PacketPipeline {
         ByteBuf buffer = Unpooled.buffer();
         buffer.writeByte(packetToId.get(packet.getClass()));
         packet.write(buffer);
-        return new FMLProxyPacket(buffer, channelName);
+        return new FMLProxyPacket(buffer, CHANNEL_NAME);
     }
 
     private void readPacket(FMLProxyPacket fmlPacket, Side side) {

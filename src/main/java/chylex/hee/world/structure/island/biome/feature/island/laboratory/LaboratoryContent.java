@@ -23,6 +23,10 @@ import chylex.hee.world.util.Direction;
 
 public final class LaboratoryContent {
 
+    private static final int MAX_LOOT_CHESTS = 4;
+
+    private static final int MAX_LOOT_CHEST_ATTEMPTS = 30;
+
     private enum SmallRoom {
         EMPTY,
         CLUSTER,
@@ -196,7 +200,8 @@ public final class LaboratoryContent {
                 break;
 
             case LOOT_CHESTS:
-                for (int attempt = 0, placed = 0, dir; attempt < 30 && placed < 4; attempt++) {
+                for (int attempt = 0, placed = 0, dir; attempt < MAX_LOOT_CHEST_ATTEMPTS
+                        && placed < MAX_LOOT_CHESTS; attempt++) {
                     dir = rand.nextInt(4);
 
                     if (world.isAir(x + Direction.offsetX[dir] * 4, y + 1, z + Direction.offsetZ[dir] * 4)

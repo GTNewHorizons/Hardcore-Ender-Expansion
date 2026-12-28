@@ -20,7 +20,7 @@ public class ReflectionUtils {
     public static Boolean obf;
     public static Map<String, CachedField> mCachedFields = new LinkedHashMap<String, CachedField>();
 
-    private static HashMap<String, String> obfFieldNames = new HashMap<String, String>();
+    private static final HashMap<String, String> obfFieldNames = new HashMap<String, String>();
 
     static {
         obfFieldNames.put("registryObjects", "field_82596_a");

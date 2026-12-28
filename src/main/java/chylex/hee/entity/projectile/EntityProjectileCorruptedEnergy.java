@@ -16,6 +16,9 @@ import chylex.hee.proxy.ModCommonProxy;
 
 public class EntityProjectileCorruptedEnergy extends EntityFireball {
 
+    private static final int MIN_LIFETIME = 80;
+    private static final int LIFETIME_VARIANCE = 50;
+
     public EntityProjectileCorruptedEnergy(World world) {
         super(world);
         setSize(0F, 0F);
@@ -68,7 +71,7 @@ public class EntityProjectileCorruptedEnergy extends EntityFireball {
             }
         }
 
-        if (ticksExisted > 80 && ticksExisted > 80 + rand.nextInt(50)) setDead();
+        if (ticksExisted > MIN_LIFETIME && ticksExisted > MIN_LIFETIME + rand.nextInt(LIFETIME_VARIANCE)) setDead();
     }
 
     @Override

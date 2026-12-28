@@ -14,6 +14,8 @@ import chylex.hee.world.util.IRandomAmount;
 
 public class BlobPopulatorSpikes extends BlobPopulator {
 
+    private static final int MAX_PLACEMENT_ATTEMPTS = 10;
+
     private Block block;
     private IRandomAmount amountGen = IRandomAmount.exact;
     private byte minAmount, maxAmount, maxOffsetFromCenter;
@@ -42,7 +44,7 @@ public class BlobPopulatorSpikes extends BlobPopulator {
     @Override
     public void generate(DecoratorFeatureGenerator gen, Random rand) {
         for (int a = 0, amount = amountGen.generate(rand, minAmount, maxAmount), x, y, z; a < amount; a++) {
-            for (int attempt = 0; attempt < 10; attempt++) {
+            for (int attempt = 0; attempt < MAX_PLACEMENT_ATTEMPTS; attempt++) {
                 Vec3 vec = DragonUtil.getRandomVector(rand);
                 x = maxOffsetFromCenter == 0 ? 0 : rand.nextInt(maxOffsetFromCenter * 2) - maxOffsetFromCenter;
                 y = maxOffsetFromCenter == 0 ? 0 : rand.nextInt(maxOffsetFromCenter * 2) - maxOffsetFromCenter;

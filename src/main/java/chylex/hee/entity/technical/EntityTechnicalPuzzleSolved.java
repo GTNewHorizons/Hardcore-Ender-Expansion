@@ -19,6 +19,11 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityTechnicalPuzzleSolved extends EntityTechnicalBase {
 
+    private static final int PORTAL_READY_STATE = 69;
+
+    private static final int PUZZLE_UPDATE_INTERVAL = 4;
+    private static final int APPEAR_DURATION = 12;
+
     private int minX, minZ, maxX, maxZ;
     private final List<BlockPosM> locs = new ArrayList<>();
     private byte appearTimer;
@@ -53,23 +58,29 @@ public class EntityTechnicalPuzzleSolved extends EntityTechnicalBase {
                         locs.add(new BlockPosM(xx, yy, zz));
                 }
             }
-        } else if (!locs.isEmpty() && ticksExisted % 4 == 0) {
+        } else if (!locs.isEmpty() && ticksExisted % PUZZLE_UPDATE_INTERVAL == 0) {
             for (int a = 0; a < 1 + rand.nextInt(3) && !locs.isEmpty(); a++) {
                 BlockPosM loc = locs.remove(rand.nextInt(locs.size()));
                 loc.setMetadata(worldObj, BlockDungeonPuzzle.metaDisabled);
-                worldObj.addBlockEvent(loc.x, loc.y, loc.z, BlockList.dungeon_puzzle, 69, 0);
+                worldObj.addBlockEvent(
+                        loc.x,
+                        loc.y,
+                        loc.z,
+                        BlockList.dungeon_puzzle,
+                        BlockDungeonPuzzle.PUZZLE_STATE_EVENT_ID,
+                        0);
             }
-        } else if (locs.isEmpty() && appearTimer < 12 && ++appearTimer == 12) {
+        } else if (locs.isEmpty() && appearTimer < APPEAR_DURATION && ++appearTimer == APPEAR_DURATION) {
             BlockPosM.tmp(this).setMetadata(worldObj, BlockDungeonPuzzle.metaPortal);
             worldObj.addBlockEvent(
                     MathUtil.floor(posX),
                     MathUtil.floor(posY),
                     MathUtil.floor(posZ),
                     BlockList.dungeon_puzzle,
-                    69,
+                    BlockDungeonPuzzle.PUZZLE_STATE_EVENT_ID,
                     1);
-            appearTimer = 69;
-        } else if (appearTimer == 69) {
+            appearTimer = PORTAL_READY_STATE;
+        } else if (appearTimer == PORTAL_READY_STATE) {
             if (BlockPosM.tmp(this).getBlock(worldObj) != BlockList.dungeon_puzzle) setDead();
             else if (worldObj.getClosestPlayerToEntity(this, 1D) != null) {
                 BlockPosM tmpPos = BlockPosM.tmp(0, posY, 0);

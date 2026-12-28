@@ -50,7 +50,41 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRenderer, IIgnoreEnderGoo {
 
-    private static Block[] endermanBlockList;
+    private static final double CLOSE_ATTACK_DISTANCE_SQ = 16D;
+    private static final double ATTACK_TELEPORT_DISTANCE_SQ = 256D;
+    private static final double PLAYER_CHECK_DISTANCE_SQ = 4096D;
+
+    private static final int MAX_FALL_ESCAPE_ATTEMPTS = 500;
+    private static final int MAX_TERRAIN_SEARCH_ATTEMPTS = 100;
+    private static final int MAX_PROJECTILE_ESCAPE_ATTEMPTS = 64;
+    private static final int MAX_GROUP_TELEPORT_ATTEMPTS = 30;
+    private static final int MAX_COMMUNICATION_TELEPORT_ATTEMPTS = 20;
+    private static final int MAX_PATH_SEARCH_ATTEMPTS = 12;
+
+    private static final int SCREAMING_WATCHER_ID = 16;
+    private static final int CARRIED_ITEM_WATCHER_ID = 17;
+    private static final int ROLES_WATCHER_ID = 18;
+    private static final int ATTACK_TELEPORT_TIMER_RESET = -80;
+    private static final int ATTACK_TELEPORT_MAX_WAIT = 120;
+
+    private static final int RECENT_ATTACK_DURATION = 120;
+
+    private static final int BASE_FALL_TIMEOUT = 17;
+    private static final int FALL_TIMEOUT_VARIANCE = 15;
+    private static final int RECRUIT_COOLDOWN = 120;
+    private static final int MAX_RECRUIT_ESCAPE_ATTEMPTS = 50;
+    private static final int MAX_REPORT_ESCAPE_ATTEMPTS = 20;
+    private static final int MAX_TASK_TELEPORT_ATTEMPTS = 30;
+    private static final int MAX_GROUP_MEMBER_SEARCH_ATTEMPTS = 5;
+    private static final int MAX_WALK_DESTINATION_ATTEMPTS = 10;
+    private static final int MAX_GOO_SEARCH_ATTEMPTS = 50;
+    private static final int MAX_TNT_PLACEMENT_ATTEMPTS = 30;
+    private static final int MAX_RIVAL_SEARCH_ATTEMPTS = 10;
+    private static final int MAX_OVERTAKE_TARGET_ATTEMPTS = 4;
+    private static final int MAX_IDLE_TELEPORT_ATTEMPTS = 5;
+    private static final int MAX_DAMAGE_ESCAPE_ATTEMPTS = 10;
+
+    private static final Block[] endermanBlockList;
 
     static {
         List<Block> blocks = new ArrayList<>();
@@ -98,9 +132,9 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, Byte.valueOf((byte) 0));
-        dataWatcher.addObjectByDataType(17, 5);
-        dataWatcher.addObject(18, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(SCREAMING_WATCHER_ID, Byte.valueOf((byte) 0));
+        dataWatcher.addObjectByDataType(CARRIED_ITEM_WATCHER_ID, 5);
+        dataWatcher.addObject(ROLES_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
@@ -208,10 +242,10 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                 setScreaming(false);
             }
 
-            if (!onGround && ++fallTimer > 17 + rand.nextInt(15)) {
+            if (!onGround && ++fallTimer > BASE_FALL_TIMEOUT + rand.nextInt(FALL_TIMEOUT_VARIANCE)) {
                 fallTimer = 0;
 
-                for (int attempt = 0; attempt < 500; attempt++) {
+                for (int attempt = 0; attempt < MAX_FALL_ESCAPE_ATTEMPTS; attempt++) {
                     if (teleportRandomly(48D)) {
                         resetTask();
                         break;
@@ -234,7 +268,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                 if (--currentTaskTimer == 0) {
                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                    for (int attempt = 0; attempt < 100; attempt++) {
+                    for (int attempt = 0; attempt < MAX_TERRAIN_SEARCH_ATTEMPTS; attempt++) {
                         tmpPos.set(posX + rand.nextInt(41) - 20, -1, rand.nextInt(41) - 20)
                                 .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
 
@@ -306,7 +340,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                         64D,
                                         new C21EffectEntity(FXType.Entity.HOMELAND_ENDERMAN_RECRUIT, target));
 
-                                for (int attempt = 0; attempt < 50; attempt++) {
+                                for (int attempt = 0; attempt < MAX_RECRUIT_ESCAPE_ATTEMPTS; attempt++) {
                                     if (teleportRandomly()) break;
                                 }
                             } else if (rand.nextInt(100) < reportChance) {
@@ -314,7 +348,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                 double oldX = posX, oldY = posY, oldZ = posZ;
 
                                 if (rand.nextInt(5) != 0) {
-                                    for (int attempt = 0; attempt < 20; attempt++) {
+                                    for (int attempt = 0; attempt < MAX_REPORT_ESCAPE_ATTEMPTS; attempt++) {
                                         if (teleportRandomly()) {
                                             escaped = true;
                                             break;
@@ -345,7 +379,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                 }
                             }
 
-                            recruitCooldown = 120;
+                            recruitCooldown = RECRUIT_COOLDOWN;
                         }
                     } else if (currentTask == EndermanTask.STROLL) {
                         if (currentTaskTimer > 0 && currentTaskTimer < 20 && rand.nextInt(3) == 0) {
@@ -353,7 +387,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
                             if ((obj.distanceTo(Vec3.createVectorHelper(posX, posY, posZ)) <= 0.5D
                                     || rand.nextInt(10) == 0) && randomTpTimer > 30) {
-                                for (int attempt = 0; attempt < 30; attempt++) {
+                                for (int attempt = 0; attempt < MAX_TASK_TELEPORT_ATTEMPTS; attempt++) {
                                     if (teleportRandomly(48D)) {
                                         currentTaskData = Vec3.createVectorHelper(posX, posY, posZ);
                                         randomTpTimer -= 40 + rand.nextInt(30);
@@ -378,14 +412,14 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                     if (currentTaskTimer <= 0) resetTask();
                 } else if (entityToAttack == null) { // no task, not attacking
                     if (groupId != -1 && rand.nextInt(400) == 0
-                            && (recruitCooldown < -120 || --recruitCooldown < -120)) {
+                            && (recruitCooldown < -RECRUIT_COOLDOWN || --recruitCooldown < -RECRUIT_COOLDOWN)) {
                         List<EntityMobHomelandEnderman> total = HomelandEndermen.getAll(this);
                         int groupAmt = HomelandEndermen.getInSameGroup(this).size();
                         int totalAmt = total.size();
 
                         if (totalAmt > 8 && (rand.nextInt(5) <= 2
                                 || groupAmt < (totalAmt >> 2) + rand.nextInt(totalAmt >> 3) - rand.nextInt(4))) {
-                            for (int attempt = 0; attempt < 5; attempt++) {
+                            for (int attempt = 0; attempt < MAX_GROUP_MEMBER_SEARCH_ATTEMPTS; attempt++) {
                                 EntityMobHomelandEnderman enderman = total.get(rand.nextInt(totalAmt));
 
                                 if (enderman == this || enderman.groupId != -1
@@ -399,7 +433,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
                                 boolean tp = false;
 
-                                for (int tpAttempt = 0; tpAttempt < 30; tpAttempt++) {
+                                for (int tpAttempt = 0; tpAttempt < MAX_GROUP_TELEPORT_ATTEMPTS; tpAttempt++) {
                                     if (teleportTo(
                                             enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
                                             enderman.posY,
@@ -428,7 +462,8 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                 } else {
                                     Vec3 look = getLookVec();
 
-                                    for (int attempt = 0, pathX, pathY, pathZ; attempt < 12; attempt++) {
+                                    for (int attempt = 0, pathX, pathY, pathZ; attempt
+                                            < MAX_PATH_SEARCH_ATTEMPTS; attempt++) {
                                         if (attempt > 8 || rand.nextInt(6) == 0) look = Vec3.createVectorHelper(
                                                 rand.nextDouble() - 0.5D,
                                                 0D,
@@ -471,7 +506,8 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                                 .get(rand.nextInt(businessmen.size()));
 
                                         if (enderman.currentTask == EndermanTask.NONE) {
-                                            for (int tpAttempt = 0; tpAttempt < 20; tpAttempt++) {
+                                            for (int tpAttempt = 0; tpAttempt
+                                                    < MAX_COMMUNICATION_TELEPORT_ATTEMPTS; tpAttempt++) {
                                                 if (teleportTo(
                                                         enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
                                                         enderman.posY,
@@ -487,7 +523,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                 } else if (rand.nextInt(10) == 0) {
                                     int walkToX, walkToY, walkToZ;
 
-                                    for (int attempt = 0; attempt < 10; attempt++) {
+                                    for (int attempt = 0; attempt < MAX_WALK_DESTINATION_ATTEMPTS; attempt++) {
                                         walkToX = (int) posX + rand.nextInt(251) - 125;
                                         walkToZ = (int) posZ + rand.nextInt(251) - 125;
                                         walkToY = worldObj.getTopSolidOrLiquidBlock(walkToX, walkToZ) - 1;
@@ -519,7 +555,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                         && BlockPosM.tmp(this).moveUp().getBlock(worldObj) != BlockList.ender_goo) {
                                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                                    for (int attempt = 0; attempt < 50; attempt++) {
+                                    for (int attempt = 0; attempt < MAX_GOO_SEARCH_ATTEMPTS; attempt++) {
                                         tmpPos.set(posX + rand.nextInt(71) - 35, -1, posZ + rand.nextInt(71) - 35)
                                                 .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
 
@@ -614,7 +650,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                     if (rand.nextInt(50) == 0) {
                                         BlockPosM tmpPos = BlockPosM.tmp(), testPos = new BlockPosM();
 
-                                        for (int attempt = 0; attempt < 30; attempt++) {
+                                        for (int attempt = 0; attempt < MAX_TNT_PLACEMENT_ATTEMPTS; attempt++) {
                                             tmpPos.set(this).move(
                                                     rand.nextInt(7) - 3,
                                                     rand.nextInt(3) - 1,
@@ -660,7 +696,8 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                                     if (target == null) {
                                         List<EntityMobHomelandEnderman> other = HomelandEndermen.getAll(this);
 
-                                        for (int attempt = 0, size = other.size(); attempt < 10; attempt++) {
+                                        for (int attempt = 0, size = other.size(); attempt
+                                                < MAX_RIVAL_SEARCH_ATTEMPTS; attempt++) {
                                             EntityMobHomelandEnderman potentialTarget = other.get(rand.nextInt(size));
                                             if (potentialTarget == this || potentialTarget.isInSameGroup(this))
                                                 continue;
@@ -694,7 +731,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                         && ((homelandRole == HomelandRole.GUARD && rand.nextInt(30) == 0) || rand.nextInt(200) == 0)) {
                             List<EntityMobHomelandEnderman> all = HomelandEndermen.getAll(this);
 
-                            for (int attempt = 0; attempt < 4 && !all.isEmpty(); attempt++) {
+                            for (int attempt = 0; attempt < MAX_OVERTAKE_TARGET_ATTEMPTS && !all.isEmpty(); attempt++) {
                                 EntityMobHomelandEnderman enderman = all.remove(rand.nextInt(all.size()));
 
                                 if (enderman.groupId == overtakeGroup) {
@@ -708,21 +745,23 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
             if (entityToAttack != null) {
                 ++attackTpTimer;
 
-                if (((attackTpTimer > 50 + rand.nextInt(30) && rand.nextInt(20) == 0) || attackTpTimer > 120)
-                        && entityToAttack.getDistanceSqToEntity(this) < 16D) {
+                if (((attackTpTimer > 50 + rand.nextInt(30) && rand.nextInt(20) == 0)
+                        || attackTpTimer > ATTACK_TELEPORT_MAX_WAIT)
+                        && entityToAttack.getDistanceSqToEntity(this) < CLOSE_ATTACK_DISTANCE_SQ) {
                     teleportRandomly(8D);
-                    attackTpTimer = -80;
-                } else if (entityToAttack.getDistanceSqToEntity(this) > 256D && attackTpTimer > 30
-                        && teleportToEntity(entityToAttack)) {
-                            attackTpTimer = -80;
-                        }
+                    attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
+                } else
+                    if (entityToAttack.getDistanceSqToEntity(this) > ATTACK_TELEPORT_DISTANCE_SQ && attackTpTimer > 30
+                            && teleportToEntity(entityToAttack)) {
+                                attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
+                            }
             } else {
-                attackTpTimer = -80;
+                attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
 
                 if (currentTask == EndermanTask.NONE && entityToAttack == null
                         && ++randomTpTimer > 70 + rand.nextInt(50)) {
                     if (rand.nextInt(19) == 0) {
-                        for (int attempt = 0; attempt < 5; attempt++) {
+                        for (int attempt = 0; attempt < MAX_IDLE_TELEPORT_ATTEMPTS; attempt++) {
                             if (teleportRandomly(10D)) break;
                         }
                     }
@@ -756,7 +795,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
         List<EntityPlayer> players = worldObj.playerEntities;
 
         for (EntityPlayer player : players) {
-            if (!player.capabilities.disableDamage && getDistanceSqToEntity(player) <= 4096D) {
+            if (!player.capabilities.disableDamage && getDistanceSqToEntity(player) <= PLAYER_CHECK_DISTANCE_SQ) {
                 if (isPlayerStaringIntoEyes(player)) {
                     if (!shouldActHostile(player) && teleportRandomly(10D)) return null;
 
@@ -779,7 +818,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (isEntityInvulnerable()) return false;
 
-        attackedRecentlyTimer = 120;
+        attackedRecentlyTimer = RECENT_ATTACK_DURATION;
 
         if (worldObj.isRemote) return super.attackEntityFrom(source, amount);
 
@@ -797,7 +836,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
                 if (homelandRole == HomelandRole.ISLAND_LEADERS || homelandRole == HomelandRole.GUARD
                         || rand.nextInt(3) == 0) {
-                    for (int attempt = 0; attempt < 10; attempt++) {
+                    for (int attempt = 0; attempt < MAX_DAMAGE_ESCAPE_ATTEMPTS; attempt++) {
                         if (teleportRandomly()) break;
                     }
                 }
@@ -862,7 +901,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                 }
             }
         } else if (source instanceof EntityDamageSourceIndirect) {
-            for (int attempt = 0; attempt < 64; attempt++) {
+            for (int attempt = 0; attempt < MAX_PROJECTILE_ESCAPE_ATTEMPTS; attempt++) {
                 if (teleportRandomly()) {
                     setTarget(null);
                     setScreaming(false);
@@ -995,9 +1034,9 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
         if (!worldObj.isRemote) {
             int data = (homelandRole.ordinal() & 0b1111) << 4;
             if (overtakeGroupRole != null) data |= ((overtakeGroupRole.ordinal() + 1) & 0b1111);
-            dataWatcher.updateObject(18, Byte.valueOf((byte) data));
+            dataWatcher.updateObject(ROLES_WATCHER_ID, Byte.valueOf((byte) data));
         } else {
-            byte data = dataWatcher.getWatchableObjectByte(18);
+            byte data = dataWatcher.getWatchableObjectByte(ROLES_WATCHER_ID);
             homelandRole = HomelandRole.values[(data >> 4) & 0b1111];
             if ((data & 0b1111) > 0) overtakeGroupRole = OvertakeGroupRole.values[(data & 0b1111) - 1];
         }
@@ -1038,7 +1077,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
     }
 
     public void setCarrying(ItemStack is) {
-        dataWatcher.updateObject(17, is);
+        dataWatcher.updateObject(CARRIED_ITEM_WATCHER_ID, is);
     }
 
     @Override
@@ -1048,17 +1087,17 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
     @Override
     public ItemStack getCarrying() {
-        return dataWatcher.getWatchableObjectItemStack(17);
+        return dataWatcher.getWatchableObjectItemStack(CARRIED_ITEM_WATCHER_ID);
     }
 
     public void setScreaming(boolean isScreaming) {
-        dataWatcher.updateObject(16, Byte.valueOf((byte) (isScreaming ? 1 : 0)));
+        dataWatcher.updateObject(SCREAMING_WATCHER_ID, Byte.valueOf((byte) (isScreaming ? 1 : 0)));
         screamTimer = isScreaming ? (byte) (60 + rand.nextInt(50)) : 0;
     }
 
     @Override
     public boolean isScreaming() {
-        return dataWatcher.getWatchableObjectByte(16) == 1;
+        return dataWatcher.getWatchableObjectByte(SCREAMING_WATCHER_ID) == 1;
     }
 
     // ENDERMAN METHODS

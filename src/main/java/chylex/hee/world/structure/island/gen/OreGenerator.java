@@ -14,7 +14,7 @@ import chylex.hee.world.structure.util.pregen.LargeStructureWorld;
 
 public class OreGenerator {
 
-    private static final byte attemptMp = 3;
+    private static final byte ATTEMPT_MULTIPLIER = 3;
 
     private final int minX, minY, minZ, maxX, maxY, maxZ;
 
@@ -47,7 +47,7 @@ public class OreGenerator {
         BlockPosM loc;
 
         for (OreLocationList list : oreListStardust) {
-            attemptAm = list.placeAmount * attemptMp;
+            attemptAm = list.placeAmount * ATTEMPT_MULTIPLIER;
 
             for (attempt = 0, placed = 0; attempt < attemptAm && placed < list.placeAmount; ++attempt) {
                 loc = list.blockList.get(attempt);
@@ -60,7 +60,7 @@ public class OreGenerator {
         }
 
         for (OreLocationList list : oreListInstabilityOrb) {
-            attemptAm = list.placeAmount * attemptMp;
+            attemptAm = list.placeAmount * ATTEMPT_MULTIPLIER;
 
             for (attempt = 0, placed = 0; attempt < attemptAm && placed < list.placeAmount; ++attempt) {
                 loc = list.blockList.get(attempt);
@@ -82,7 +82,7 @@ public class OreGenerator {
 
         if (yy < minY + 14) yy = rand.nextInt(maxY - minY + 1) + minY; // try again!
 
-        for (int a = 0, n = amount * attemptMp; a < n; ++a) {
+        for (int a = 0, n = amount * ATTEMPT_MULTIPLIER; a < n; ++a) {
             list.blockList.add(
                     new BlockPosM(
                             xx + MathHelper.cos((float) (rand.nextDouble() * 2D * Math.PI)) * sqrtAmount
@@ -102,7 +102,7 @@ public class OreGenerator {
         private final byte placeAmount;
 
         public OreLocationList(int amount) {
-            this.blockList = new ArrayList<>(amount * attemptMp);
+            this.blockList = new ArrayList<>(amount * ATTEMPT_MULTIPLIER);
             this.placeAmount = (byte) amount;
         }
     }

@@ -41,6 +41,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class OverlayManager {
 
+    private static final float FADE_START_DISTANCE = 40F;
+    private static final float FADE_END_DISTANCE = 140F;
+    private static final float FADE_DISTANCE_RANGE = FADE_END_DISTANCE - FADE_START_DISTANCE;
+
     private static final boolean DASHBOARD = Loader.isModLoaded("dashboard");
     private static OverlayManager instance;
     private static final ResourceLocation texGoo = new ResourceLocation(
@@ -91,8 +95,9 @@ public class OverlayManager {
                         float dist = (float) MathUtil
                                 .distance(mc.thePlayer.posX - coord.posX, mc.thePlayer.posZ - coord.posZ);
 
-                        if (dist <= 40F) continue;
-                        else if (dist < 140F) GL11.glColor4f(1F, 1F, 1F, 0.5F * ((dist - 40F) / 100F));
+                        if (dist <= FADE_START_DISTANCE) continue;
+                        else if (dist < FADE_END_DISTANCE)
+                            GL11.glColor4f(1F, 1F, 1F, 0.5F * ((dist - FADE_START_DISTANCE) / FADE_DISTANCE_RANGE));
                         else GL11.glColor4f(1F, 1F, 1F, 0.5F);
 
                         GL11.glPushMatrix();

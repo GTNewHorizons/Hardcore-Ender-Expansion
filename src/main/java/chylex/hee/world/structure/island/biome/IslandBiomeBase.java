@@ -37,6 +37,11 @@ import gnu.trove.map.hash.TByteObjectHashMap;
 
 public abstract class IslandBiomeBase {
 
+    private static final int MAX_VERTICAL_SPAWN_ATTEMPTS = 28;
+
+    private static final int BASE_MOB_SPAWN_ATTEMPTS = 20;
+    private static final int MAX_EXTRA_MOB_SPAWN_ATTEMPTS = 10;
+
     public static final IslandBiomeBase infestedForest = new IslandBiomeInfestedForest(0),
             burningMountains = new IslandBiomeBurningMountains(1), enchantedIsland = new IslandBiomeEnchantedIsland(2);
 
@@ -154,7 +159,8 @@ public abstract class IslandBiomeBase {
                     world.rand.nextInt(1 + entry.getMaxAmount() - currentAmount)); a++) {
                 EntityLiving e = entry.createMob(world);
 
-                for (int attempt = 0; attempt < 20 + Math.min(10, playerAmount); attempt++) {
+                for (int attempt = 0; attempt
+                        < BASE_MOB_SPAWN_ATTEMPTS + Math.min(MAX_EXTRA_MOB_SPAWN_ATTEMPTS, playerAmount); attempt++) {
                     EntityPlayer player = (EntityPlayer) world.playerEntities.get(world.rand.nextInt(playerAmount));
                     if (MathUtil.distance(player.posX - x, player.posZ - z) > playerCheck) continue;
 
@@ -164,7 +170,7 @@ public abstract class IslandBiomeBase {
 
                     if (MathUtil.distance(posX - x + 0.5D, posZ - z + 0.5D) > 150D) continue;
 
-                    for (int yAttempt = 0; yAttempt < 28; yAttempt++) {
+                    for (int yAttempt = 0; yAttempt < MAX_VERTICAL_SPAWN_ATTEMPTS; yAttempt++) {
                         e.setLocationAndAngles(
                                 posX,
                                 MathUtil.floor(player.posY + (world.rand.nextDouble() - 0.65D) * (yAttempt + 4) * 3D)

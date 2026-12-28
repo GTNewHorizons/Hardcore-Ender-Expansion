@@ -22,9 +22,11 @@ public class EntityAltarOrbFX extends EntityFX {
             "hardcoreenderexpansion:textures/particles/altar_orb.png");
 
     private final Vec3 movementVec;
-    private double trueX, trueY, trueZ, targetX, targetY, targetZ;
-    private float offsetDistance, offsetAngle[];
-    private byte offsetAngleMode[];
+    private double trueX, trueY, trueZ;
+    private final double targetX, targetY, targetZ;
+    private float offsetDistance;
+    private final float[] offsetAngle;
+    private final byte offsetAngleMode[];
 
     public EntityAltarOrbFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ,
             EssenceType essenceType) {

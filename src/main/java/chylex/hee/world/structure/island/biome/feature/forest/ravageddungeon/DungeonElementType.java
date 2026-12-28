@@ -39,7 +39,7 @@ public enum DungeonElementType {
             return weight;
         }
 
-        private static WeightedList<RoomCombo> weights = new WeightedList<>(RoomCombo.values());
+        private static final WeightedList<RoomCombo> weights = new WeightedList<>(RoomCombo.values());
 
         public static void setRoomWeights(int singleRoom, int longRoom, int turnRoom, int blockRoom) {
             SINGLE.weight = (byte) singleRoom;

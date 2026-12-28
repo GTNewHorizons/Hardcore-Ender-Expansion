@@ -16,6 +16,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public final class CustomMusicTicker extends MusicTicker {
 
+    private static final int JUKEBOX_DELAY = 160;
+
+    private static final int VANILLA_MUSIC_DELAY = 100;
+
     private static CustomMusicTicker instance;
 
     public static boolean canPlayMusic() {
@@ -29,8 +33,8 @@ public final class CustomMusicTicker extends MusicTicker {
 
         instance.setCurrentMusic(music);
         instance.mc.getSoundHandler().playSound(music);
-        instance.vanillaMusicTimer = 100;
-        instance.jukeboxDelay = 160;
+        instance.vanillaMusicTimer = VANILLA_MUSIC_DELAY;
+        instance.jukeboxDelay = JUKEBOX_DELAY;
         instance.playingCustomJukebox = true;
     }
 
@@ -67,7 +71,7 @@ public final class CustomMusicTicker extends MusicTicker {
     private final Random rand;
 
     private byte waitAfterNewSong = -1;
-    private int vanillaMusicTimer = 100;
+    private int vanillaMusicTimer = VANILLA_MUSIC_DELAY;
     private int endMusicTimer;
     private EndMusicType prevEndMusicType = EndMusicType.EXPLORATION;
     private EndMusicType playingEndMusicType = null;
@@ -117,7 +121,7 @@ public final class CustomMusicTicker extends MusicTicker {
             setCurrentMusic(null);
             playingCustomJukebox = false;
             vanillaMusicTimer = Math.min(randomTimer(mc.func_147109_W()), vanillaMusicTimer);
-        } else if (!isTooFar) vanillaMusicTimer = 100;
+        } else if (!isTooFar) vanillaMusicTimer = VANILLA_MUSIC_DELAY;
 
         resetEndMusic();
     }

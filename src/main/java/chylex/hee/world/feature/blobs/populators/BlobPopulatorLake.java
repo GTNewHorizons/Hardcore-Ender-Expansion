@@ -11,6 +11,10 @@ import chylex.hee.world.feature.util.DecoratorFeatureGenerator;
 
 public class BlobPopulatorLake extends BlobPopulator {
 
+    private static final int MAX_LAKE_PLACEMENTS = 4;
+
+    private static final int MAX_PLACEMENT_ATTEMPTS = 90;
+
     private Block liquid;
     private double minRadius, maxRadius;
 
@@ -31,7 +35,8 @@ public class BlobPopulatorLake extends BlobPopulator {
 
     @Override
     public void generate(DecoratorFeatureGenerator gen, Random rand) {
-        for (int attempt = 0, placed = 0, x, y, z; attempt < 90 && placed < 4; attempt++) {
+        for (int attempt = 0, placed = 0, x, y, z; attempt < MAX_PLACEMENT_ATTEMPTS
+                && placed < MAX_LAKE_PLACEMENTS; attempt++) {
             x = rand.nextInt(32) - 16;
             z = rand.nextInt(32) - 16;
             if ((y = gen.getTopBlockY(x, z)) == Integer.MIN_VALUE) continue;

@@ -11,6 +11,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.tileentity.TileEntityFlowerPot;
 
+import chylex.hee.block.BlockCustomSpawner;
 import chylex.hee.block.BlockRavagedBrick;
 import chylex.hee.init.BlockList;
 import chylex.hee.system.collections.WeightedList;
@@ -26,7 +27,9 @@ import chylex.hee.world.structure.util.pregen.LargeStructureWorld;
 
 public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
-    private static final byte radEntrance = 2, radHallway = 2, radRoom = 7;
+    private static final int MAX_FLOOR_CEILING_SPAWNER_ATTEMPTS = 22;
+
+    private static final byte ENTRANCE_RADIUS = 2, HALLWAY_RADIUS = 2, ROOM_RADIUS = 7;
 
     private final byte hallHeight;
     private byte level;
@@ -52,10 +55,11 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
         }
 
         for (int yy = surfaceY + 5; yy >= y - maxEntranceHeight; yy--) {
-            for (int xx = x - radEntrance; xx <= x + radEntrance; xx++) {
-                for (int zz = z - radEntrance; zz <= z + radEntrance; zz++) {
-                    if (yy > surfaceY || (Math.abs(xx - x) <= radEntrance - 1 && Math.abs(zz - z) <= radEntrance - 1
-                            && yy != y - maxEntranceHeight))
+            for (int xx = x - ENTRANCE_RADIUS; xx <= x + ENTRANCE_RADIUS; xx++) {
+                for (int zz = z - ENTRANCE_RADIUS; zz <= z + ENTRANCE_RADIUS; zz++) {
+                    if (yy > surfaceY
+                            || (Math.abs(xx - x) <= ENTRANCE_RADIUS - 1 && Math.abs(zz - z) <= ENTRANCE_RADIUS - 1
+                                    && yy != y - maxEntranceHeight))
                         world.setBlock(xx, yy, zz, Blocks.air);
                     else world.setBlock(xx, yy, zz, BlockList.ravaged_brick, getBrickMeta(rand));
                 }
@@ -86,9 +90,9 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
         Block coverBlock = rand.nextInt(3) == 0 ? Blocks.glass : Blocks.air;
 
         for (int yy = y; yy >= y - hallHeight - 2; yy--) {
-            for (int xx = x - radEntrance; xx <= x + radEntrance; xx++) {
-                for (int zz = z - radEntrance; zz <= z + radEntrance; zz++) {
-                    if (Math.abs(xx - x) <= 1 && Math.abs(zz - z) <= radEntrance - 1 && yy != y - hallHeight - 2)
+            for (int xx = x - ENTRANCE_RADIUS; xx <= x + ENTRANCE_RADIUS; xx++) {
+                for (int zz = z - ENTRANCE_RADIUS; zz <= z + ENTRANCE_RADIUS; zz++) {
+                    if (Math.abs(xx - x) <= 1 && Math.abs(zz - z) <= ENTRANCE_RADIUS - 1 && yy != y - hallHeight - 2)
                         world.setBlock(xx, yy, zz, yy == y ? coverBlock : Blocks.air);
                     else world.setBlock(xx, yy, zz, BlockList.ravaged_brick, getBrickMeta(rand));
                 }
@@ -238,13 +242,13 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
     public void generateHallway(LargeStructureWorld world, Random rand, int x, int y, int z, DungeonElement hallway) {
         for (int yy = y; yy <= y + hallHeight + 1; yy++) {
-            for (int xx = x - radHallway; xx <= x + radHallway; xx++) {
-                for (int zz = z - radHallway; zz <= z + radHallway; zz++) {
+            for (int xx = x - HALLWAY_RADIUS; xx <= x + HALLWAY_RADIUS; xx++) {
+                for (int zz = z - HALLWAY_RADIUS; zz <= z + HALLWAY_RADIUS; zz++) {
                     if (yy == y || yy == y + hallHeight + 1
-                            || xx == x - radHallway
-                            || xx == x + radHallway
-                            || zz == z - radHallway
-                            || zz == z + radHallway) {
+                            || xx == x - HALLWAY_RADIUS
+                            || xx == x + HALLWAY_RADIUS
+                            || zz == z - HALLWAY_RADIUS
+                            || zz == z + HALLWAY_RADIUS) {
                         world.setBlock(xx, yy, zz, BlockList.ravaged_brick, getBrickMeta(rand));
                     } else world.setBlock(xx, yy, zz, Blocks.air);
                 }
@@ -278,8 +282,8 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
             case DESTROYED_WALLS:
                 for (int attempt = 0, attempts = 80 + rand.nextInt(40 + rand.nextInt(30)), xx, yy, zz; attempt
                         < attempts; attempt++) {
-                    xx = x + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
-                    zz = z + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
+                    xx = x + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
+                    zz = z + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
                     yy = y + 1 + rand.nextInt(hallHeight);
 
                     if (world.getBlock(xx, yy, zz) == BlockList.ravaged_brick) {
@@ -473,8 +477,8 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
             case COBWEBS:
                 for (int attempt = 0, attempts = 2 + rand.nextInt(6 * (1 + rand.nextInt(2))), xx, yy, zz; attempt
                         < attempts; attempt++) {
-                    xx = x + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
-                    zz = z + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
+                    xx = x + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
+                    zz = z + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
                     yy = y + 1 + rand.nextInt(hallHeight);
 
                     if (world.isAir(xx, yy, zz)) world.setBlock(xx, yy, zz, Blocks.web);
@@ -484,8 +488,8 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
             case FLOOR_CEILING_SLABS:
                 for (int attempt = 0, attempts = 6 + rand.nextInt(7), xx, yy, zz; attempt < attempts; attempt++) {
-                    xx = x + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
-                    zz = z + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
+                    xx = x + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
+                    zz = z + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
                     yy = rand.nextBoolean() ? y + 1 : y + hallHeight;
 
                     if (world.isAir(xx, yy, zz))
@@ -525,17 +529,19 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                 break;
 
             case SPAWNERS_IN_WALLS:
-                int spawnerMeta = rand.nextBoolean() ? 3 : 2;
+                int spawnerMeta = rand.nextBoolean() ? BlockCustomSpawner.metaRavagedSilverfish
+                        : BlockCustomSpawner.metaRavagedLouse;
 
                 for (int attempt = 0, placed = 0, maxPlaced = 2 + level + rand.nextInt(3 + level), xx, yy,
-                        zz; attempt < 22 && placed < maxPlaced; attempt++) {
-                    xx = x + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
-                    zz = z + rand.nextInt(radHallway + 1) - rand.nextInt(radHallway + 1);
+                        zz; attempt < MAX_FLOOR_CEILING_SPAWNER_ATTEMPTS && placed < maxPlaced; attempt++) {
+                    xx = x + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
+                    zz = z + rand.nextInt(HALLWAY_RADIUS + 1) - rand.nextInt(HALLWAY_RADIUS + 1);
                     yy = rand.nextBoolean() ? y + 1 : y + hallHeight;
 
                     if (world.getBlock(xx, yy, zz) == BlockList.ravaged_brick) {
                         world.setBlock(xx, yy, zz, BlockList.custom_spawner, spawnerMeta);
-                        if (spawnerMeta == 2) world.setTileEntityGenerator(xx, yy, zz, "louseSpawner", this);
+                        if (spawnerMeta == BlockCustomSpawner.metaRavagedLouse)
+                            world.setTileEntityGenerator(xx, yy, zz, "louseSpawner", this);
                         ++placed;
                     }
                 }
@@ -641,13 +647,13 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
     private void generateRoomLayout(LargeStructureWorld world, Random rand, int x, int y, int z) {
         for (int yy = y; yy <= y + hallHeight + 1; yy++) {
-            for (int xx = x - radRoom; xx <= x + radRoom; xx++) {
-                for (int zz = z - radRoom; zz <= z + radRoom; zz++) {
+            for (int xx = x - ROOM_RADIUS; xx <= x + ROOM_RADIUS; xx++) {
+                for (int zz = z - ROOM_RADIUS; zz <= z + ROOM_RADIUS; zz++) {
                     if (yy == y || yy == y + hallHeight + 1
-                            || xx == x - radRoom
-                            || xx == x + radRoom
-                            || zz == z - radRoom
-                            || zz == z + radRoom) {
+                            || xx == x - ROOM_RADIUS
+                            || xx == x + ROOM_RADIUS
+                            || zz == z - ROOM_RADIUS
+                            || zz == z + ROOM_RADIUS) {
                         world.setBlock(xx, yy, zz, BlockList.ravaged_brick, getBrickMeta(rand));
                     } else world.setBlock(xx, yy, zz, Blocks.air);
                 }
@@ -763,12 +769,14 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
                 case SCATTERED_SPAWNERS_WITH_COAL:
                     for (int attempt = 0, attemptAmount = rand.nextInt(3) + 4 + level * 2, xx, zz,
-                            spawnerMeta = rand.nextBoolean() ? 2 : 3; attempt < attemptAmount; attempt++) {
+                            spawnerMeta = rand.nextBoolean() ? BlockCustomSpawner.metaRavagedLouse
+                                    : BlockCustomSpawner.metaRavagedSilverfish; attempt < attemptAmount; attempt++) {
                         xx = x + rand.nextInt(5) - rand.nextInt(5);
                         zz = z + rand.nextInt(5) - rand.nextInt(5);
 
                         world.setBlock(xx, y + 1, zz, BlockList.custom_spawner, spawnerMeta);
-                        if (spawnerMeta == 2) world.setTileEntityGenerator(xx, y + 1, zz, "louseSpawner", this);
+                        if (spawnerMeta == BlockCustomSpawner.metaRavagedLouse)
+                            world.setTileEntityGenerator(xx, y + 1, zz, "louseSpawner", this);
                         world.setBlock(xx, y + 2, zz, Blocks.coal_block);
                     }
 
@@ -815,9 +823,10 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                             spawnerZ = new int[] { -1, 0, 1, -1, 1, -1, 0, 1 };
 
                     for (int a = 0, spawnerMeta; a < spawnerX.length; a++) {
-                        spawnerMeta = rand.nextInt(3) == 0 ? 2 : 3;
+                        spawnerMeta = rand.nextInt(3) == 0 ? BlockCustomSpawner.metaRavagedLouse
+                                : BlockCustomSpawner.metaRavagedSilverfish;
                         world.setBlock(x + spawnerX[a], y + 1, z + spawnerZ[a], BlockList.custom_spawner, spawnerMeta);
-                        if (spawnerMeta == 2)
+                        if (spawnerMeta == BlockCustomSpawner.metaRavagedLouse)
                             world.setTileEntityGenerator(x + spawnerX[a], y + 1, z + spawnerZ[a], "louseSpawner", this);
                     }
 
@@ -903,8 +912,8 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                 case RUINS:
                     for (int attempt = 0, attemptAmount = 28 + rand.nextInt(12), placedChests = 0, xx, zz; attempt
                             < attemptAmount; attempt++) {
-                        xx = x + rand.nextInt(radRoom) - rand.nextInt(radRoom);
-                        zz = z + rand.nextInt(radRoom) - rand.nextInt(radRoom);
+                        xx = x + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
+                        zz = z + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
 
                         if (!world.isAir(xx, y + 1, zz)) continue;
 
@@ -1112,13 +1121,13 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
         }
 
         for (int yy = y; yy <= y + hallHeight + 1; yy++) {
-            for (int xx = minX - radRoom; xx <= maxX + radRoom; xx++) {
-                for (int zz = minZ - radRoom; zz <= maxZ + radRoom; zz++) {
+            for (int xx = minX - ROOM_RADIUS; xx <= maxX + ROOM_RADIUS; xx++) {
+                for (int zz = minZ - ROOM_RADIUS; zz <= maxZ + ROOM_RADIUS; zz++) {
                     if (yy == y || yy == y + hallHeight + 1
-                            || xx == minX - radRoom
-                            || xx == maxX + radRoom
-                            || zz == minZ - radRoom
-                            || zz == maxZ + radRoom) {
+                            || xx == minX - ROOM_RADIUS
+                            || xx == maxX + ROOM_RADIUS
+                            || zz == minZ - ROOM_RADIUS
+                            || zz == maxZ + ROOM_RADIUS) {
                         world.setBlock(xx, yy, zz, BlockList.ravaged_brick, getBrickMeta(rand));
                     } else world.setBlock(xx, yy, zz, Blocks.air);
                 }
@@ -1135,7 +1144,7 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
             if (z[a] < minZ) minZ = z[a];
         }
 
-        int topLeftAirX = minX - radRoom + 1, topLeftAirZ = minZ - radRoom + 1;
+        int topLeftAirX = minX - ROOM_RADIUS + 1, topLeftAirZ = minZ - ROOM_RADIUS + 1;
 
         int[] gooX = new int[] { 2, 12, 22, 2, 22, 2, 12, 22 }, gooZ = new int[] { 2, 2, 2, 12, 12, 22, 22, 22 };
 

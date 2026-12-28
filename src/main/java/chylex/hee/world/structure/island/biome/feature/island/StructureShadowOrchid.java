@@ -10,13 +10,15 @@ import chylex.hee.world.structure.island.biome.feature.AbstractIslandStructure;
 
 public class StructureShadowOrchid extends AbstractIslandStructure {
 
+    private static final int MAX_VERTICAL_SEARCH_ATTEMPTS = 8;
+
     @Override
     protected boolean generate(Random rand) {
         int x = getRandomXZ(rand, 16), z = getRandomXZ(rand, 16), y = 7 + rand.nextInt(30);
 
-        for (int yAttempt = 0; yAttempt < 8; yAttempt++) {
+        for (int yAttempt = 0; yAttempt < MAX_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
             if (world.isAir(x, ++y, z) && canPlaceOn(world.getBlock(x, y - 1, z))) break;
-            else if (yAttempt == 7) return false;
+            else if (yAttempt == MAX_VERTICAL_SEARCH_ATTEMPTS - 1) return false;
         }
 
         world.setBlock(x, y, z, BlockList.crossed_decoration, BlockCrossedDecoration.dataShadowOrchid);

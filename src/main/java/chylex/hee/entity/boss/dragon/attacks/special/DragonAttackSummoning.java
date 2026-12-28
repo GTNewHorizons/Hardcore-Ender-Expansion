@@ -22,6 +22,9 @@ import gnu.trove.map.hash.TObjectByteHashMap;
 
 public class DragonAttackSummoning extends DragonSpecialAttackBase {
 
+    private static final int ATTACK_DURATION = 1200;
+    private static final int UPDATE_INTERVAL = 10;
+
     private final TObjectByteHashMap<UUID> lastStriked = new TObjectByteHashMap<>(6);
     private byte summonTimer;
     private byte summoned;
@@ -37,7 +40,7 @@ public class DragonAttackSummoning extends DragonSpecialAttackBase {
         super.init();
         lastStriked.clear();
         summonTimer = summoned = 0;
-        totalTimer = 1200;
+        totalTimer = ATTACK_DURATION;
         ended = false;
         dragon.target = null;
     }
@@ -124,7 +127,7 @@ public class DragonAttackSummoning extends DragonSpecialAttackBase {
 
         if (--totalTimer < 0) ended = true;
 
-        if (dragon.ticksExisted % 10 == 0) {
+        if (dragon.ticksExisted % UPDATE_INTERVAL == 0) {
             if (MathUtil.distance(dragon.posX, dragon.posZ) > 100D) {
                 dragon.targetX = (rand.nextDouble() - 0.5D) * 60;
                 dragon.targetZ = (rand.nextDouble() - 0.5D) * 60;

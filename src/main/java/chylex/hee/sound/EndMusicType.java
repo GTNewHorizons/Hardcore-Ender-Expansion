@@ -12,6 +12,8 @@ public enum EndMusicType {
     DRAGON_ANGRY(true),
     EXPLORATION(false);
 
+    private static final long BOSS_MUSIC_CACHE_TIMEOUT_MILLIS = 3000;
+
     public final boolean isBossMusic;
 
     EndMusicType(boolean isBossMusic) {
@@ -40,7 +42,8 @@ public enum EndMusicType {
     }
 
     public static EndMusicType validateAndGetMusicType() {
-        if (cachedType == null || (cachedType.isBossMusic && System.currentTimeMillis() - lastUpdateMillis > 3000))
+        if (cachedType == null || (cachedType.isBossMusic
+                && System.currentTimeMillis() - lastUpdateMillis > BOSS_MUSIC_CACHE_TIMEOUT_MILLIS))
             cachedType = EndMusicType.EXPLORATION;
         return cachedType;
     }

@@ -30,6 +30,12 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityMobEndermage extends EntityMob implements IIgnoreEnderGoo, IRangedAttackMob {
 
+    private static final int MAX_VERTICAL_TELEPORT_ATTEMPTS = 14;
+
+    private static final int MIN_ATTACK_COOLDOWN = 130;
+    private static final int ATTACK_COOLDOWN_VARIANCE = 160;
+    private static final int MAX_TELEPORT_ATTEMPTS = 15;
+
     private short lastAttacked;
 
     public EntityMobEndermage(World world) {
@@ -75,21 +81,21 @@ public class EntityMobEndermage extends EntityMob implements IIgnoreEnderGoo, IR
         if (super.attackEntityFrom(source, amount)) {
             if ((lastAttacked == 0 || (rand.nextInt(3) != 0 && getHealth() - amount * 2D <= 0D))
                     && source.getEntity() != null) {
-                lastAttacked = (short) (130 + rand.nextInt(160));
+                lastAttacked = (short) (MIN_ATTACK_COOLDOWN + rand.nextInt(ATTACK_COOLDOWN_VARIANCE));
                 double prevPosX = posX, prevPosY = posY, prevPosZ = posZ;
 
                 Entity sourceEntity = source.getEntity();
                 double dist = MathUtil.distance(sourceEntity.posX - posX, sourceEntity.posZ - posZ);
                 BlockPosM tmpPos = BlockPosM.tmp(), testPos = new BlockPosM();
 
-                for (int attempt = 0; attempt < 15; attempt++) {
+                for (int attempt = 0; attempt < MAX_TELEPORT_ATTEMPTS; attempt++) {
                     tmpPos.set(posX + rand.nextInt(31) - 15, -1, posZ + rand.nextInt(31) - 15);
 
                     if (MathUtil.distance(tmpPos.x + 0.5D - sourceEntity.posX, tmpPos.z + 0.5D - sourceEntity.posZ)
                             > dist * 4D) {
                         tmpPos.y = MathUtil.floor(posY) + 7;
 
-                        for (int yAttempt = 0; yAttempt < 14; yAttempt++) {
+                        for (int yAttempt = 0; yAttempt < MAX_VERTICAL_TELEPORT_ATTEMPTS; yAttempt++) {
                             if (!testPos.set(tmpPos).moveDown().isAir(worldObj) && tmpPos.isAir(worldObj)
                                     && testPos.set(tmpPos).moveUp().isAir(worldObj)) {
                                 setPosition(tmpPos.x + 0.5D, tmpPos.y, tmpPos.z + 0.5D);

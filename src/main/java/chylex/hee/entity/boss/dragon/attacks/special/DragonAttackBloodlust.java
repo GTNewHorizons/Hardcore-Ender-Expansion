@@ -20,6 +20,14 @@ import chylex.hee.system.util.MathUtil;
 
 public class DragonAttackBloodlust extends DragonSpecialAttackBase {
 
+    private static final int MAX_BAT_POSITION_ATTEMPTS = 6;
+
+    private static final int INITIAL_ATTACK_TIMER = 40;
+    private static final int ATTACK_TIMER_RESET = -10;
+
+    private static final int MAX_SEARCH_ATTEMPTS = 40;
+    private static final int UPDATE_INTERVAL = 10;
+
     private byte timer, counter;
     private boolean ended;
 
@@ -30,7 +38,7 @@ public class DragonAttackBloodlust extends DragonSpecialAttackBase {
     @Override
     public void init() {
         super.init();
-        timer = 40;
+        timer = INITIAL_ATTACK_TIMER;
         counter = 0;
         ended = false;
         dragon.target = null;
@@ -42,7 +50,7 @@ public class DragonAttackBloodlust extends DragonSpecialAttackBase {
         super.update();
 
         if (++timer > 125 - getDifficulty() * 10) {
-            timer = -10;
+            timer = ATTACK_TIMER_RESET;
 
             for (EntityPlayer player : dragon.attacks.getViablePlayers()) {
                 EntityEnderman enderman = DragonUtil.getClosestEntity(
@@ -53,7 +61,7 @@ public class DragonAttackBloodlust extends DragonSpecialAttackBase {
                 if (enderman == null) {
                     BlockPosM tmpPos = BlockPosM.tmp();
 
-                    for (int attempt = 0; attempt < 40; attempt++) {
+                    for (int attempt = 0; attempt < MAX_SEARCH_ATTEMPTS; attempt++) {
                         float rad = rand.nextFloat() * (float) Math.PI * 2F;
                         double len = 10D + rand.nextDouble() * 8D;
 
@@ -65,7 +73,7 @@ public class DragonAttackBloodlust extends DragonSpecialAttackBase {
                     }
 
                     for (int a = 0; a < 2 + rand.nextInt(3) + (getDifficulty() >> 1); a++) {
-                        for (int attempt = 0; attempt < 6; attempt++) {
+                        for (int attempt = 0; attempt < MAX_BAT_POSITION_ATTEMPTS; attempt++) {
                             if (tmpPos.move(rand.nextInt(3) - 1, rand.nextInt(3) - 1, rand.nextInt(3) - 1)
                                     .isAir(dragon.worldObj))
                                 break;
@@ -93,7 +101,7 @@ public class DragonAttackBloodlust extends DragonSpecialAttackBase {
             if (++counter > 2 + (getDifficulty() >> 1) + rand.nextInt(4)) ended = true;
         }
 
-        if (dragon.ticksExisted % 10 == 0) {
+        if (dragon.ticksExisted % UPDATE_INTERVAL == 0) {
             if (MathUtil.distance(dragon.posX, dragon.posZ) > 100D) {
                 dragon.targetX = (rand.nextDouble() - 0.5D) * 60;
                 dragon.targetZ = (rand.nextDouble() - 0.5D) * 60;

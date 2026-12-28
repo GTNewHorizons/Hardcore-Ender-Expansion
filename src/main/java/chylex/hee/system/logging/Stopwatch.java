@@ -16,7 +16,7 @@ public final class Stopwatch {
     private static final DecimalFormat numberFormat = new DecimalFormat(
             "#.##",
             DecimalFormatSymbols.getInstance(Locale.ENGLISH));
-    private static final double toMillis = 0.000001D;
+    private static final double TO_MILLIS = 0.000001D;
 
     public static void time(String identifier) {
         if (!Log.isDebugEnabled() || !isEnabled) return;
@@ -75,7 +75,7 @@ public final class Stopwatch {
 
         @Override
         public void onFinish(String identifier) {
-            double time = (System.nanoTime() - startTime) * toMillis;
+            double time = (System.nanoTime() - startTime) * TO_MILLIS;
             Log.debug("Stopwatch $0 finished in $2 ~ $1 ms.", identifier, Math.round(time), numberFormat.format(time));
         }
     }
@@ -90,7 +90,7 @@ public final class Stopwatch {
 
         @Override
         public void onFinish(String identifier) {
-            double time = (System.nanoTime() - startTime) * toMillis;
+            double time = (System.nanoTime() - startTime) * TO_MILLIS;
             if (time >= threshold) Log.debug(
                     "Stopwatch $0 finished above threshold in $2 ~ $1 ms.",
                     identifier,
@@ -118,7 +118,7 @@ public final class Stopwatch {
             totalTime += System.nanoTime() - startTime;
 
             if (--currentCounter == 0 && count > 0) {
-                double time = (totalTime * toMillis) / count;
+                double time = (totalTime * TO_MILLIS) / count;
                 Log.debug(
                         "Stopwatch $0 finished in averagely $2 ~ $1 ms.",
                         identifier,

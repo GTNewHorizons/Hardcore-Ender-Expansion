@@ -27,6 +27,8 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityItemIgneousRock extends EntityItem {
 
+    private static final short ROCK_LIFE_PER_ITEM = 700;
+
     private static final IdentityHashMap<Block, Block> blockTransformations = new IdentityHashMap<>();
 
     static {
@@ -43,7 +45,7 @@ public class EntityItemIgneousRock extends EntityItem {
         blockTransformations.put(Blocks.sand, Blocks.glass);
     }
 
-    private short rockLife = 700;
+    private short rockLife = ROCK_LIFE_PER_ITEM;
     private byte thrownDirection;
 
     public EntityItemIgneousRock(World world) {
@@ -67,7 +69,7 @@ public class EntityItemIgneousRock extends EntityItem {
             if ((rockLife -= rand.nextInt(isInWater() ? 5 : 3)) < 0) {
                 if (--is.stackSize == 0) setDead();
                 else {
-                    rockLife = 700;
+                    rockLife = ROCK_LIFE_PER_ITEM;
                     setEntityItemStack(is);
                 }
             }

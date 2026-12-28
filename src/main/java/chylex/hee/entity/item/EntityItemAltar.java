@@ -12,6 +12,11 @@ import chylex.hee.system.achievements.AchievementManager;
 
 public class EntityItemAltar extends EntityItem {
 
+    private static final int ITEM_STACK_WATCHER_ID = 10;
+    private static final int SPARKLING_WATCHER_ID = 11;
+    private static final int PEDESTAL_STALE_TICKS = 10;
+    private static final int PICKUP_DELAY_TICKS = 50;
+
     public byte pedestalUpdate;
     public byte essenceType;
     public boolean hasChanged = false;
@@ -23,7 +28,7 @@ public class EntityItemAltar extends EntityItem {
     public EntityItemAltar(World world, double x, double y, double z, EntityItem originalItem, byte essenceType) {
         super(world, x, y, z);
         motionX = motionY = motionZ = 0D;
-        delayBeforeCanPickup = 50;
+        delayBeforeCanPickup = PICKUP_DELAY_TICKS;
 
         hoverStart = originalItem.hoverStart;
         rotationYaw = originalItem.rotationYaw;
@@ -46,12 +51,12 @@ public class EntityItemAltar extends EntityItem {
     @Override
     public void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(11, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(SPARKLING_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
     public void onUpdate() {
-        if (!worldObj.isRemote && ++pedestalUpdate > 10) {
+        if (!worldObj.isRemote && ++pedestalUpdate > PEDESTAL_STALE_TICKS) {
             EntityItem item = new EntityItem(worldObj, posX, posY, posZ, getEntityItem());
             item.copyLocationAndAnglesFrom(this);
             worldObj.spawnEntityInWorld(item);
@@ -69,11 +74,12 @@ public class EntityItemAltar extends EntityItem {
 
         ++age;
 
-        if (worldObj.isRemote && (ticksExisted & 3) == 1 && dataWatcher.getWatchableObjectByte(11) == 1) {
+        if (worldObj.isRemote && (ticksExisted & 3) == 1
+                && dataWatcher.getWatchableObjectByte(SPARKLING_WATCHER_ID) == 1) {
             HardcoreEnderExpansion.fx.altarAura(this);
         }
 
-        ItemStack item = dataWatcher.getWatchableObjectItemStack(10);
+        ItemStack item = dataWatcher.getWatchableObjectItemStack(ITEM_STACK_WATCHER_ID);
         if (item != null && item.stackSize <= 0) setDead();
     }
 
@@ -97,20 +103,20 @@ public class EntityItemAltar extends EntityItem {
     }
 
     public void setSparkling() {
-        dataWatcher.updateObject(11, Byte.valueOf((byte) 1));
+        dataWatcher.updateObject(SPARKLING_WATCHER_ID, Byte.valueOf((byte) 1));
     }
 
     @Override
     public void writeEntityToNBT(NBTTagCompound nbt) {
         super.writeEntityToNBT(nbt);
-        nbt.setBoolean("sparkling", dataWatcher.getWatchableObjectByte(11) == 1);
+        nbt.setBoolean("sparkling", dataWatcher.getWatchableObjectByte(SPARKLING_WATCHER_ID) == 1);
         nbt.setByte("essenceType", essenceType);
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound nbt) {
         super.readEntityFromNBT(nbt);
-        dataWatcher.updateObject(11, (byte) (nbt.getBoolean("sparkling") ? 1 : 0));
+        dataWatcher.updateObject(SPARKLING_WATCHER_ID, (byte) (nbt.getBoolean("sparkling") ? 1 : 0));
         essenceType = nbt.getByte("essenceType");
     }
 }

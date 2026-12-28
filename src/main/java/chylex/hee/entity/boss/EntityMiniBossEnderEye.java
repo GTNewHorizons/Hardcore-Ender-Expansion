@@ -38,6 +38,21 @@ import chylex.hee.tileentity.TileEntityLaserBeam;
 
 public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplayData, IIgnoreEnderGoo {
 
+    private static final double CLOSE_TARGET_DISTANCE_SQ = 60D;
+    private static final double MOVEMENT_DISTANCE_THRESHOLD = 3D;
+
+    private static final int MAX_ATTACK_SELECTION_ATTEMPTS = 3;
+
+    private static final int ATTACK_TIMER_THRESHOLD = -100;
+
+    private static final int MAX_POSITION_SEARCH_ATTEMPTS = 12;
+
+    private static final int ASLEEP_WATCHER_ID = 16;
+    private static final int ATTACK_ANIMATION_WATCHER_ID = 17;
+
+    private static final int SLEEP_STOP_MOVEMENT_TIME = 60;
+    private static final int SLEEP_DURATION = 80;
+
     private byte sleepTimer, healTimer, attackTimer;
     private short laserTopY;
     private AttackType attackType, lastAttackType;
@@ -62,8 +77,8 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, Byte.valueOf((byte) 1));
-        dataWatcher.addObject(17, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(ASLEEP_WATCHER_ID, Byte.valueOf((byte) 1));
+        dataWatcher.addObject(ATTACK_ANIMATION_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
@@ -90,8 +105,8 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                 if (Math.abs(motionY) > 0D) motionY *= 0.25D;
                 if (Math.abs(motionZ) > 0D) motionZ *= 0.25D;
 
-                if (++sleepTimer == 60) motionX = motionY = motionZ = 0D;
-                if (sleepTimer > 80) {
+                if (++sleepTimer == SLEEP_STOP_MOVEMENT_TIME) motionX = motionY = motionZ = 0D;
+                if (sleepTimer > SLEEP_DURATION) {
                     setIsAsleep(true);
                     setAttackAnimationTime((byte) 0);
                     attackType = null;
@@ -106,7 +121,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
 
                     attackTimer = (byte) (-65 + rand.nextInt(15));
                 }
-            } else if (getDistanceSqToEntity(target) < 60D) {
+            } else if (getDistanceSqToEntity(target) < CLOSE_TARGET_DISTANCE_SQ) {
                 double diffX = posX - target.posX;
                 double diffY = posY - (target.posY + target.height * 0.5D);
                 double diffZ = posZ - target.posZ;
@@ -119,10 +134,10 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                         .rotateSmoothly(rotationPitch, (float) (-(MathUtil.toDeg(Math.atan2(diffY, distance)))), 8F);
 
                 byte attackAnim = getAttackAnimationTime();
-                if (attackAnim == 0 && --attackTimer < -100) {
+                if (attackAnim == 0 && --attackTimer < ATTACK_TIMER_THRESHOLD) {
                     attackTimer += 38 + rand.nextInt(20);
 
-                    for (int attempt = 0; attempt < 3; attempt++) {
+                    for (int attempt = 0; attempt < MAX_ATTACK_SELECTION_ATTEMPTS; attempt++) {
                         attackType = AttackType.getById(rand.nextInt(AttackType.values().length));
                         if (attackType != lastAttackType) break;
                     }
@@ -234,7 +249,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                             BlockPosM tmpPos = BlockPosM.tmp(this);
                             int myY = MathUtil.floor(posY), attempt, minY;
 
-                            for (attempt = 0; attempt < 12; attempt++) {
+                            for (attempt = 0; attempt < MAX_POSITION_SEARCH_ATTEMPTS; attempt++) {
                                 tmpPos.set(
                                         MathUtil.floor(posX) + rand.nextInt(17) - 8,
                                         -1,
@@ -297,7 +312,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                     double yD = (posY + height * 0.5F) - (target.boundingBox.minY + target.height + 0.4D);
                     if (Math.abs(yD) >= 0.8D) motionY -= Math.abs(yD) * 0.005D * Math.signum(yD);
 
-                    if (distance >= 3D) setMoveForward(
+                    if (distance >= MOVEMENT_DISTANCE_THRESHOLD) setMoveForward(
                             (float) getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue());
                     else if (Math.abs(yD) < 1D) target.attackEntityFrom(
                             new DamageSourceMobUnscaled(this),
@@ -406,19 +421,19 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
     }
 
     public void setIsAsleep(boolean isAsleep) {
-        dataWatcher.updateObject(16, Byte.valueOf((byte) (isAsleep ? 1 : 0)));
+        dataWatcher.updateObject(ASLEEP_WATCHER_ID, Byte.valueOf((byte) (isAsleep ? 1 : 0)));
     }
 
     public boolean isAsleep() {
-        return dataWatcher.getWatchableObjectByte(16) != 0;
+        return dataWatcher.getWatchableObjectByte(ASLEEP_WATCHER_ID) != 0;
     }
 
     public void setAttackAnimationTime(byte time) {
-        dataWatcher.updateObject(17, time);
+        dataWatcher.updateObject(ATTACK_ANIMATION_WATCHER_ID, time);
     }
 
     public byte getAttackAnimationTime() {
-        return dataWatcher.getWatchableObjectByte(17);
+        return dataWatcher.getWatchableObjectByte(ATTACK_ANIMATION_WATCHER_ID);
     }
 
     @Override
@@ -466,7 +481,7 @@ enum AttackType {
     Nausea(1, 32),
     LaserBeams(2, 104);
 
-    private byte id, length;
+    private final byte id, length;
 
     AttackType(int id, int length) {
         this.id = (byte) id;

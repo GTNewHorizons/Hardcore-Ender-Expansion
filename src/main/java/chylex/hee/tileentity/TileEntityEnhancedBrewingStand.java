@@ -25,6 +25,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class TileEntityEnhancedBrewingStand extends TileEntityBrewingStand
         implements IAcceptFieryEssence, IEnhanceableTile {
 
+    private static final int BASE_BREW_TIME = 140;
+    private static final int BREW_TIME_PER_POWDER = 15;
+
     private static final int[] topSlots = new int[] { 3 }, sideSlots = new int[] { 0, 1, 2 },
             bottomSlots = new int[] { 4 };
 
@@ -51,7 +54,7 @@ public class TileEntityEnhancedBrewingStand extends TileEntityBrewingStand
                     markDirty();
                 }
             } else if (checkBrewingRequirements()) {
-                startBrewTime = brewTime = (short) (140 + 15 * requiredPowder);
+                startBrewTime = brewTime = (short) (BASE_BREW_TIME + BREW_TIME_PER_POWDER * requiredPowder);
                 ingredient = slotItems[3].getItem();
             }
         }

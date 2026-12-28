@@ -17,7 +17,7 @@ public enum EssenceAltarEnhancements implements IEnhancementEnum {
     EFFICIENCY(new SimpleItemSelector(Blocks.emerald_block));
 
     private final String name;
-    private IRepresentativeItemSelector itemSelector;
+    private final IRepresentativeItemSelector itemSelector;
 
     EssenceAltarEnhancements(IRepresentativeItemSelector itemSelector) {
         this.name = EnhancementEnumHelper.getName(this, EnumChatFormatting.GREEN);

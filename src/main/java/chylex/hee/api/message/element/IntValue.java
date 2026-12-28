@@ -32,7 +32,7 @@ public class IntValue extends Precondition<Integer> {
         return new IntValue(minValue, maxValue);
     }
 
-    private int minValue, maxValue;
+    private final int minValue, maxValue;
 
     private IntValue(int minValue, int maxValue) {
         this.minValue = minValue;

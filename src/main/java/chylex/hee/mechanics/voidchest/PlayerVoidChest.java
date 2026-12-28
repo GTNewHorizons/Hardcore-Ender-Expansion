@@ -14,11 +14,11 @@ import chylex.hee.mechanics.misc.PlayerDataHandler.IExtendedPropertyInitializer;
 
 public class PlayerVoidChest implements IExtendedEntityProperties {
 
-    private static final String playerPropertyIdentifier = "HardcoreEnderExpansion~VoidChest";
+    private static final String PLAYER_PROPERTY_IDENTIFIER = "HardcoreEnderExpansion~VoidChest";
 
     static void register() {
         PlayerDataHandler
-                .registerProperty(playerPropertyIdentifier, new IExtendedPropertyInitializer<PlayerVoidChest>() {
+                .registerProperty(PLAYER_PROPERTY_IDENTIFIER, new IExtendedPropertyInitializer<PlayerVoidChest>() {
 
                     @Override
                     public PlayerVoidChest createNew(Entity entity) {
@@ -28,7 +28,7 @@ public class PlayerVoidChest implements IExtendedEntityProperties {
     }
 
     public static InventoryVoidChest getInventory(EntityPlayer player) {
-        return ((PlayerVoidChest) player.getExtendedProperties(playerPropertyIdentifier)).inventory;
+        return ((PlayerVoidChest) player.getExtendedProperties(PLAYER_PROPERTY_IDENTIFIER)).inventory;
     }
 
     private final InventoryVoidChest inventory = new InventoryVoidChest();

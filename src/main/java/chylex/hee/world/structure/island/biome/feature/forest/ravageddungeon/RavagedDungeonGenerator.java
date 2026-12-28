@@ -9,6 +9,12 @@ import gnu.trove.set.hash.TIntHashSet;
 
 public class RavagedDungeonGenerator {
 
+    private static final int MAX_DIRECTION_ATTEMPTS = 4;
+
+    private static final int MAX_LAYER_GENERATION_ATTEMPTS = 80;
+
+    private static final int MAX_GENERATION_ATTEMPTS = 15;
+
     private final Random rand;
     private final byte width, height;
     private final List<TIntHashSet> blockedLocs = new ArrayList<>(4);
@@ -34,7 +40,7 @@ public class RavagedDungeonGenerator {
         int attemptLayer = 0;
 
         for (int layer = 0; layer < layers.length; layer++) {
-            while (++attemptLayer < 80) {
+            while (++attemptLayer < MAX_LAYER_GENERATION_ATTEMPTS) {
                 hasSmallRoom = hasBlockRoom = false;
 
                 dung = new DungeonLayer(width, height, blockedLocs.get(layer));
@@ -112,11 +118,11 @@ public class RavagedDungeonGenerator {
 
                 DungeonElement hallway1, hallway2;
 
-                for (attempt = 0; attempt < 15; attempt++) {
+                for (attempt = 0; attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
                     hallway1 = elements.getRandom(DungeonElementType.HALLWAY, rand);
                     if (hallway1 == null) break;
 
-                    for (int dirAttempt = 0; dirAttempt < 4; dirAttempt++) {
+                    for (int dirAttempt = 0; dirAttempt < MAX_DIRECTION_ATTEMPTS; dirAttempt++) {
                         DungeonDir checkDir = DungeonDir.values[rand.nextInt(DungeonDir.values.length)];
                         hallway2 = elements.getAt(hallway1.x + checkDir.addX, hallway1.y + checkDir.addY);
 
@@ -154,7 +160,7 @@ public class RavagedDungeonGenerator {
                 break;
             }
 
-            if (attemptLayer >= 80) return false;
+            if (attemptLayer >= MAX_LAYER_GENERATION_ATTEMPTS) return false;
         }
 
         return true;

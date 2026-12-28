@@ -31,6 +31,13 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityMobFireGolem extends EntityMob {
 
+    private static final double MIN_RANGED_ATTACK_DISTANCE = 4D;
+    private static final double MAX_RANGED_ATTACK_DISTANCE = 10D;
+
+    private static final int FLAME_PARTICLE_WATCHER_ID = 16;
+    private static final byte TELEPORT_COOLDOWN = 45;
+    private static final int MAX_TELEPORT_ATTEMPTS = 300;
+
     private static final UUID cancelMovementModifierUUID = UUID.fromString("7107DE5E-7CE8-4030-940E-514C1F160890");
     private static final AttributeModifier cancelMovement = new AttributeModifier(
             cancelMovementModifierUUID,
@@ -50,7 +57,7 @@ public class EntityMobFireGolem extends EntityMob {
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, Byte.valueOf((byte) 0));
+        dataWatcher.addObject(FLAME_PARTICLE_WATCHER_ID, Byte.valueOf((byte) 0));
     }
 
     @Override
@@ -72,7 +79,7 @@ public class EntityMobFireGolem extends EntityMob {
         super.onLivingUpdate();
 
         if (worldObj.isRemote) {
-            byte flameParticleAmount = dataWatcher.getWatchableObjectByte(16);
+            byte flameParticleAmount = dataWatcher.getWatchableObjectByte(FLAME_PARTICLE_WATCHER_ID);
 
             if (flameParticleAmount > 0) {
                 rotationYaw = renderYawOffset = rotationYawHead;
@@ -95,7 +102,9 @@ public class EntityMobFireGolem extends EntityMob {
             if (entityToAttack != null) {
                 double dist = MathUtil.distance(posX - entityToAttack.posX, posZ - entityToAttack.posZ);
 
-                if (rangedStatus == -1 && dist > 4D && dist < 10D && canEntityBeSeen(entityToAttack)) {
+                if (rangedStatus == -1 && dist > MIN_RANGED_ATTACK_DISTANCE
+                        && dist < MAX_RANGED_ATTACK_DISTANCE
+                        && canEntityBeSeen(entityToAttack)) {
                     rangedStatus = 0;
                 } else if (rangedStatus >= 0) {
                     getEntityAttribute(SharedMonsterAttributes.movementSpeed).applyModifier(cancelMovement);
@@ -131,8 +140,8 @@ public class EntityMobFireGolem extends EntityMob {
                                         0.85F + rand.nextFloat() * 0.1F));
                     }
 
-                    if (dataWatcher.getWatchableObjectByte(16) != flameParticleAmountNew)
-                        dataWatcher.updateObject(16, Byte.valueOf(flameParticleAmountNew));
+                    if (dataWatcher.getWatchableObjectByte(FLAME_PARTICLE_WATCHER_ID) != flameParticleAmountNew)
+                        dataWatcher.updateObject(FLAME_PARTICLE_WATCHER_ID, Byte.valueOf(flameParticleAmountNew));
                 }
             }
         }
@@ -157,13 +166,13 @@ public class EntityMobFireGolem extends EntityMob {
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (!worldObj.isRemote && source.isExplosion() && teleportCooldown == 0) {
-            teleportCooldown = 45;
+            teleportCooldown = TELEPORT_COOLDOWN;
 
             Vec3 look = getLookVec();
             double xx, yy, zz;
             BlockPosM tmpPos = BlockPosM.tmp();
 
-            for (int attempt = 0; attempt < 300; attempt++) {
+            for (int attempt = 0; attempt < MAX_TELEPORT_ATTEMPTS; attempt++) {
                 xx = posX + look.xCoord * 3F + rand.nextDouble() * 18D - 9D;
                 yy = posY + rand.nextDouble() * 8D - 4D;
                 zz = posZ + look.zCoord * 3F + rand.nextDouble() * 18D - 9D;

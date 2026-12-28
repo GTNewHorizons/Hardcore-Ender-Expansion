@@ -15,6 +15,8 @@ import chylex.hee.proxy.ModCommonProxy;
 
 public class EntityProjectileMinerShot extends EntityFireball {
 
+    private static final int MAX_LIFETIME = 60;
+
     public EntityProjectileMinerShot(World world) {
         super(world);
         setSize(0.25F, 0.25F);
@@ -59,7 +61,7 @@ public class EntityProjectileMinerShot extends EntityFireball {
             }
         }
 
-        if (ticksExisted > 60) setDead();
+        if (ticksExisted > MAX_LIFETIME) setDead();
     }
 
     @Override

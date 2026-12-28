@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import chylex.hee.HardcoreEnderExpansion;
 import chylex.hee.proxy.ModCommonProxy;
@@ -49,16 +50,16 @@ public class BlockVoidChest extends BlockContainer {
 
         switch (MathHelper.floor_double(entity.rotationYaw / 90F + 0.5D) & 3) {
             case 0:
-                meta = 2;
+                meta = (byte) ForgeDirection.NORTH.ordinal();
                 break;
             case 1:
-                meta = 5;
+                meta = (byte) ForgeDirection.EAST.ordinal();
                 break;
             case 2:
-                meta = 3;
+                meta = (byte) ForgeDirection.SOUTH.ordinal();
                 break;
             case 3:
-                meta = 4;
+                meta = (byte) ForgeDirection.WEST.ordinal();
                 break;
         }
 

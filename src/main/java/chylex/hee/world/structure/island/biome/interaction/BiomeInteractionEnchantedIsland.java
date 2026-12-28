@@ -19,6 +19,13 @@ import chylex.hee.world.structure.island.biome.data.AbstractBiomeInteraction;
 
 public class BiomeInteractionEnchantedIsland {
 
+    private static final int MAX_ENDERMAN_SELECTION_ATTEMPTS = 3;
+    private static final int FINAL_ATTEMPT_INDEX = 10;
+
+    private static final int BASE_OVERTAKE_TIMEOUT = 500;
+    private static final int OVERTAKE_TIMEOUT_VARIANCE = 300;
+    private static final int CELLAR_CHECK_THRESHOLD = 10;
+
     public static class InteractionOvertake extends AbstractBiomeInteraction {
 
         public long groupId = -1L;
@@ -29,7 +36,7 @@ public class BiomeInteractionEnchantedIsland {
             List<EntityMobHomelandEnderman> endermen = world
                     .getEntitiesWithinAABB(EntityMobHomelandEnderman.class, getIslandBoundingBox());
 
-            for (int attempt = 0; attempt < 3 && !endermen.isEmpty(); attempt++) {
+            for (int attempt = 0; attempt < MAX_ENDERMAN_SELECTION_ATTEMPTS && !endermen.isEmpty(); attempt++) {
                 EntityMobHomelandEnderman subject = endermen.remove(rand.nextInt(endermen.size()));
 
                 if (subject.getGroupId() != -1L) {
@@ -52,7 +59,7 @@ public class BiomeInteractionEnchantedIsland {
 
         @Override
         public void update() {
-            if (++overtakeTimer > 500 + rand.nextInt(300)) entity.setDead();
+            if (++overtakeTimer > BASE_OVERTAKE_TIMEOUT + rand.nextInt(OVERTAKE_TIMEOUT_VARIANCE)) entity.setDead();
         }
 
         @Override
@@ -122,8 +129,8 @@ public class BiomeInteractionEnchantedIsland {
                     EntityTechnicalBiomeInteraction.class,
                     entity.boundingBox.expand(1D, 1D, 1D));
 
-            for (int attempt = 0; attempt <= 10; attempt++) {
-                if (attempt == 10) {
+            for (int attempt = 0; attempt <= FINAL_ATTEMPT_INDEX; attempt++) {
+                if (attempt == FINAL_ATTEMPT_INDEX) {
                     target = null;
                     entity.setDead();
                     return;
@@ -166,7 +173,7 @@ public class BiomeInteractionEnchantedIsland {
             if (waitTimer > 0) --waitTimer;
             if (soundDist > 40D) entity.setDead();
 
-            if (++cellarCheckTimer > 10) {
+            if (++cellarCheckTimer > CELLAR_CHECK_THRESHOLD) {
                 boolean foundBottom = false, foundTop = false;
                 int tx = (int) target.posX, tz = (int) target.posZ, minPersegritY = (int) target.posY,
                         maxPersegritY = minPersegritY + 1;

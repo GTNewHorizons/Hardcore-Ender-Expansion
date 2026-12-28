@@ -14,6 +14,8 @@ import chylex.hee.mechanics.misc.Baconizer;
 
 public class EntityMobParalyzedEnderman extends EntityEnderman {
 
+    private static final int TARGET_SEARCH_INTERVAL = 60;
+
     private byte newTargetTimer = 0;
     private short paralyzationEnd = 0;
 
@@ -28,7 +30,7 @@ public class EntityMobParalyzedEnderman extends EntityEnderman {
 
     @Override
     public void onLivingUpdate() {
-        if (entityToAttack == null && ++newTargetTimer > 60) {
+        if (entityToAttack == null && ++newTargetTimer > TARGET_SEARCH_INTERVAL) {
             newTargetTimer = 0;
 
             if (rand.nextInt(10) == 0) {

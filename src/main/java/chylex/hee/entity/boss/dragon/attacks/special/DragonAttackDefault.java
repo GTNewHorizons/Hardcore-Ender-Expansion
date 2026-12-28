@@ -17,12 +17,22 @@ import gnu.trove.map.hash.TObjectByteHashMap;
 
 public class DragonAttackDefault extends DragonSpecialAttackBase {
 
+    private static final double OVERRIDE_TARGET_REACHED_DISTANCE_SQ = 27D;
+
+    private static final int INITIAL_TARGET_COOLDOWN = 70;
+    private static final int TARGET_CHANCE_BASE = 260;
+    private static final int STEALTH_CHECK_INTERVAL = 20;
+
+    private static final int INITIAL_TARGET_TIMER = 100;
+    private static final int BASE_TARGET_TIMER = 150;
+    private static final int TARGET_TIMER_VARIANCE = 40;
+
     private byte targetCooldown;
-    private int nextTargetTimer = 100;
+    private int nextTargetTimer = INITIAL_TARGET_TIMER;
     private EntityPlayer overrideTarget;
     private boolean isOverriding;
 
-    private TObjectByteHashMap<UUID> seesDragon = new TObjectByteHashMap<>();
+    private final TObjectByteHashMap<UUID> seesDragon = new TObjectByteHashMap<>();
     private byte seesCheck;
     private boolean stealthInProgress;
 
@@ -33,7 +43,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
     @Override
     public void init() {
         super.init();
-        targetCooldown = 70;
+        targetCooldown = INITIAL_TARGET_COOLDOWN;
     }
 
     @Override
@@ -54,9 +64,9 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
                             + (ModCommonProxy.opMobs ? 10 : 0)
                             + (50 - (healthPerc >> 1)));
 
-            if ((nextTargetTimer < 80 && rand.nextInt(260 - attackChance) == 0) || nextTargetTimer <= 0
+            if ((nextTargetTimer < 80 && rand.nextInt(TARGET_CHANCE_BASE - attackChance) == 0) || nextTargetTimer <= 0
                     || --nextTargetTimer <= 0) {
-                nextTargetTimer = 150 + rand.nextInt(40)
+                nextTargetTimer = BASE_TARGET_TIMER + rand.nextInt(TARGET_TIMER_VARIANCE)
                         + (healthPerc >> 2)
                         + (dragon.angryStatus ? 0 : 35)
                         - getDifficulty() * 6
@@ -64,7 +74,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
                 dragon.trySetTarget(dragon.attacks.getRandomPlayer());
             }
 
-            DebugBoard.updateValue("TargetChance", 260 - attackChance);
+            DebugBoard.updateValue("TargetChance", TARGET_CHANCE_BASE - attackChance);
             DebugBoard.updateValue("NextTargetTimer", nextTargetTimer);
         }
 
@@ -73,7 +83,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
          */
 
         if (!dragon.angryStatus) {
-            if (!stealthInProgress && ++seesCheck > 20 && dragon.target == null) {
+            if (!stealthInProgress && ++seesCheck > STEALTH_CHECK_INTERVAL && dragon.target == null) {
                 for (EntityPlayer player : (List<EntityPlayer>) dragon.worldObj.playerEntities) {
                     UUID id = player.getUniqueID();
 
@@ -89,12 +99,13 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
                 seesCheck = 0;
             } else if (stealthInProgress && overrideTarget != null
                     && seesCheck % 3 == 0
-                    && dragon.dragonPartHead.getDistanceSqToEntity(overrideTarget) < 27D) {
-                        dragon.attacks.biteClosePlayers();
-                        isOverriding = stealthInProgress = false;
-                        overrideTarget = null;
-                        dragon.rewards.addHandicap(0.3F, false);
-                    }
+                    && dragon.dragonPartHead.getDistanceSqToEntity(overrideTarget)
+                            < OVERRIDE_TARGET_REACHED_DISTANCE_SQ) {
+                                dragon.attacks.biteClosePlayers();
+                                isOverriding = stealthInProgress = false;
+                                overrideTarget = null;
+                                dragon.rewards.addHandicap(0.3F, false);
+                            }
         } else stealthInProgress = false;
 
         if (stealthInProgress && !isPassiveAttackDisabled(EntityBossDragon.ATTACK_FIREBALL))

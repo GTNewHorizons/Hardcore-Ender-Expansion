@@ -43,6 +43,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public final class CompendiumEventsClient {
 
+    private static final int ACHIEVEMENT_DISPLAY_DURATION = 120;
+
     private static CompendiumEventsClient instance;
 
     public static CompendiumEventsClient getInstance() {
@@ -124,7 +126,7 @@ public final class CompendiumEventsClient {
 
     private void displayAchievement(Achievement achievement) {
         Minecraft.getMinecraft().guiAchievement.func_146255_b(achievement);
-        instance.achievementTimer = 120;
+        instance.achievementTimer = ACHIEVEMENT_DISPLAY_DURATION;
     }
 
     public boolean isKeybindingValid() {

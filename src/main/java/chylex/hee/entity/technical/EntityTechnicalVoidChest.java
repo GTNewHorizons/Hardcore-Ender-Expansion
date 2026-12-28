@@ -20,9 +20,13 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityTechnicalVoidChest extends EntityTechnicalBase {
 
-    private EntityPlayerMP player;
-    private List<EntityItem> items = new ArrayList<>();
-    private boolean simulateFall;
+    private static final int MAX_FALL_SIMULATION_STEPS = 300;
+    private static final double VOID_CAPTURE_Y = -8D;
+    private static final int MAX_AGE = 1200;
+
+    private final EntityPlayerMP player;
+    private final List<EntityItem> items = new ArrayList<>();
+    private final boolean simulateFall;
     private short age;
 
     public EntityTechnicalVoidChest(World world, double x, double y, double z, EntityPlayerMP player,
@@ -66,11 +70,11 @@ public class EntityTechnicalVoidChest extends EntityTechnicalBase {
 
                     double prevPosY = item.posY;
 
-                    for (int attempt = 0; attempt < 300; attempt++) {
+                    for (int attempt = 0; attempt < MAX_FALL_SIMULATION_STEPS; attempt++) {
                         copy.onUpdate();
 
                         if (MathUtil.floatEquals((float) copy.posY, (float) prevPosY)) break;
-                        else if ((prevPosY = copy.posY) <= -8D) {
+                        else if ((prevPosY = copy.posY) <= VOID_CAPTURE_Y) {
                             takeItem(item);
                             triggered = true;
                             iter.remove();
@@ -86,14 +90,14 @@ public class EntityTechnicalVoidChest extends EntityTechnicalBase {
                 EntityItem entity = iter.next();
 
                 if (entity.isDead) iter.remove();
-                else if (entity.posY <= -8D) {
+                else if (entity.posY <= VOID_CAPTURE_Y) {
                     takeItem(entity);
                     iter.remove();
                 }
             }
         }
 
-        if (++age > 1200) setDead();
+        if (++age > MAX_AGE) setDead();
     }
 
     private void takeItem(EntityItem entity) {

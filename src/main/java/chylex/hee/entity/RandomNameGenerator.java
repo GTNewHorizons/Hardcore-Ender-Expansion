@@ -97,7 +97,7 @@ public class RandomNameGenerator {
     static class Char implements IWeightProvider {
 
         final char character;
-        private byte weight;
+        private final byte weight;
 
         Char(char character, int weight) {
             this.character = character;

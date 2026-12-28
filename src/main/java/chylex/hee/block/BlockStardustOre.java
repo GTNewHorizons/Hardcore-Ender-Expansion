@@ -18,7 +18,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockStardustOre extends BlockAbstractOre {
 
-    private static final byte iconAmount = 16;
+    private static final byte ICON_AMOUNT = 16;
     private static final byte[][] iconIndexes = new byte[6][15];
 
     static {
@@ -26,7 +26,7 @@ public class BlockStardustOre extends BlockAbstractOre {
 
         for (int side = 0; side < 6; side++) {
             for (int meta = 0; meta < 15; meta++) {
-                iconIndexes[side][meta] = (byte) rand.nextInt(iconAmount);
+                iconIndexes[side][meta] = (byte) rand.nextInt(ICON_AMOUNT);
             }
         }
     }
@@ -80,7 +80,7 @@ public class BlockStardustOre extends BlockAbstractOre {
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
         String s = getTextureName() + "_";
-        iconArray = new IIcon[iconAmount];
-        for (int a = 0; a < iconAmount; a++) iconArray[a] = iconRegister.registerIcon(s + (a + 1));
+        iconArray = new IIcon[ICON_AMOUNT];
+        for (int a = 0; a < ICON_AMOUNT; a++) iconArray[a] = iconRegister.registerIcon(s + (a + 1));
     }
 }

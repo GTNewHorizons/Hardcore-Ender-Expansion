@@ -32,6 +32,12 @@ import chylex.hee.world.util.Direction;
 
 public class StructureHiddenCellar extends AbstractIslandStructure implements ITileEntityGenerator {
 
+    private static final int MAX_SIDE_SEARCH_ATTEMPTS = 8;
+
+    private static final int MAX_FLOATING_CUBE_PLACEMENT_ATTEMPTS = 20;
+
+    private static final int MAX_ROOM_GENERATION_ATTEMPTS = 50;
+
     public enum EnchantedIslandVariation {
         HOMELAND,
         LABORATORY
@@ -122,7 +128,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
 
         int height = 4 + rand.nextInt(4);
 
-        for (int attempt = 0, x, y, z; attempt < 50; attempt++) {
+        for (int attempt = 0, x, y, z; attempt < MAX_ROOM_GENERATION_ATTEMPTS; attempt++) {
             x = getRandomXZ(rand, 32);
             y = 10 + rand.nextInt(30);
             z = getRandomXZ(rand, 32);
@@ -410,7 +416,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
                     if ((xzSpace = halfWidth * 2 - size) < 1) continue;
                     if ((ySpace = height - size) < 1) continue;
 
-                    for (attempt = 0; attempt < 20; attempt++) {
+                    for (attempt = 0; attempt < MAX_FLOATING_CUBE_PLACEMENT_ATTEMPTS; attempt++) {
                         xx = x - halfWidth + 1 + rand.nextInt(xzSpace);
                         yy = bottomY + 1 + rand.nextInt(ySpace);
                         zz = z - halfWidth + 1 + rand.nextInt(xzSpace);
@@ -613,7 +619,7 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
         int getUseableSide(Random rand) {
             if (!canUseSide[0] && !canUseSide[1] && !canUseSide[2] && !canUseSide[3]) return -1;
 
-            for (int attempt = 0, side; attempt < 8; attempt++) {
+            for (int attempt = 0, side; attempt < MAX_SIDE_SEARCH_ATTEMPTS; attempt++) {
                 if (canUseSide[side = rand.nextInt(4)]) return side;
             }
 

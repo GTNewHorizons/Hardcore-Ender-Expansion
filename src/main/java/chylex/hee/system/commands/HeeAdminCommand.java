@@ -45,7 +45,7 @@ public class HeeAdminCommand extends BaseCommand {
 
     private static final String pre = DARK_PURPLE + "[HEE] " + RESET;
 
-    private List<SubCommand> sub = new ArrayList<>();
+    private final List<SubCommand> sub = new ArrayList<>();
 
     public HeeAdminCommand() {
         super("heeadmin");

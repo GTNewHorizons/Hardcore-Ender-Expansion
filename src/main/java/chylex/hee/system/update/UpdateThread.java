@@ -25,14 +25,14 @@ import chylex.hee.system.util.MathUtil;
 
 class UpdateThread extends Thread {
 
-    private static final String defaultUrl = "https://raw.githubusercontent.com/chylex/Hardcore-Ender-Expansion/master/UpdateNotificationDataV2.txt";
+    private static final String DEFAULT_URL = "https://raw.githubusercontent.com/chylex/Hardcore-Ender-Expansion/master/UpdateNotificationDataV2.txt";
 
     private final String url;
     private final String modVersion;
     private final String mcVersion;
 
     UpdateThread() {
-        this(defaultUrl);
+        this(DEFAULT_URL);
     }
 
     UpdateThread(String url) {

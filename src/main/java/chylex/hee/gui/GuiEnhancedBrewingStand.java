@@ -14,10 +14,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class GuiEnhancedBrewingStand extends GuiBrewingStand {
 
-    private static ResourceLocation guiResource = new ResourceLocation(
+    private static final ResourceLocation guiResource = new ResourceLocation(
             "hardcoreenderexpansion:textures/gui/enhanced_brewing_stand.png");
 
-    private TileEntityEnhancedBrewingStand brewingStand;
+    private final TileEntityEnhancedBrewingStand brewingStand;
 
     public GuiEnhancedBrewingStand(InventoryPlayer inv, TileEntityEnhancedBrewingStand tile) {
         super(inv, tile);

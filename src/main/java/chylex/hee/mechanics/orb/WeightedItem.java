@@ -15,7 +15,7 @@ import gnu.trove.list.array.TShortArrayList;
 
 public class WeightedItem implements IWeightProvider {
 
-    private Item item;
+    private final Item item;
     private short[] possibleDamageValues;
     private int weight;
 

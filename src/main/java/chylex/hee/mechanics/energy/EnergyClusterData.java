@@ -15,6 +15,12 @@ import chylex.hee.world.util.Direction;
 
 public final class EnergyClusterData {
 
+    private static final int MAX_PLACEMENT_ATTEMPTS = 8;
+    private static final int MAX_PLACEMENTS = 4;
+
+    private static final int MIN_DRAIN_INTERVAL = 10;
+    private static final int DRAIN_INTERVAL_VARIANCE = 70;
+
     private EnergyClusterHealth healthStatus = EnergyClusterHealth.HEALTHY;
     private float energyLevel, maxEnergyLevel;
     private byte regenTimer, drainTimer;
@@ -50,7 +56,7 @@ public final class EnergyClusterData {
 
             BlockPosM tmpPos = BlockPosM.tmp();
 
-            for (int attempt = 0, placed = 0; attempt < 8 && placed < 4; attempt++) {
+            for (int attempt = 0, placed = 0; attempt < MAX_PLACEMENT_ATTEMPTS && placed < MAX_PLACEMENTS; attempt++) {
                 tmpPos.set(
                         cluster.xCoord + rand.nextInt(7) - 3,
                         cluster.yCoord + rand.nextInt(7) - 3,
@@ -78,7 +84,7 @@ public final class EnergyClusterData {
         }
 
         if (world.provider.dimensionId == 1 && rand.nextInt(healthStatus.ordinal() + 1) == 0
-                && ++drainTimer > 10 + rand.nextInt(70)) {
+                && ++drainTimer > MIN_DRAIN_INTERVAL + rand.nextInt(DRAIN_INTERVAL_VARIANCE)) {
             drainTimer = 0;
 
             EnergyChunkData environment = WorldDataHandler.<EnergySavefile>get(EnergySavefile.class)

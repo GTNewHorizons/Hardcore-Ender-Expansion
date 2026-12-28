@@ -26,8 +26,8 @@ public enum GemSideEffects implements IWeightProvider {
     ITEMDROP(2, 0.82F),
     STORM(1, 0.88F);
 
-    private byte weight;
-    private float minPerc;
+    private final byte weight;
+    private final float minPerc;
 
     private GemSideEffects(int weight, float minPercentage) {
         this.weight = (byte) weight;

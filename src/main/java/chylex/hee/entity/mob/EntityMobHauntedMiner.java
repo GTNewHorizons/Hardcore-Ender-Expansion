@@ -41,13 +41,33 @@ import chylex.hee.system.util.MathUtil;
 
 public class EntityMobHauntedMiner extends EntityFlying implements IMob {
 
+    private static final double MOVEMENT_APPROACH_THRESHOLD = 13D;
+    private static final double MOVEMENT_STOP_THRESHOLD = 9D;
+
+    private static final double MAX_TARGET_DISTANCE = 40D;
+    private static final double MAX_RECRUIT_DISTANCE = 16D;
+
+    private static final int MAX_LAVA_VERTICAL_SEARCH_ATTEMPTS = 7;
+    private static final int MAX_FIRE_VERTICAL_SEARCH_ATTEMPTS = 4;
+
+    private static final int MAX_FIRE_PLACEMENT_ATTEMPTS = 90;
+
+    private static final int MAX_LAVA_SEARCH_ATTEMPTS = 64;
+
+    private static final int MAX_WANDER_ATTEMPTS = 32;
+
+    private static final int ATTACK_WATCHER_ID = 16;
+
     private static final byte ATTACK_TIMER = 80;
+    private static final byte WANDER_RESET_LIMIT = -120;
+    private static final int WANDER_VERTICAL_RANGE = 10;
+    private static final int LAVA_ATTACK_INTERVAL = 8;
     private static final byte ATTACK_NONE = 0, ATTACK_PROJECTILES = 1, ATTACK_LAVA = 2, ATTACK_BLAST_WAVE = 3;
 
-    private AxisAlignedBB bottomBB = AxisAlignedBB.getBoundingBox(0D, 0D, 0D, 0D, 0D, 0D);
+    private final AxisAlignedBB bottomBB = AxisAlignedBB.getBoundingBox(0D, 0D, 0D, 0D, 0D, 0D);
     private EntityLivingBase target;
     private double targetX, targetY, targetZ;
-    private byte wanderResetTimer = -120, nextAttackTimer = ATTACK_TIMER, currentAttack = ATTACK_NONE,
+    private byte wanderResetTimer = WANDER_RESET_LIMIT, nextAttackTimer = ATTACK_TIMER, currentAttack = ATTACK_NONE,
             currentAttackTime;
 
     private int attackLavaCurrentX, attackLavaCurrentY, attackLavaCurrentZ;
@@ -63,7 +83,7 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
     @Override
     protected void entityInit() {
         super.entityInit();
-        dataWatcher.addObject(16, Byte.valueOf(ATTACK_NONE));
+        dataWatcher.addObject(ATTACK_WATCHER_ID, Byte.valueOf(ATTACK_NONE));
     }
 
     @Override
@@ -80,20 +100,20 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
         if (dead) return;
 
         if (target == null) {
-            if (--wanderResetTimer < -120 || rand.nextInt(300) == 0
+            if (--wanderResetTimer < WANDER_RESET_LIMIT || rand.nextInt(300) == 0
                     || (motionX == 0D && motionZ == 0D && rand.nextInt(20) == 0)) {
                 wanderResetTimer = 0;
                 BlockPosM tmpPos = BlockPosM.tmp();
 
-                for (int attempt = 0; attempt < 32; attempt++) {
+                for (int attempt = 0; attempt < MAX_WANDER_ATTEMPTS; attempt++) {
                     tmpPos.set(this).move(rand.nextInt(14) - rand.nextInt(14), 0, rand.nextInt(14) - rand.nextInt(14));
 
                     if (tmpPos.isAir(worldObj)) {
-                        while (tmpPos.moveDown().isAir(worldObj) && Math.abs(posY - tmpPos.y) < 10);
-                        if (Math.abs(posY - tmpPos.y) >= 10) continue;
+                        while (tmpPos.moveDown().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
+                        if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
                     } else {
-                        while (!tmpPos.moveUp().isAir(worldObj) && Math.abs(posY - tmpPos.y) < 10);
-                        if (Math.abs(posY - tmpPos.y) >= 10) continue;
+                        while (!tmpPos.moveUp().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
+                        if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
                     }
 
                     targetX = tmpPos.x + rand.nextDouble();
@@ -193,20 +213,21 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
                             break;
 
                         case ATTACK_LAVA:
-                            if (currentAttackTime % 8 == 0) {
-                                currentAttackTime -= 8;
+                            if (currentAttackTime % LAVA_ATTACK_INTERVAL == 0) {
+                                currentAttackTime -= LAVA_ATTACK_INTERVAL;
 
                                 if (attackLavaCounter == 0) {
                                     attackLavaCounter = 1;
                                     BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
 
-                                    for (int attempt = 0; attempt < 64; attempt++) {
+                                    for (int attempt = 0; attempt < MAX_LAVA_SEARCH_ATTEMPTS; attempt++) {
                                         tmpPos.set(this).move(
                                                 rand.nextInt(5) - rand.nextInt(5),
                                                 4,
                                                 rand.nextInt(5) - rand.nextInt(5));
 
-                                        for (int yAttempt = 0; yAttempt < 7; yAttempt++) {
+                                        for (int yAttempt = 0; yAttempt
+                                                < MAX_LAVA_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
                                             if (tmpPos.isAir(worldObj) && testPos.set(tmpPos).moveDown()
                                                     .getBlock(worldObj).isOpaqueCube()) {
                                                 attackLavaCurrentX = tmpPos.x;
@@ -304,11 +325,11 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
                                                 1F));
                                 BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
 
-                                for (int attempt = 0; attempt < 90; attempt++) {
+                                for (int attempt = 0; attempt < MAX_FIRE_PLACEMENT_ATTEMPTS; attempt++) {
                                     tmpPos.set(this).move(rand.nextInt(21) - 10, -1, rand.nextInt(21) - 10);
                                     if (MathUtil.distance(tmpPos.x - posX, tmpPos.z - posZ) > 10D) continue;
 
-                                    for (int yAttempt = 0; yAttempt < 4; yAttempt++) {
+                                    for (int yAttempt = 0; yAttempt < MAX_FIRE_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
                                         if (tmpPos.isAir(worldObj) && !testPos.set(tmpPos).moveDown().isAir(worldObj)) {
                                             tmpPos.setBlock(worldObj, Blocks.fire);
                                             break;
@@ -329,20 +350,20 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
                         currentAttack = ATTACK_NONE;
                         nextAttackTimer = (byte) (ATTACK_TIMER - 5 * worldObj.difficultySetting.getDifficultyId());
                         currentAttackTime = 0;
-                        dataWatcher.updateObject(16, Byte.valueOf((byte) 0));
+                        dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf((byte) 0));
                     }
                 } else if (--nextAttackTimer <= 0) {
                     currentAttack = (MathUtil.distance(target.posX - posX, target.posZ - posZ) < 7.5D
                             && rand.nextInt(3) != 0) || rand.nextInt(6) == 0 ? ATTACK_BLAST_WAVE
                                     : (rand.nextInt(4) != 0 ? ATTACK_PROJECTILES : ATTACK_LAVA);
-                    dataWatcher.updateObject(16, Byte.valueOf(currentAttack));
+                    dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf(currentAttack));
                 }
             }
 
-            if (target.isDead || (currentAttack == ATTACK_NONE && getDistanceToEntity(target) > 40D)) {
+            if (target.isDead || (currentAttack == ATTACK_NONE && getDistanceToEntity(target) > MAX_TARGET_DISTANCE)) {
                 target = null;
                 if (currentAttack != ATTACK_NONE)
-                    dataWatcher.updateObject(16, Byte.valueOf(currentAttack = ATTACK_NONE));
+                    dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf(currentAttack = ATTACK_NONE));
             }
         }
 
@@ -351,8 +372,8 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
         if (target != null) {
             double dist = getDistanceToEntity(target);
 
-            if (dist > 13D) speed = currentAttack == ATTACK_NONE ? 0.2D : 0.06D;
-            else if (dist < 9D) speed = 0D;
+            if (dist > MOVEMENT_APPROACH_THRESHOLD) speed = currentAttack == ATTACK_NONE ? 0.2D : 0.06D;
+            else if (dist < MOVEMENT_STOP_THRESHOLD) speed = 0D;
         }
 
         double[] xz = DragonUtil.getNormalizedVector(targetX - posX, targetZ - posZ);
@@ -381,7 +402,7 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
                     0D,
                     8);
 
-            byte attack = dataWatcher.getWatchableObjectByte(16);
+            byte attack = dataWatcher.getWatchableObjectByte(ATTACK_WATCHER_ID);
 
             if (attack != ATTACK_NONE && !dead) {
                 rotationYaw = renderYawOffset = rotationYawHead;
@@ -472,7 +493,7 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
 
                     double dist = getDistanceToEntity(miner);
 
-                    if (miner.target == null && dist < 16D) viable.add(miner);
+                    if (miner.target == null && dist < MAX_RECRUIT_DISTANCE) viable.add(miner);
                     else if (miner.target == sourceEntity) {
                         if (--maxTargeted == 0) break;
                     }

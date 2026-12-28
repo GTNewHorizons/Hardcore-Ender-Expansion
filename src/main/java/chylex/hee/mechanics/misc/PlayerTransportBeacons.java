@@ -18,11 +18,14 @@ import chylex.hee.system.util.MathUtil;
 
 public class PlayerTransportBeacons implements IExtendedEntityProperties {
 
-    private static final String playerPropertyIdentifier = "HardcoreEnderExpansion~TransportBeacons";
+    private static final double MAX_BEACON_DISTANCE = 960D;
+
+    private static final String PLAYER_PROPERTY_IDENTIFIER = "HardcoreEnderExpansion~TransportBeacons";
 
     public static void register() {
-        PlayerDataHandler
-                .registerProperty(playerPropertyIdentifier, new IExtendedPropertyInitializer<PlayerTransportBeacons>() {
+        PlayerDataHandler.registerProperty(
+                PLAYER_PROPERTY_IDENTIFIER,
+                new IExtendedPropertyInitializer<PlayerTransportBeacons>() {
 
                     @Override
                     public PlayerTransportBeacons createNew(Entity entity) {
@@ -32,10 +35,10 @@ public class PlayerTransportBeacons implements IExtendedEntityProperties {
     }
 
     public static PlayerTransportBeacons getInstance(EntityPlayer player) {
-        return ((PlayerTransportBeacons) player.getExtendedProperties(playerPropertyIdentifier));
+        return ((PlayerTransportBeacons) player.getExtendedProperties(PLAYER_PROPERTY_IDENTIFIER));
     }
 
-    private Set<LocationXZ> locations = new HashSet<>();
+    private final Set<LocationXZ> locations = new HashSet<>();
 
     public boolean addBeacon(int x, int z) {
         return locations.add(new LocationXZ(x, z));
@@ -46,7 +49,8 @@ public class PlayerTransportBeacons implements IExtendedEntityProperties {
     }
 
     public boolean checkBeacon(int x, int z, int fromX, int fromZ) {
-        return locations.contains(new LocationXZ(x, z)) && MathUtil.distance(fromX - x, fromZ - z) <= 960D;
+        return locations.contains(new LocationXZ(x, z))
+                && MathUtil.distance(fromX - x, fromZ - z) <= MAX_BEACON_DISTANCE;
     }
 
     public Set<LocationXZ> getOffsets(int x, int z) {
@@ -54,7 +58,7 @@ public class PlayerTransportBeacons implements IExtendedEntityProperties {
         Set<LocationXZ> near = new HashSet<>();
 
         for (LocationXZ loc : locations) {
-            if (loc.distance(center) <= 960D) near.add(new LocationXZ(loc.x - x, loc.z - z));
+            if (loc.distance(center) <= MAX_BEACON_DISTANCE) near.add(new LocationXZ(loc.x - x, loc.z - z));
         }
 
         return near;

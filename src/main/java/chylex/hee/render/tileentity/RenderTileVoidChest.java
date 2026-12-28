@@ -4,6 +4,7 @@ import net.minecraft.client.model.ModelChest;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -32,7 +33,12 @@ public class RenderTileVoidChest extends TileEntitySpecialRenderer {
         GL11.glTranslatef((float) x, (float) y + 1F, (float) z + 1F);
         GL11.glScalef(1F, -1F, -1F);
         GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-        GL11.glRotatef(meta == 2 ? 180 : meta == 4 ? 90 : meta == 5 ? -90 : 0, 0F, 1F, 0F);
+        GL11.glRotatef(
+                meta == ForgeDirection.NORTH.ordinal() ? 180
+                        : meta == ForgeDirection.WEST.ordinal() ? 90 : meta == ForgeDirection.EAST.ordinal() ? -90 : 0,
+                0F,
+                1F,
+                0F);
         GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 
         model.chestLid.rotateAngleX = -((1F

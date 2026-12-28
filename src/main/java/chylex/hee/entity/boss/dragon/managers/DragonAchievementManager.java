@@ -19,6 +19,8 @@ import chylex.hee.system.achievements.AchievementManager;
 
 public class DragonAchievementManager {
 
+    private static final int MIN_VALID_BATTLE_CHECKS = 24;
+
     private final EntityBossDragon dragon;
     private final Map<UUID, AchievementData> playerData;
     private int battleTimer;
@@ -57,7 +59,7 @@ public class DragonAchievementManager {
     }
 
     public void onBattleFinished() {
-        if (battleTimer < 24) return; // quicker than 2 minutes must be fake or testing
+        if (battleTimer < MIN_VALID_BATTLE_CHECKS) return; // quicker than 2 minutes must be fake or testing
         int finalDiff = dragon.rewards.getFinalDifficultyRaw();
 
         for (Entry<UUID, AchievementData> entry : playerData.entrySet()) {

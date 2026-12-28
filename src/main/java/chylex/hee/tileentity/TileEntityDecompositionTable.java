@@ -17,7 +17,7 @@ public class TileEntityDecompositionTable extends TileEntityAbstractTable {
     private static final int[] slotsTop = new int[] { 0 }, slotsSides = new int[] { 1 },
             slotsBottom = new int[] { 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
-    private List<ItemStack> chosenIngredients = new ArrayList<>();
+    private final List<ItemStack> chosenIngredients = new ArrayList<>();
 
     @Override
     public void invalidateInventory() {

@@ -27,7 +27,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class GuiEndPowderEnhancements extends GuiContainer implements ITooltipRenderer {
 
-    private static ResourceLocation guiResource = new ResourceLocation(
+    private static final ResourceLocation guiResource = new ResourceLocation(
             "hardcoreenderexpansion:textures/gui/end_powder_enhancements.png");
 
     private final ContainerEndPowderEnhancements container;

@@ -17,6 +17,28 @@ import chylex.hee.world.structure.island.biome.feature.forest.StructureSpookyTre
 
 public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
 
+    private static final int MAX_DEEP_FOREST_TREES = 2900;
+    private static final int MAX_RAVAGED_TREES = 420;
+    private static final int MAX_RUIN_PILLAR_CLUSTER_ATTEMPTS = 18;
+    private static final int MAX_COBWEB_VERTICAL_SEARCH_ATTEMPTS = 15;
+
+    private static final int RUIN_WALL_ATTEMPTS = 42;
+
+    private static final int RUIN_TREE_ATTEMPTS = 650;
+
+    private static final int RUIN_BUSH_ATTEMPTS = 280;
+
+    private static final int GRASS_ATTEMPTS_PER_CHUNK = 120;
+
+    private static final int MAX_DEEP_FOREST_TREE_ATTEMPTS = 10000;
+    private static final int MAX_RAVAGED_TREE_ATTEMPTS = 1600;
+    private static final int MAX_THORN_BUSH_ATTEMPTS = 18;
+    private static final int MAX_GRASS_ATTEMPTS = 100;
+    private static final int MAX_FERN_ATTEMPTS = 85;
+    private static final int MAX_TALL_GRASS_ATTEMPTS = 80;
+    private static final int MAX_DUNGEON_ATTEMPTS = 20;
+    private static final int MAX_COBWEB_ATTEMPTS = 1000;
+
     @Override
     protected final IslandBiomeBase getBiome() {
         return IslandBiomeBase.infestedForest;
@@ -36,7 +58,8 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         // TREES
         genTree.setCanGenerateFace(true).setLooseSpaceCheck(true);
 
-        for (int attempt = 0, placed = 0; attempt < 10000 && placed < 2900; attempt++) {
+        for (int attempt = 0, placed = 0; attempt < MAX_DEEP_FOREST_TREE_ATTEMPTS
+                && placed < MAX_DEEP_FOREST_TREES; attempt++) {
             genTree.setTreeType(rand.nextBoolean() ? TreeType.SIMPLE_BULGING : TreeType.SIMPLE_SPHERICAL);
             if (generateStructure(genTree)) ++placed;
         }
@@ -46,7 +69,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         for (int a = 0; a < 169; a++) {
             // THORNY BUSHES
             if (moreBushes || rand.nextBoolean()) {
-                for (int attempt = 0; attempt < 18; attempt++) {
+                for (int attempt = 0; attempt < MAX_THORN_BUSH_ATTEMPTS; attempt++) {
                     int xx = getRandomXZ(rand, 0), zz = getRandomXZ(rand, 0), yy = world.getHighestY(xx, zz);
 
                     if (world.getBlock(xx, yy, zz) == topBlock && world.isAir(xx, yy + 1, zz)) {
@@ -57,7 +80,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
             }
 
             // INFESTED GRASS
-            for (int attempt = 0; attempt < 100; attempt++) {
+            for (int attempt = 0; attempt < MAX_GRASS_ATTEMPTS; attempt++) {
                 int xx = getRandomXZ(rand, 0), zz = getRandomXZ(rand, 0),
                         yy = attempt > 70 ? 10 + rand.nextInt(50) : world.getHighestY(xx, zz);
                 if (world.getBlock(xx, yy, zz) == topBlock && world.isAir(xx, yy + 1, zz)) {
@@ -71,7 +94,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
             }
 
             // INFESTED FERNS
-            for (int attempt = 0; attempt < 85; attempt++) {
+            for (int attempt = 0; attempt < MAX_FERN_ATTEMPTS; attempt++) {
                 int xx = getRandomXZ(rand, 0), zz = getRandomXZ(rand, 0),
                         yy = attempt > 60 ? 10 + rand.nextInt(50) : world.getHighestY(xx, zz);
                 if (world.getBlock(xx, yy, zz) == topBlock && world.isAir(xx, yy + 1, zz)) {
@@ -85,7 +108,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
             }
 
             // INFESTED TALL GRASS
-            for (int attempt = 0; attempt < 80; attempt++) {
+            for (int attempt = 0; attempt < MAX_TALL_GRASS_ATTEMPTS; attempt++) {
                 int xx = getRandomXZ(rand, 0), zz = getRandomXZ(rand, 0),
                         yy = attempt > 50 ? 10 + rand.nextInt(50) : world.getHighestY(xx, zz);
                 if (world.getBlock(xx, yy, zz) == topBlock && world.isAir(xx, yy + 1, zz)) {
@@ -106,14 +129,15 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
 
     public void genRavaged() {
         // RAVAGED DUNGEON
-        for (int attempt = 0; attempt < 20; attempt++) {
+        for (int attempt = 0; attempt < MAX_DUNGEON_ATTEMPTS; attempt++) {
             if (generateStructure(genRavagedDungeon)) break;
         }
 
         // TREES
         genTree.setCanGenerateFace(false).setLooseSpaceCheck(false);
 
-        for (int attempt = 0, placed = 0; attempt < 1600 && placed < 420; attempt++) {
+        for (int attempt = 0, placed = 0; attempt < MAX_RAVAGED_TREE_ATTEMPTS
+                && placed < MAX_RAVAGED_TREES; attempt++) {
             genTree.setTreeType(
                     rand.nextInt(4) == 0 ? TreeType.SIMPLE_PYRAMID
                             : rand.nextBoolean() ? TreeType.SIMPLE_BULGING : TreeType.SIMPLE_SPHERICAL);
@@ -155,7 +179,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         // RANDOM INFESTED GRASS, TALL GRASS AND FERNS
         for (int cx = 0; cx < world.getChunkAmountX(); cx++) {
             for (int cz = 0; cz < world.getChunkAmountZ(); cz++) {
-                for (int attempt = 0, type; attempt < 120; attempt++) {
+                for (int attempt = 0, type; attempt < GRASS_ATTEMPTS_PER_CHUNK; attempt++) {
                     int xx = cx * 16 + rand.nextInt(16), zz = cz * 16 + rand.nextInt(16), yy = 10 + rand.nextInt(50);
 
                     if (world.getBlock(xx, yy - 1, zz) == topBlock) {
@@ -180,7 +204,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
 
     public void genRuins() {
         // BUSHES
-        for (int attempt = 0; attempt < 280; attempt++) generateStructure(genBush);
+        for (int attempt = 0; attempt < RUIN_BUSH_ATTEMPTS; attempt++) generateStructure(genBush);
 
         // RANDOM RUIN PILLARS
         for (int cx = 0; cx < world.getChunkAmountX(); cx++) {
@@ -193,13 +217,14 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         // TREES
         genTree.setCanGenerateFace(false).setLooseSpaceCheck(false);
 
-        for (int attempt = 0; attempt < 650; attempt++) {
+        for (int attempt = 0; attempt < RUIN_TREE_ATTEMPTS; attempt++) {
             genTree.setTreeType(TreeType.values[rand.nextInt(TreeType.values.length)]);
             generateStructure(genTree);
         }
 
         // CLUSTERS OF RUIN PILLARS
-        for (int bulkAttempt = 0, bulk = 0; bulkAttempt < 18 && bulk < 4 + rand.nextInt(3); bulkAttempt++) {
+        for (int bulkAttempt = 0, bulk = 0; bulkAttempt < MAX_RUIN_PILLAR_CLUSTER_ATTEMPTS
+                && bulk < 4 + rand.nextInt(3); bulkAttempt++) {
             int xx = getRandomXZ(rand, 16);
             int zz = getRandomXZ(rand, 16);
             int yy = 10 + rand.nextInt(30);
@@ -241,14 +266,14 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         }
 
         // COBWEBS
-        for (int attempt = 0; attempt < 1000; attempt++) {
+        for (int attempt = 0; attempt < MAX_COBWEB_ATTEMPTS; attempt++) {
             int xx = getRandomXZ(rand, 0);
             int zz = getRandomXZ(rand, 0);
             int yy = 0, yAttempt, checkX, checkZ;
 
             boolean canGenerate = false;
 
-            for (yAttempt = 0; yAttempt < 15; yAttempt++) {
+            for (yAttempt = 0; yAttempt < MAX_COBWEB_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
                 yy = 15 + rand.nextInt(45);
 
                 if (world.isAir(xx, yy, zz)) {
@@ -271,7 +296,7 @@ public final class BiomeDecoratorInfestedForest extends IslandBiomeDecorator {
         }
 
         // RUIN BUILDS
-        for (int attempt = 0; attempt < 42; attempt++) {
+        for (int attempt = 0; attempt < RUIN_WALL_ATTEMPTS; attempt++) {
             genRuinBuild.setStructureType(RuinStructureType.WALL);
             generateStructure(genRuinBuild);
         }

@@ -20,6 +20,8 @@ import chylex.hee.proxy.ModCommonProxy;
 
 public class EntityMobScorchingLens extends EntityMob {
 
+    private static final double MAX_TARGET_DISTANCE_SQ = 180D;
+
     public EntityMobScorchingLens(World world) {
         super(world);
         isImmuneToFire = true;
@@ -44,7 +46,7 @@ public class EntityMobScorchingLens extends EntityMob {
         super.onLivingUpdate();
 
         if (!worldObj.isRemote && entityToAttack != null) {
-            if (getDistanceSqToEntity(entityToAttack) > 180D) entityToAttack = null;
+            if (getDistanceSqToEntity(entityToAttack) > MAX_TARGET_DISTANCE_SQ) entityToAttack = null;
             else if ((ticksExisted & 1) == 1 && getHealth() > 0 && canEntityBeSeen(entityToAttack)) {
                 Vec3 look = getLookVec();
 

@@ -30,6 +30,8 @@ import chylex.hee.system.util.BlockPosM;
 
 public class BlockDragonEggCustom extends BlockDragonEgg {
 
+    private static final int MAX_TELEPORT_ATTEMPTS = 1000;
+
     public static boolean allowVanillaDragonEggPickup = false;
 
     public BlockDragonEggCustom() {
@@ -118,7 +120,7 @@ public class BlockDragonEggCustom extends BlockDragonEgg {
         if (BlockPosM.tmp(x, y, z).getBlock(world) == Blocks.dragon_egg && !world.isRemote) {
             BlockPosM tmpPos = BlockPosM.tmp();
 
-            for (int attempt = 0; attempt < 1000; ++attempt) {
+            for (int attempt = 0; attempt < MAX_TELEPORT_ATTEMPTS; ++attempt) {
                 tmpPos.set(
                         x + world.rand.nextInt(31) - 15,
                         y + world.rand.nextInt(15) - 7,

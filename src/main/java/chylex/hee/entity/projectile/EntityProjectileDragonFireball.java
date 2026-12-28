@@ -11,6 +11,9 @@ import chylex.hee.system.util.DragonUtil;
 
 public class EntityProjectileDragonFireball extends EntityFireball {
 
+    private static final int STATIONARY_DESPAWN_MIN_AGE = 100;
+    private static final double STATIONARY_MOTION_THRESHOLD = 0.01D;
+
     public float power = 2.5F;
 
     public EntityProjectileDragonFireball(World world) {
@@ -34,7 +37,9 @@ public class EntityProjectileDragonFireball extends EntityFireball {
     @Override
     public void onUpdate() {
         super.onUpdate();
-        if (ticksExisted > 100 && Math.abs(motionX) < 0.01D && Math.abs(motionY) < 0.01D && Math.abs(motionZ) < 0.01D)
+        if (ticksExisted > STATIONARY_DESPAWN_MIN_AGE && Math.abs(motionX) < STATIONARY_MOTION_THRESHOLD
+                && Math.abs(motionY) < STATIONARY_MOTION_THRESHOLD
+                && Math.abs(motionZ) < STATIONARY_MOTION_THRESHOLD)
             onImpact(null);
     }
 
