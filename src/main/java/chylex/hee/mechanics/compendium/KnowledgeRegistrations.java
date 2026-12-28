@@ -1392,19 +1392,20 @@ public final class KnowledgeRegistrations {
                     totalFragPriceExcDiscovery = 0, totalReward = 0;
             TIntHashSet cascaded = new TIntHashSet();
 
-            for (KnowledgeObject<?> obj : KnowledgeObject.getAllObjects()) {
-                if (obj == HELP) continue;
-                else if (obj.getDiscoveryReward() == 0 || obj.getUnlockPrice() == 0) throw new IllegalStateException(
-                        "Knowledge Object " + obj.globalID
-                                + "/"
-                                + obj.getUnlocalizedTooltip()
-                                + " has illegal reward ("
-                                + obj.getDiscoveryReward()
-                                + ") or unlock price ("
-                                + obj.getUnlockPrice()
-                                + ").");
+            for (KnowledgeObject<?> knowledgeObject : KnowledgeObject.getAllObjects()) {
+                if (knowledgeObject == HELP) continue;
+                else if (knowledgeObject.getDiscoveryReward() == 0 || knowledgeObject.getUnlockPrice() == 0)
+                    throw new IllegalStateException(
+                            "Knowledge Object " + knowledgeObject.globalID
+                                    + "/"
+                                    + knowledgeObject.getUnlocalizedTooltip()
+                                    + " has illegal reward ("
+                                    + knowledgeObject.getDiscoveryReward()
+                                    + ") or unlock price ("
+                                    + knowledgeObject.getUnlockPrice()
+                                    + ").");
 
-                for (KnowledgeFragment fragment : obj.getFragments()) {
+                for (KnowledgeFragment fragment : knowledgeObject.getFragments()) {
                     if (fragment.getPrice() == 0) throw new IllegalStateException(
                             "Knowledge Fragment " + fragment.globalID + " has illegal unlock price.");
                     else if (!fragment.isBuyable()) continue;
@@ -1432,9 +1433,9 @@ public final class KnowledgeRegistrations {
                 }
 
                 ++amtObjects;
-                amtFragments += obj.getFragments().size();
-                totalObjPrice += obj.getUnlockPrice();
-                totalReward += obj.getDiscoveryReward();
+                amtFragments += knowledgeObject.getFragments().size();
+                totalObjPrice += knowledgeObject.getUnlockPrice();
+                totalReward += knowledgeObject.getDiscoveryReward();
             }
 
             for (IEnhancementEnum enhancement : EnhancementHandler.getAllEnhancements()) {

@@ -91,12 +91,15 @@ public class GuiDiaryBook extends GuiScreenBook {
         byte yStart = 2;
         drawTexturedModalRect(xCenter, yStart, 0, 0, BOOK_IMAGE_WIDTH, bookImageHeight);
 
-        String s = I18n.format(
+        String pageLabel = I18n.format(
                 "book.pageIndicator",
                 new Object[] { Integer.valueOf(currPage + 1), Integer.valueOf(bookTotalPages) });
 
-        fontRendererObj
-                .drawString(s, xCenter - fontRendererObj.getStringWidth(s) + BOOK_IMAGE_WIDTH - 44, yStart + 16, 0);
+        fontRendererObj.drawString(
+                pageLabel,
+                xCenter - fontRendererObj.getStringWidth(pageLabel) + BOOK_IMAGE_WIDTH - 44,
+                yStart + 16,
+                0);
         fontRendererObj.drawSplitString(
                 (bookPages != null && currPage >= 0 && currPage < bookPages.tagCount())
                         ? bookPages.getStringTagAt(currPage)

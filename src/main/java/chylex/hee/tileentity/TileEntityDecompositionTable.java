@@ -35,7 +35,7 @@ public class TileEntityDecompositionTable extends TileEntityAbstractTable {
                 for (ItemStack ingredient : recipeIngredients)
                     diversity.add(new ItemDamagePair(ingredient.getItem(), ingredient.getItemDamage()));
 
-                int amt = Math.max(
+                int amount = Math.max(
                         1,
                         Math.round(
                                 recipeIngredients.size() * (0.425F + worldObj.rand.nextFloat() * 0.415F)
@@ -44,7 +44,7 @@ public class TileEntityDecompositionTable extends TileEntityAbstractTable {
                                                 : 1F)));
 
                 ItemStack ingredient;
-                for (int a = 0; a < amt; a++) {
+                for (int a = 0; a < amount; a++) {
                     (ingredient = recipeIngredients.remove(worldObj.rand.nextInt(recipeIngredients.size()))
                             .copy()).stackSize = 1;
                     chosenIngredients.add(ingredient);

@@ -60,7 +60,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
     private final List<EntityProjectileFiendFireball> controlledFireballs = new ArrayList<>(8);
 
     private float targetAngle;
-    private boolean targetAngleChangeDir;
+    private boolean increasingTargetAngle;
     private byte targetAngleTimer;
     private final Vec3 motionVec = Vec3.createVectorHelper(0D, 0D, 0D);
     public float wingAnimation, wingAnimationStep;
@@ -144,14 +144,14 @@ public class EntityMiniBossFireFiend extends EntityFlying
 
         if (Math.abs(targetYDiff) > 1D) motionY -= Math.abs(targetYDiff) * 0.0045D * Math.signum(targetYDiff);
 
-        if (ticksExisted == 1) targetAngleChangeDir = rand.nextBoolean();
+        if (ticksExisted == 1) increasingTargetAngle = rand.nextBoolean();
         else if (rand.nextInt(195) == 0 || (targetAngleTimer > ANGLE_CHANGE_TIMEOUT
                 || (targetAngleTimer += rand.nextInt(2)) > ANGLE_CHANGE_TIMEOUT)) {
-                    targetAngleChangeDir = !targetAngleChangeDir;
+                    increasingTargetAngle = !increasingTargetAngle;
                     targetAngleTimer = 0;
                 }
 
-        targetAngle += (targetAngleChangeDir ? 1 : -1) * 0.02F;
+        targetAngle += (increasingTargetAngle ? 1 : -1) * 0.02F;
         double[] vec = DragonUtil.getNormalizedVector(
                 (closest.posX + MathHelper.cos(targetAngle) * 40D) - posX + (rand.nextDouble() - 0.5D) * 4D,
                 (closest.posZ + MathHelper.sin(targetAngle) * 40D) - posZ + (rand.nextDouble() - 0.5D) * 4D);
@@ -213,12 +213,12 @@ public class EntityMiniBossFireFiend extends EntityFlying
                 }
             }
         } else if (currentAttack == ATTACK_FIREBALLS) {
-            int amt = ModCommonProxy.opMobs ? 8 : 6, speed = isAngry ? 8 : 12;
+            int projectileCount = ModCommonProxy.opMobs ? 8 : 6, speed = isAngry ? 8 : 12;
 
             if (++timer == 1) {
-                double ang = 360D / amt;
+                double ang = 360D / projectileCount;
 
-                for (int a = 0; a < amt; a++) {
+                for (int a = 0; a < projectileCount; a++) {
                     controlledFireballs.add(
                             new EntityProjectileFiendFireball(
                                     worldObj,
@@ -230,7 +230,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
                                     speed * (a + 2)));
                     worldObj.spawnEntityInWorld(controlledFireballs.get(a));
                 }
-            } else if (timer >= (amt + 2) * speed) {
+            } else if (timer >= (projectileCount + 2) * speed) {
                 dataWatcher.updateObject(ATTACK_WATCHER_ID, currentAttack = ATTACK_NONE);
                 timer = 0;
                 controlledFireballs.clear();

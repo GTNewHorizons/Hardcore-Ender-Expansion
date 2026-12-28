@@ -75,23 +75,23 @@ public final class CharmEvents {
 
     public static float getPropSummed(EntityPlayer player, String prop) {
         float finalValue = 0;
-        for (float val : getProp(player, prop)) finalValue += val;
+        for (float propertyValue : getProp(player, prop)) finalValue += propertyValue;
         return finalValue;
     }
 
     public static float getPropPercentIncrease(EntityPlayer player, String prop, float baseValue) {
         float finalValue = 0;
-        for (float val : getProp(player, prop)) finalValue += (val * baseValue) - baseValue;
+        for (float propertyValue : getProp(player, prop)) finalValue += (propertyValue * baseValue) - baseValue;
         return finalValue;
     }
 
     public static float getPropPercentDecrease(EntityPlayer player, String prop, float baseValue) {
-        float finalValue = 0, tmp;
+        float finalValue = 0, reduction;
 
-        for (float val : getProp(player, prop)) {
-            tmp = baseValue * val;
-            finalValue += tmp;
-            baseValue -= tmp;
+        for (float propertyValue : getProp(player, prop)) {
+            reduction = baseValue * propertyValue;
+            finalValue += reduction;
+            baseValue -= reduction;
         }
 
         return finalValue;
@@ -217,14 +217,15 @@ public final class CharmEvents {
 
                 if (crit.length > 0) {
                     float[] critDmg = getProp(sourcePlayer, "critdmg");
-                    float val = 0F;
+                    float bonusDamage = 0F;
 
                     for (int a = 0; a < crit.length; a++) {
-                        if (e.entity.worldObj.rand.nextFloat() < crit[a]) val += (critDmg[a] * e.ammount) - e.ammount;
+                        if (e.entity.worldObj.rand.nextFloat() < crit[a])
+                            bonusDamage += (critDmg[a] * e.ammount) - e.ammount;
                     }
 
-                    if (val > 0F) {
-                        e.ammount += val;
+                    if (bonusDamage > 0F) {
+                        e.ammount += bonusDamage;
                         PacketPipeline.sendToAllAround(
                                 e.entity,
                                 64,

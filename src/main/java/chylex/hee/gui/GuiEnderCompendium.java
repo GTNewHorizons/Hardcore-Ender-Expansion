@@ -113,10 +113,10 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
             categoryElements.add(new CategoryDisplayElement(category, y));
             y += 44;
 
-            for (KnowledgeObject obj : category.getAllObjects()) {
-                if (!obj.isCategoryObject()) {
-                    objectElements.add(new ObjectDisplayElement(obj, y));
-                    if (obj.getY() > maxY) maxY = obj.getY();
+            for (KnowledgeObject categoryEntry : category.getAllObjects()) {
+                if (!categoryEntry.isCategoryObject()) {
+                    objectElements.add(new ObjectDisplayElement(categoryEntry, y));
+                    if (categoryEntry.getY() > maxY) maxY = categoryEntry.getY();
                 }
             }
 
@@ -216,12 +216,12 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
                         break;
                     } else if (element.getStatus() == FragmentPurchaseStatus.CAN_PURCHASE
                             && compendiumData.getPoints() >= element.price) {
-                                Object obj = element.object;
+                                Object purchaseObject = element.object;
 
-                                if (obj instanceof KnowledgeObject)
-                                    PacketPipeline.sendToServer(new S02CompendiumPurchase((KnowledgeObject) obj));
-                                else if (obj instanceof KnowledgeFragment)
-                                    PacketPipeline.sendToServer(new S02CompendiumPurchase((KnowledgeFragment) obj));
+                                if (purchaseObject instanceof KnowledgeObject) PacketPipeline
+                                        .sendToServer(new S02CompendiumPurchase((KnowledgeObject) purchaseObject));
+                                else if (purchaseObject instanceof KnowledgeFragment) PacketPipeline
+                                        .sendToServer(new S02CompendiumPurchase((KnowledgeFragment) purchaseObject));
                                 else continue;
 
                                 return;
@@ -534,22 +534,22 @@ public class GuiEnderCompendium extends GuiScreen implements ITooltipRenderer {
         RenderHelper.disableStandardItemLighting();
         mc.getTextureManager().bindTexture(texBack);
 
-        int d = 24;
+        int borderSize = 24;
 
-        for (int a = 0, amt = ((width - d * 2) >> 2) - 1; a < amt; a++) {
-            drawTexturedModalRect(d + 8 + 4 * a, d - 16, 50, 0, 4, 24);
-            drawTexturedModalRect(d + 8 + 4 * a, height - d - 8, 50, 25, 4, 24);
+        for (int a = 0, segmentCount = ((width - borderSize * 2) >> 2) - 1; a < segmentCount; a++) {
+            drawTexturedModalRect(borderSize + 8 + 4 * a, borderSize - 16, 50, 0, 4, 24);
+            drawTexturedModalRect(borderSize + 8 + 4 * a, height - borderSize - 8, 50, 25, 4, 24);
         }
 
-        for (int a = 0, amt = ((height - d * 2) >> 2) - 1; a < amt; a++) {
-            drawTexturedModalRect(d - 16, d + 8 + 4 * a, 206, 0, 24, 4);
-            drawTexturedModalRect(width - d - 8, d + 8 + 4 * a, 232, 0, 24, 4);
+        for (int a = 0, segmentCount = ((height - borderSize * 2) >> 2) - 1; a < segmentCount; a++) {
+            drawTexturedModalRect(borderSize - 16, borderSize + 8 + 4 * a, 206, 0, 24, 4);
+            drawTexturedModalRect(width - borderSize - 8, borderSize + 8 + 4 * a, 232, 0, 24, 4);
         }
 
-        drawTexturedModalRect(d - 16, d - 16, 0, 0, 24, 24);
-        drawTexturedModalRect(width - d - 8, d - 16, 25, 0, 24, 24);
-        drawTexturedModalRect(d - 16, height - d - 8, 0, 25, 24, 24);
-        drawTexturedModalRect(width - d - 8, height - d - 8, 25, 25, 24, 24);
+        drawTexturedModalRect(borderSize - 16, borderSize - 16, 0, 0, 24, 24);
+        drawTexturedModalRect(width - borderSize - 8, borderSize - 16, 25, 0, 24, 24);
+        drawTexturedModalRect(borderSize - 16, height - borderSize - 8, 0, 25, 24, 24);
+        drawTexturedModalRect(width - borderSize - 8, height - borderSize - 8, 25, 25, 24, 24);
 
         String title = ModCommonProxy.hardcoreEnderbacon ? I18n.format("ec.title.main.bacon")
                 : I18n.format("ec.title.main");

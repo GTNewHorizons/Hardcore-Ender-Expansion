@@ -33,8 +33,8 @@ public class KnowledgeCategory {
         return objectListImmutable;
     }
 
-    public void setCategoryObject(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj) {
-        this.categoryObject = obj;
+    public void setCategoryObject(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject) {
+        this.categoryObject = knowledgeObject;
     }
 
     public KnowledgeObject<? extends IKnowledgeObjectInstance<?>> getCategoryObject() {

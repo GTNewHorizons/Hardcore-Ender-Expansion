@@ -159,7 +159,7 @@ public final class LoreTexts {
         Minecraft.getMinecraft().displayGuiScreen(bookGui);
 
         int n = 0;
-        for (byte b : unlockedPages) n = Math.max(b - 1, n);
+        for (byte unlockedPage : unlockedPages) n = Math.max(unlockedPage - 1, n);
 
         bookGui.currPage = n;
         bookGui.updateButtons();

@@ -92,12 +92,12 @@ public final class ConfigHandler {
                             0,
                             "0 = enabled on April Fools, 1 = always enabled, 2 = never enabled.").setShowInGui(false)
                                     .getInt());
-            MusicManager.enableCustomMusic = getBool(
+            MusicManager.enableCustomMusic = getBooleanProperty(
                     "enableMusic",
                     true,
                     "Custom music playing in the End dimension and new Music Discs. Music download: https://hee-music.chylex.com")
                             .setRequiresMcRestart(true).getBoolean();
-            MusicManager.removeVanillaDelay = getBool(
+            MusicManager.removeVanillaDelay = getBooleanProperty(
                     "removeVanillaDelay",
                     false,
                     "Removes long delays between vanilla music tracks. This will override music from other mods.")
@@ -112,19 +112,19 @@ public final class ConfigHandler {
     private void loadNotificationConfig() {
         currentCategory = "notifications";
 
-        UpdateNotificationManager.enableNotifications = getBoolValue(
+        UpdateNotificationManager.enableNotifications = getBooleanValue(
                 "enableUpdateNotifications",
                 true,
                 "Notifies users about new updates. The notifications can be customized with other options. Due to occasional misconceptions: the notifications have no effect on the game performance.");
-        UpdateNotificationManager.enableOneReportPerUpdate = getBoolValue(
+        UpdateNotificationManager.enableOneReportPerUpdate = getBooleanValue(
                 "enableOneReportPerUpdate",
                 false,
                 "Each update only shows a single report.");
-        UpdateNotificationManager.enableNewerMC = getBoolValue(
+        UpdateNotificationManager.enableNewerMC = getBooleanValue(
                 "enableNewerMC",
                 false,
                 "Checks whether a new version for newer Minecraft is available.");
-        UpdateNotificationManager.enableBuildCheck = getBoolValue(
+        UpdateNotificationManager.enableBuildCheck = getBooleanValue(
                 "enableBuildCheck",
                 true,
                 "It is highly suggested to keep this option enabled. This will detect broken builds with critical errors that can crash your game. These are usually fixed very quickly, but it is important to notify people who downloaded the broken build.");
@@ -135,35 +135,35 @@ public final class ConfigHandler {
     private void loadGeneralConfig() {
         currentCategory = "general";
 
-        ModCommonProxy.opMobs = getBoolValue(
+        ModCommonProxy.opMobs = getBooleanValue(
                 "overpoweredMobs",
                 false,
                 "Additional abilities and increased attributes of mobs in the End, useful for modpacks with powerful weapons and armor.");
-        BlockEnderGoo.shouldBattleWater = getBoolValue(
+        BlockEnderGoo.shouldBattleWater = getBooleanValue(
                 "gooBattlesWater",
                 true,
                 "Ender Goo interacts with Water by battling it, this might cause lag from block updates.");
-        ItemTempleCaller.isEnabled = getBoolValue(
+        ItemTempleCaller.isEnabled = getBooleanValue(
                 "enableTempleCaller",
                 true,
                 "Mechanic that allows players to reset the End, may not be desirable on servers.");
-        BlockDragonEggCustom.allowVanillaDragonEggPickup = getBoolValue(
+        BlockDragonEggCustom.allowVanillaDragonEggPickup = getBooleanValue(
                 "allowVanillaDragonEggPickup",
                 false,
                 "Re-enables the vanilla dragon egg pickup mechanic.");
-        Log.forceDebugEnabled = getBool(
+        Log.forceDebugEnabled = getBooleanProperty(
                 "logDebuggingInfo",
                 false,
                 "Only use for debugging, enabling debug logging will have severe impact on game performance!")
                         .getBoolean();
 
         if (firstTimeGeneral) {
-            BiomeGenHardcoreEnd.overrideWorldGen = getBool(
+            BiomeGenHardcoreEnd.overrideWorldGen = getBooleanProperty(
                     "overrideWorldGen",
                     false,
                     "Prevents other mods from adding worldgen features to the End.").setRequiresMcRestart(true)
                             .getBoolean();
-            BiomeGenHardcoreEnd.overrideMobLists = getBool(
+            BiomeGenHardcoreEnd.overrideMobLists = getBooleanProperty(
                     "overrideBiomeMobs",
                     false,
                     "Prevents other mods from changing mobs that spawn in the End.").setRequiresMcRestart(true)
@@ -204,11 +204,11 @@ public final class ConfigHandler {
 
     // utility methods
 
-    private boolean getBoolValue(String key, boolean defaultValue, String comment) {
+    private boolean getBooleanValue(String key, boolean defaultValue, String comment) {
         return config.get(currentCategory, key, defaultValue, comment).getBoolean();
     }
 
-    private Property getBool(String key, boolean defaultValue, String comment) {
+    private Property getBooleanProperty(String key, boolean defaultValue, String comment) {
         return config.get(currentCategory, key, defaultValue, comment);
     }
 

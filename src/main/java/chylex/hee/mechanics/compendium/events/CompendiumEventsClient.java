@@ -79,13 +79,13 @@ public final class CompendiumEventsClient {
         } else return true;
     }
 
-    public static void openCompendium(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj,
+    public static void openCompendium(KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject,
             GuiScreen prevScreen) {
         GuiEnderCompendium compendium = new GuiEnderCompendium(instance.data, prevScreen);
         Minecraft.getMinecraft().displayGuiScreen(compendium);
 
-        if (obj != null) {
-            compendium.showObject(obj);
+        if (knowledgeObject != null) {
+            compendium.showObject(knowledgeObject);
             compendium.moveToCurrentObject(false);
         } else if (!instance.data.seenHelp()) compendium.showObject(KnowledgeRegistrations.HELP);
     }
@@ -166,21 +166,22 @@ public final class CompendiumEventsClient {
                         || Keyboard.getEventKeyState() && Keyboard.getEventKey() == keyOpenCompendium.getKeyCode())
                 && (mc.inGameHasFocus || mc.currentScreen instanceof GuiContainer)) {
             if (canOpenCompendium()) {
-                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = null;
+                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = null;
 
                 if (mc.inGameHasFocus) {
                     if (newlyDiscoveredTime != 0L && System.nanoTime() - newlyDiscoveredTime <= 7000000000L) {
-                        obj = KnowledgeObject.getObjectById(newlyDiscoveredId);
+                        knowledgeObject = KnowledgeObject.getObjectById(newlyDiscoveredId);
                         newlyDiscoveredId = -1;
                         newlyDiscoveredTime = 0L;
-                    } else obj = CompendiumEvents.getObservation(mc.thePlayer).getObject();
+                    } else knowledgeObject = CompendiumEvents.getObservation(mc.thePlayer).getObject();
                 } else {
                     GuiContainer container = (GuiContainer) mc.currentScreen;
                     List<Slot> slots = container.inventorySlots.inventorySlots;
-                    ScaledResolution res = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+                    ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
 
-                    int mouseX = Mouse.getX() * res.getScaledWidth() / mc.displayWidth,
-                            mouseY = res.getScaledHeight() - Mouse.getY() * res.getScaledHeight() / mc.displayHeight
+                    int mouseX = Mouse.getX() * resolution.getScaledWidth() / mc.displayWidth,
+                            mouseY = resolution.getScaledHeight()
+                                    - Mouse.getY() * resolution.getScaledHeight() / mc.displayHeight
                                     - 1;
 
                     int xSize = ReflectionUtils.getFieldValue(container, "xSize");
@@ -195,15 +196,15 @@ public final class CompendiumEventsClient {
                                 && mouseX <= slot.xDisplayPosition + 16
                                 && mouseY >= slot.yDisplayPosition - 1
                                 && mouseY <= slot.yDisplayPosition + 16) {
-                            obj = KnowledgeUtils.tryGetFromItemStack(slot.getStack());
+                            knowledgeObject = KnowledgeUtils.tryGetFromItemStack(slot.getStack());
                             break;
                         }
                     }
 
-                    if (obj == null) return;
+                    if (knowledgeObject == null) return;
                 }
 
-                openCompendium(obj, mc.currentScreen);
+                openCompendium(knowledgeObject, mc.currentScreen);
 
                 if (!mc.thePlayer.getStatFileWriter().hasAchievementUnlocked(AchievementManager.ENDER_COMPENDIUM)) {
                     PacketPipeline.sendToServer(new S03SimpleEvent(EventType.OPEN_COMPENDIUM));

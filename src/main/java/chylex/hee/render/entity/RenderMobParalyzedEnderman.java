@@ -27,8 +27,8 @@ public class RenderMobParalyzedEnderman extends RenderEnderman {
 
         GL11.glDepthMask(!enderman.isInvisible());
 
-        char c = 61680;
-        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, c % 65536, c / 65536);
+        char packedLight = 61680;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, packedLight % 65536, packedLight / 65536);
         GL11.glColor4f(1F, 1F, 1F, 1F);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glColor4f(1F, 1F, 1F, 1F);

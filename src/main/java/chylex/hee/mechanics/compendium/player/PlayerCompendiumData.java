@@ -32,7 +32,7 @@ import gnu.trove.set.hash.TIntHashSet;
 
 public class PlayerCompendiumData implements IExtendedEntityProperties {
 
-    private boolean seenHelp;
+    private boolean hasSeenHelp;
     private int pointAmount;
 
     private final PlayerDiscoveryList<ObjectBlock, BlockMetaWrapper> discoveredBlocks = new PlayerDiscoveryList<>(
@@ -54,11 +54,11 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
     }
 
     public boolean seenHelp() {
-        return seenHelp;
+        return hasSeenHelp;
     }
 
     public void setSeenHelp() {
-        seenHelp = true;
+        hasSeenHelp = true;
     }
 
     public int getPoints() {
@@ -74,12 +74,13 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
     }
 
     public boolean tryDiscoverObject(KnowledgeObject<?> object, boolean addReward) {
-        IKnowledgeObjectInstance<?> obj = object.getObject();
+        IKnowledgeObjectInstance<?> instance = object.getObject();
 
-        if (obj instanceof ObjectBlock) return tryDiscoverBlock((KnowledgeObject<ObjectBlock>) object, addReward);
-        else if (obj instanceof ObjectItem) return tryDiscoverItem((KnowledgeObject<ObjectItem>) object, addReward);
-        else if (obj instanceof ObjectMob) return tryDiscoverMob((KnowledgeObject<ObjectMob>) object, addReward);
-        else if (obj instanceof ObjectDummy)
+        if (instance instanceof ObjectBlock) return tryDiscoverBlock((KnowledgeObject<ObjectBlock>) object, addReward);
+        else if (instance instanceof ObjectItem)
+            return tryDiscoverItem((KnowledgeObject<ObjectItem>) object, addReward);
+        else if (instance instanceof ObjectMob) return tryDiscoverMob((KnowledgeObject<ObjectMob>) object, addReward);
+        else if (instance instanceof ObjectDummy)
             return discoveredMisc.addObject(((KnowledgeObject<ObjectDummy>) object).getObject());
         else return false;
     }
@@ -87,12 +88,12 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
     public boolean hasDiscoveredObject(KnowledgeObject<?> object) {
         if (object == KnowledgeRegistrations.HELP) return true;
 
-        IKnowledgeObjectInstance<?> obj = object.getObject();
+        IKnowledgeObjectInstance<?> instance = object.getObject();
 
-        if (obj instanceof ObjectBlock) return discoveredBlocks.hasDiscoveredObject((ObjectBlock) obj);
-        else if (obj instanceof ObjectItem) return discoveredItems.hasDiscoveredObject((ObjectItem) obj);
-        else if (obj instanceof ObjectMob) return discoveredMobs.hasDiscoveredObject((ObjectMob) obj);
-        else if (obj instanceof ObjectDummy) return discoveredMisc.hasDiscoveredObject((ObjectDummy) obj);
+        if (instance instanceof ObjectBlock) return discoveredBlocks.hasDiscoveredObject((ObjectBlock) instance);
+        else if (instance instanceof ObjectItem) return discoveredItems.hasDiscoveredObject((ObjectItem) instance);
+        else if (instance instanceof ObjectMob) return discoveredMobs.hasDiscoveredObject((ObjectMob) instance);
+        else if (instance instanceof ObjectDummy) return discoveredMisc.hasDiscoveredObject((ObjectDummy) instance);
         else return false;
     }
 
@@ -171,7 +172,7 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
     public void saveNBTData(NBTTagCompound nbt) {
         Stopwatch.time("PlayerCompendiumData - save");
         NBTTagCompound hee = new NBTTagCompound();
-        hee.setBoolean("hlp", seenHelp);
+        hee.setBoolean("hlp", hasSeenHelp);
         hee.setInteger("kps", pointAmount);
         hee.setTag("fndBlocks", discoveredBlocks.saveToNBTList());
         hee.setTag("fndItems", discoveredItems.saveToNBTList());
@@ -186,7 +187,7 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
     public void loadNBTData(NBTTagCompound nbt) {
         Stopwatch.time("PlayerCompendiumData - load");
         NBTTagCompound hee = nbt.getCompoundTag("HEE");
-        seenHelp = hee.getBoolean("hlp");
+        hasSeenHelp = hee.getBoolean("hlp");
         pointAmount = hee.getInteger("kps");
         discoveredBlocks.loadFromNBTList(hee.getTagList("fndBlocks", NBT.TAG_STRING));
         discoveredItems.loadFromNBTList(hee.getTagList("fndItems", NBT.TAG_STRING));

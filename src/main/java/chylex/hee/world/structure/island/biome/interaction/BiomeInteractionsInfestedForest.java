@@ -37,8 +37,8 @@ public final class BiomeInteractionsInfestedForest {
 
             byte dist = (byte) (8 + rand.nextInt(10 + rand.nextInt(15))); // 8-31 blocks
 
-            for (int attempt = 0, amt = players.size(); attempt < MAX_PLAYER_SEARCH_ATTEMPTS; attempt++) {
-                EntityPlayer player = players.get(rand.nextInt(amt));
+            for (int attempt = 0, playerCount = players.size(); attempt < MAX_PLAYER_SEARCH_ATTEMPTS; attempt++) {
+                EntityPlayer player = players.get(rand.nextInt(playerCount));
                 x = (int) player.posX + rand.nextInt(2 * dist) - dist;
                 z = (int) player.posZ + rand.nextInt(2 * dist) - dist;
                 y = world.getHeightValue(x, z);

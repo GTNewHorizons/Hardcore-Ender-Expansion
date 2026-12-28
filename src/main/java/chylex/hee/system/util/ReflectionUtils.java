@@ -18,7 +18,7 @@ import cpw.mods.fml.relauncher.ReflectionHelper;
 public class ReflectionUtils {
 
     public static Boolean obf;
-    public static Map<String, CachedField> mCachedFields = new LinkedHashMap<String, CachedField>();
+    public static Map<String, CachedField> cachedFields = new LinkedHashMap<String, CachedField>();
 
     private static final HashMap<String, String> obfFieldNames = new HashMap<String, String>();
 
@@ -70,22 +70,22 @@ public class ReflectionUtils {
         return obfuscated;
     }
 
-    public static String getCorrectFieldName(String aFieldName) {
-        if (!obfFieldNames.containsKey(aFieldName)) {
-            return aFieldName;
+    public static String getCorrectFieldName(String fieldName) {
+        if (!obfFieldNames.containsKey(fieldName)) {
+            return fieldName;
         }
         if (checkObfuscated()) {
-            aFieldName = obfFieldNames.get(aFieldName);
+            fieldName = obfFieldNames.get(fieldName);
         }
-        return aFieldName;
+        return fieldName;
     }
 
     private static class CachedField {
 
         private final Fields.ClassFields.Field FIELD;
 
-        public CachedField(Fields.ClassFields.Field aField) {
-            FIELD = aField;
+        public CachedField(Fields.ClassFields.Field field) {
+            FIELD = field;
         }
 
         public Fields.ClassFields.Field get() {
@@ -93,14 +93,14 @@ public class ReflectionUtils {
         }
     }
 
-    private static boolean cacheField(Class<?> aClass, Fields.ClassFields.Field aField) {
-        if (aField == null) {
+    private static boolean cacheField(Class<?> clazz, Fields.ClassFields.Field field) {
+        if (field == null) {
             return false;
         }
-        CachedField y = mCachedFields.get(aClass.getName() + "." + aField.javaField.getName());
+        CachedField y = cachedFields.get(clazz.getName() + "." + field.javaField.getName());
         if (y == null) {
-            Log.debug("Caching Field: " + aClass.getName() + "." + aField.javaField.getName());
-            mCachedFields.put(aClass.getName() + "." + aField.javaField.getName(), new CachedField(aField));
+            Log.debug("Caching Field: " + clazz.getName() + "." + field.javaField.getName());
+            cachedFields.put(clazz.getName() + "." + field.javaField.getName(), new CachedField(field));
             return true;
         }
         return false;
@@ -109,22 +109,22 @@ public class ReflectionUtils {
     /**
      * Returns a cached {@link Field} object.
      * 
-     * @param aClass     - Class containing the Method.
-     * @param aFieldName - Field name in {@link String} form.
+     * @param clazz     - Class containing the Method.
+     * @param fieldName - Field name in {@link String} form.
      * @return - Valid, non-final, {@link Field} object, or {@link null}.
      */
-    public static Fields.ClassFields.Field getField(final Class<?> aClass, String aFieldName) {
-        if (aClass == null || aFieldName == null || aFieldName.length() <= 0) {
+    public static Fields.ClassFields.Field getField(final Class<?> clazz, String fieldName) {
+        if (clazz == null || fieldName == null || fieldName.length() <= 0) {
             return null;
         }
-        aFieldName = getCorrectFieldName(aFieldName);
-        Log.debug("Getting Field: " + aFieldName);
-        CachedField y = mCachedFields.get(aClass.getName() + "." + aFieldName);
+        fieldName = getCorrectFieldName(fieldName);
+        Log.debug("Getting Field: " + fieldName);
+        CachedField y = cachedFields.get(clazz.getName() + "." + fieldName);
         if (y == null) {
             Fields.ClassFields.Field u;
-            u = getField_Internal(aClass, aFieldName);
+            u = findFieldInHierarchy(clazz, fieldName);
             if (u != null) {
-                cacheField(aClass, u);
+                cacheField(clazz, u);
                 return u;
             }
             return null;
@@ -137,39 +137,39 @@ public class ReflectionUtils {
     /**
      * Returns a cached {@link Field} object.
      * 
-     * @param aInstance  - {@link Object} to get the field instance from.
-     * @param aFieldName - Field name in {@link String} form.
+     * @param instance  - {@link Object} to get the field instance from.
+     * @param fieldName - Field name in {@link String} form.
      * @return - Valid, non-final, {@link Field} object, or {@link null}.
      */
-    public static Fields.ClassFields.Field getField(final Object aInstance, String aFieldName) {
-        return getField(aInstance.getClass(), aFieldName);
+    public static Fields.ClassFields.Field getField(final Object instance, String fieldName) {
+        return getField(instance.getClass(), fieldName);
     }
 
-    public static <T> T getFieldValue(final Object aInstance, String aFieldName) {
-        aFieldName = getCorrectFieldName(aFieldName);
-        Log.debug("Getting Field Value: " + aFieldName);
+    public static <T> T getFieldValue(final Object instance, String fieldName) {
+        fieldName = getCorrectFieldName(fieldName);
+        Log.debug("Getting Field Value: " + fieldName);
         try {
-            return (T) getField(aInstance, aFieldName).getValue(aInstance);
+            return (T) getField(instance, fieldName).getValue(instance);
         } catch (ClassCastException e) {
             return null;
         }
     }
 
-    public static void setFieldValue(final Object aInstance, String aFieldName, Object aNewValue) {
-        setFieldValue(aInstance, aFieldName, aInstance instanceof Class, aNewValue);
+    public static void setFieldValue(final Object instance, String fieldName, Object newValue) {
+        setFieldValue(instance, fieldName, instance instanceof Class, newValue);
     }
 
-    public static void setFieldValue(final Object aInstance, String aFieldName, boolean aStatic, Object aNewValue) {
+    public static void setFieldValue(final Object instance, String fieldName, boolean isStatic, Object newValue) {
         Fields.ClassFields.Field f;
-        aFieldName = getCorrectFieldName(aFieldName);
-        Log.debug("Setting Field: " + aFieldName);
+        fieldName = getCorrectFieldName(fieldName);
+        Log.debug("Setting Field: " + fieldName);
         try {
-            if (aInstance instanceof Class && aStatic) {
-                f = getField((Class) aInstance, aFieldName);
-                f.setValue(null, aNewValue);
+            if (instance instanceof Class && isStatic) {
+                f = getField((Class) instance, fieldName);
+                f.setValue(null, newValue);
             } else {
-                f = getField(aInstance, aFieldName);
-                f.setValue(aInstance, aNewValue);
+                f = getField(instance, fieldName);
+                f.setValue(instance, newValue);
 
             }
         } catch (ClassCastException e) {
@@ -177,7 +177,7 @@ public class ReflectionUtils {
         }
     }
 
-    private static Fields.ClassFields.Field getField_Internal(final Class<?> clazz, final String fieldName) {
+    private static Fields.ClassFields.Field findFieldInHierarchy(final Class<?> clazz, final String fieldName) {
         return Fields.ofClass(clazz).getUntypedField(Fields.LookupType.DECLARED_IN_HIERARCHY, fieldName);
     }
 

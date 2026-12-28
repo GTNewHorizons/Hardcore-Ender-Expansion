@@ -29,7 +29,7 @@ public final class CharmEventsClient {
 
     public static float getPropPercentIncrease(String prop, float baseValue) {
         float finalValue = 0;
-        for (float val : getProp(prop)) finalValue += (val * baseValue) - baseValue;
+        for (float propertyValue : getProp(prop)) finalValue += (propertyValue * baseValue) - baseValue;
         return finalValue;
     }
 

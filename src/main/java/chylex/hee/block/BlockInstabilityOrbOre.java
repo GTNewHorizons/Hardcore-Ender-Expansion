@@ -26,10 +26,10 @@ public class BlockInstabilityOrbOre extends BlockOre {
 
     @Override
     public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
-        ArrayList<ItemStack> ret = new ArrayList<>();
+        ArrayList<ItemStack> drops = new ArrayList<>();
 
         if (world.rand.nextInt(100) > 60 - fortune * 4) {
-            ret.add(new ItemStack(ItemList.instability_orb));
+            drops.add(new ItemStack(ItemList.instability_orb));
             dropXpOnBlockBreak(world, x, y, z, MathHelper.getRandomIntegerInRange(world.rand, 6, 9));
         } else {
             PacketPipeline.sendToAllAround(
@@ -47,6 +47,6 @@ public class BlockInstabilityOrbOre extends BlockOre {
                             world.rand.nextFloat() * 0.1F + 0.92F));
         }
 
-        return ret;
+        return drops;
     }
 }

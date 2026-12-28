@@ -74,15 +74,15 @@ public class RandomNameGenerator {
 
         for (int a = 0; a < length; a++) {
             if (useVowel) {
-                char c = vowels.getRandomItem(rand).character;
-                build.append(a == 0 ? Character.toUpperCase(c) : c);
+                char letter = vowels.getRandomItem(rand).character;
+                build.append(a == 0 ? Character.toUpperCase(letter) : letter);
                 useVowel = !useVowel;
             } else {
-                char c = consonants.getRandomItem(rand).character;
-                build.append(a == 0 ? Character.toUpperCase(c) : c);
+                char letter = consonants.getRandomItem(rand).character;
+                build.append(a == 0 ? Character.toUpperCase(letter) : letter);
 
-                if (rand.nextInt(3) == 0 && a + 1 < length && matches.containsKey(c)) {
-                    char[] matchArray = matches.get(c);
+                if (rand.nextInt(3) == 0 && a + 1 < length && matches.containsKey(letter)) {
+                    char[] matchArray = matches.get(letter);
                     build.append(matchArray[rand.nextInt(matchArray.length)]);
                     ++a;
                 }

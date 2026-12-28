@@ -304,10 +304,10 @@ public class OverlayManager {
 
     @SubscribeEvent
     public void onRenderBlockOutline(DrawBlockHighlightEvent e) {
-        BlockPosM tmp = tmpPos.set(e.target.blockX, e.target.blockY, e.target.blockZ);
+        BlockPosM targetPos = tmpPos.set(e.target.blockX, e.target.blockY, e.target.blockZ);
 
-        if (tmp.getBlock(e.player.worldObj) == BlockList.energy_cluster) {
-            clusterLookedAt = (TileEntityEnergyCluster) tmp.getTileEntity(e.player.worldObj);
+        if (targetPos.getBlock(e.player.worldObj) == BlockList.energy_cluster) {
+            clusterLookedAt = (TileEntityEnergyCluster) targetPos.getTileEntity(e.player.worldObj);
             e.setCanceled(true);
         }
     }

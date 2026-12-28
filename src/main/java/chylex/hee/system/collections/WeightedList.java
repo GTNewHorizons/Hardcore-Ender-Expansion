@@ -26,22 +26,22 @@ public class WeightedList<T extends IWeightProvider> extends ArrayList<T> {
     }
 
     @Override
-    public boolean add(T obj) {
-        totalWeight += obj.getWeight();
-        return super.add(obj);
+    public boolean add(T element) {
+        totalWeight += element.getWeight();
+        return super.add(element);
     }
 
     public WeightedList<T> addAll(T[] objArray) {
-        for (T obj : objArray) super.add(obj);
+        for (T element : objArray) super.add(element);
         recalculateWeight();
         return this;
     }
 
     @Override
     public boolean addAll(Collection<? extends T> collection) {
-        boolean b = super.addAll(collection);
+        boolean changed = super.addAll(collection);
         recalculateWeight();
-        return b;
+        return changed;
     }
 
     @Override
@@ -53,25 +53,25 @@ public class WeightedList<T extends IWeightProvider> extends ArrayList<T> {
 
     @Override
     public boolean remove(Object o) {
-        boolean b = super.remove(o);
-        if (b) {
+        boolean changed = super.remove(o);
+        if (changed) {
             totalWeight -= ((IWeightProvider) o).getWeight();
         }
-        return b;
+        return changed;
     }
 
     public void recalculateWeight() {
         totalWeight = 0;
-        for (T obj : this) totalWeight += obj.getWeight();
+        for (T element : this) totalWeight += element.getWeight();
     }
 
     public T getRandomItem(Random rand) {
         if (totalWeight == 0) return null;
         int i = rand.nextInt(totalWeight);
 
-        for (T obj : this) {
-            i -= obj.getWeight();
-            if (i < 0) return obj;
+        for (T element : this) {
+            i -= element.getWeight();
+            if (i < 0) return element;
         }
 
         return null;

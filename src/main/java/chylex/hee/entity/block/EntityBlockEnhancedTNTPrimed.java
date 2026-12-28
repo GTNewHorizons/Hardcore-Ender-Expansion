@@ -37,7 +37,7 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
     private static final int EXPLOSION_SYNC_FUSE_TICKS = 5;
 
     private List<Enum> tntEnhancements = new ArrayList<>();
-    private boolean wentIntoWall = false;
+    private boolean hasEnteredWall = false;
 
     public EntityBlockEnhancedTNTPrimed(World world) {
         super(world);
@@ -93,8 +93,8 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
         if (!worldObj.isRemote && noClip) {
             Block block = BlockPosM.tmp(this).getBlock(worldObj);
 
-            if (!wentIntoWall && block.isOpaqueCube()) wentIntoWall = true;
-            else if (wentIntoWall && block.getMaterial() == Material.air) {
+            if (!hasEnteredWall && block.isOpaqueCube()) hasEnteredWall = true;
+            else if (hasEnteredWall && block.getMaterial() == Material.air) {
                 fuse = 1;
                 dataWatcher.updateObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 1));
             }
@@ -154,14 +154,14 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
     public void writeEntityToNBT(NBTTagCompound nbt) {
         super.writeEntityToNBT(nbt);
         nbt.setString("enhancements", EnhancementEnumHelper.serialize(tntEnhancements));
-        nbt.setBoolean("wentIntoWall", wentIntoWall);
+        nbt.setBoolean("wentIntoWall", hasEnteredWall);
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound nbt) {
         super.readEntityFromNBT(nbt);
         tntEnhancements = EnhancementEnumHelper.deserialize(nbt.getString("enhancements"), TNTEnhancements.class);
-        wentIntoWall = nbt.getBoolean("wentIntoWall");
+        hasEnteredWall = nbt.getBoolean("wentIntoWall");
     }
 
     private static final class EnhancedTNTExplosion extends Explosion {

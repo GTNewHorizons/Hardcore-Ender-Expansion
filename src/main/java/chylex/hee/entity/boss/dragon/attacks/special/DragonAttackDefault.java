@@ -87,7 +87,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
                 for (EntityPlayer player : (List<EntityPlayer>) dragon.worldObj.playerEntities) {
                     UUID id = player.getUniqueID();
 
-                    if (getVision(dragon, player)
+                    if (isTargetPositionVisible(dragon, player)
                             && seesDragon.adjustOrPutValue(id, (byte) 1, (byte) 1) > 4 + (getDifficulty() >> 1)) {
                         overrideTarget = player;
                         isOverriding = stealthInProgress = true;
@@ -119,7 +119,7 @@ public class DragonAttackDefault extends DragonSpecialAttackBase {
         return false;
     }
 
-    private boolean getVision(EntityLivingBase target, EntityLivingBase vision) {
+    private boolean isTargetPositionVisible(EntityLivingBase target, EntityLivingBase vision) {
         return DragonUtil.canEntitySeePoint(vision, target.posX, target.posY, target.posZ, 16F);
     }
 

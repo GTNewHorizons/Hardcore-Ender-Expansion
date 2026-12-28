@@ -98,8 +98,8 @@ public final class EnergyValues {
     }
 
     public static float getMobEnergy(EntityLivingBase entity) {
-        float amt = mobs.get(entity.getClass());
-        return amt == mobs.getNoEntryValue() ? 0 : amt;
+        float energyAmount = mobs.get(entity.getClass());
+        return energyAmount == mobs.getNoEntryValue() ? 0 : energyAmount;
     }
 
     private EnergyValues() {}

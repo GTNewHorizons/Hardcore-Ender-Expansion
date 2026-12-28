@@ -55,10 +55,10 @@ public final class HomelandEndermen {
         public static final OvertakeGroupRole[] values = values();
 
         public static OvertakeGroupRole getRandomMember(Random rand) {
-            int r = rand.nextInt(20);
+            int roll = rand.nextInt(20);
 
-            if (r < 12) return FIGHTER;
-            else if (r < 17) return TELEPORTER;
+            if (roll < 12) return FIGHTER;
+            else if (roll < 17) return TELEPORTER;
             else return CHAOSMAKER;
         }
     }

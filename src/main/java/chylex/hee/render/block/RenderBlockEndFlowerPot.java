@@ -26,12 +26,12 @@ public class RenderBlockEndFlowerPot implements ISimpleBlockRenderingHandler {
         renderer.renderStandardBlock(block, x, y, z);
         Tessellator tessellator = Tessellator.instance;
         tessellator.setBrightness(block.getMixedBrightnessForBlock(renderer.blockAccess, x, y, z));
-        float f = 1F;
-        int l = block.colorMultiplier(renderer.blockAccess, x, y, z);
+        float colorScale = 1F;
+        int tint = block.colorMultiplier(renderer.blockAccess, x, y, z);
         IIcon icon = renderer.getBlockIconFromSide(block, 0);
-        float red = (l >> 16 & 255) / 255F;
-        float green = (l >> 8 & 255) / 255F;
-        float blue = (l & 255) / 255F;
+        float red = (tint >> 16 & 255) / 255F;
+        float green = (tint >> 8 & 255) / 255F;
+        float blue = (tint & 255) / 255F;
 
         if (EntityRenderer.anaglyphEnable) {
             float newRed = (red * 30F + green * 59F + blue * 11F) / 100F;
@@ -42,7 +42,7 @@ public class RenderBlockEndFlowerPot implements ISimpleBlockRenderingHandler {
             blue = newBlue;
         }
 
-        tessellator.setColorOpaque_F(f * red, f * green, f * blue);
+        tessellator.setColorOpaque_F(colorScale * red, colorScale * green, colorScale * blue);
         float renderOffset = 0.1865F;
         renderer.renderFaceXPos(block, (x - 0.5F + renderOffset), y, z, icon);
         renderer.renderFaceXNeg(block, (x + 0.5F - renderOffset), y, z, icon);

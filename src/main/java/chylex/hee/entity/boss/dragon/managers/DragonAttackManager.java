@@ -112,7 +112,7 @@ public class DragonAttackManager {
         if (specialAttackQueue.isEmpty()) {
             WeightedList<DragonSpecialAttackBase> list = new WeightedList<>(specialAttackWeights);
 
-            for (int a = 0, amt = list.size() - 2; a < amt; a++) {
+            for (int a = 0, attackCount = list.size() - 2; a < attackCount; a++) {
                 DragonSpecialAttackBase attack = list.getRandomItem(dragon.worldObj.rand);
                 list.remove(attack);
                 specialAttackQueue.add(Byte.valueOf(attack.id));
@@ -123,7 +123,7 @@ public class DragonAttackManager {
     }
 
     public boolean biteClosePlayers() {
-        boolean res = false;
+        boolean attemptedBite = false;
 
         for (EntityPlayer player : (List<EntityPlayer>) dragon.worldObj.getEntitiesWithinAABB(
                 EntityPlayer.class,
@@ -156,10 +156,10 @@ public class DragonAttackManager {
                 }
             }
 
-            res = true;
+            attemptedBite = true;
         }
 
-        return res;
+        return attemptedBite;
     }
 
     public int getHealthPercentage() {
@@ -178,6 +178,6 @@ public class DragonAttackManager {
     }
 
     public void readFromNBT(NBTTagCompound tag) {
-        for (byte b : tag.getByteArray("attq")) specialAttackQueue.add(Byte.valueOf(b));
+        for (byte attackId : tag.getByteArray("attq")) specialAttackQueue.add(Byte.valueOf(attackId));
     }
 }

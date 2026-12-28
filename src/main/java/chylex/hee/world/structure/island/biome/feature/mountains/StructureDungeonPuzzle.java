@@ -153,7 +153,8 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
             // generate triggerable blocks around edges so it is possible to solve
 
-            for (int a = 0, amt = 3 + rand.nextInt(5), posX, posZ; a < amt + rand.nextInt(4 + rand.nextInt(10)); a++) {
+            for (int a = 0, triggerCount = 3 + rand.nextInt(5), posX, posZ; a
+                    < triggerCount + rand.nextInt(4 + rand.nextInt(10)); a++) {
                 if (rand.nextBoolean()) {
                     posX = rand.nextBoolean() ? xx + distX - 1 : xx - distX + 1;
                     posZ = zz + rand.nextInt(distZ * 2 + 1) - distZ;
@@ -217,8 +218,9 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
             // generate distributors
 
-            for (int amt = 3 + rand.nextInt(4 + rand.nextInt(xSize * zSize > 90 ? 5 : 3)), distrAttempt = amt * 3, posX,
-                    posZ, meta, type; distrAttempt > 0 && amt > 0; distrAttempt--) {
+            for (int remainingDistributors = 3 + rand.nextInt(4 + rand.nextInt(xSize * zSize > 90 ? 5 : 3)),
+                    distrAttempt = remainingDistributors * 3, posX, posZ, meta,
+                    type; distrAttempt > 0 && remainingDistributors > 0; distrAttempt--) {
                 posX = xx + rand.nextInt(distX * 2 + 1) - distX;
                 posZ = zz + rand.nextInt(distZ * 2 + 1) - distZ;
                 meta = BlockDungeonPuzzle.getUnlit(world.getMetadata(posX, yy, posZ));
@@ -281,10 +283,10 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
             // generate additional non-triggerable blocks
 
-            for (int amt = 1 + rand.nextInt(6 + (rand.nextInt(xSize * 2 + zSize * 2) >> 3))
+            for (int remainingChainBlocks = 1 + rand.nextInt(6 + (rand.nextInt(xSize * 2 + zSize * 2) >> 3))
                     + (MathUtil.square(xSize) >> 4)
-                    + (MathUtil.square(zSize) >> 4), chainAttempt = amt * 3, posX,
-                    posZ; chainAttempt > 0 && amt > 0; chainAttempt--) {
+                    + (MathUtil.square(zSize) >> 4), chainAttempt = remainingChainBlocks * 3, posX,
+                    posZ; chainAttempt > 0 && remainingChainBlocks > 0; chainAttempt--) {
                 posX = xx + rand.nextInt(distX * 2 + 1) - distX;
                 posZ = zz + rand.nextInt(distZ * 2 + 1) - distZ;
 
@@ -305,8 +307,8 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
 
                     if (!canSpawn) continue;
 
-                    --amt;
-                    if (rand.nextInt(3) == 0) --amt;
+                    --remainingChainBlocks;
+                    if (rand.nextInt(3) == 0) --remainingChainBlocks;
                 }
             }
 

@@ -58,11 +58,11 @@ public class KnowledgeFragmentEnhancement extends KnowledgeFragment {
     public boolean onClick(GuiEnderCompendium gui, int x, int y, int mouseX, int mouseY, int buttonId,
             boolean isUnlocked) {
         if (isUnlocked && buttonId == 0 && mouseX >= x && mouseX <= x + 17 && mouseY >= y && mouseY <= y + 17) {
-            KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = KnowledgeUtils
+            KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = KnowledgeUtils
                     .tryGetFromItemStack(enhancement.getItemSelector().getRepresentativeItem());
-            if (obj == null) return false;
+            if (knowledgeObject == null) return false;
 
-            gui.showObject(obj);
+            gui.showObject(knowledgeObject);
             gui.moveToCurrentObject(true);
             return true;
         }

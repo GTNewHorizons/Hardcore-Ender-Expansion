@@ -41,13 +41,13 @@ public class KnowledgeFragmentItemConversion extends KnowledgeFragment {
     public boolean onClick(GuiEnderCompendium gui, int x, int y, int mouseX, int mouseY, int buttonId,
             boolean isUnlocked) {
         if (isUnlocked && buttonId == 0 && mouseY >= y && mouseY <= y + 17) {
-            KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = null;
+            KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = null;
 
-            if (mouseX >= x && mouseX <= x + 17) obj = KnowledgeUtils.tryGetFromItemStack(itemFrom);
-            else if (mouseX >= x + 44 && mouseX <= x + 61) obj = KnowledgeUtils.tryGetFromItemStack(itemTo);
+            if (mouseX >= x && mouseX <= x + 17) knowledgeObject = KnowledgeUtils.tryGetFromItemStack(itemFrom);
+            else if (mouseX >= x + 44 && mouseX <= x + 61) knowledgeObject = KnowledgeUtils.tryGetFromItemStack(itemTo);
 
-            if (obj != null) {
-                gui.showObject(obj);
+            if (knowledgeObject != null) {
+                gui.showObject(knowledgeObject);
                 gui.moveToCurrentObject(true);
                 return true;
             }

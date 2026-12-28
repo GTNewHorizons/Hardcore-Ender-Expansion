@@ -152,8 +152,8 @@ public class KnowledgeObject<T extends IKnowledgeObjectInstance<?>> implements I
     @Override
     public boolean equals(Object o) {
         if (o instanceof KnowledgeObject) {
-            KnowledgeObject obj = (KnowledgeObject) o;
-            return obj.globalID == globalID || obj.theObject == theObject;
+            KnowledgeObject otherObject = (KnowledgeObject) o;
+            return otherObject.globalID == globalID || otherObject.theObject == theObject;
         } else return false;
     }
 

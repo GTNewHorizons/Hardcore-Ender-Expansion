@@ -37,7 +37,7 @@ public class WorldGenSavefile extends WorldSavefile {
     }
 
     public void addElementAt(int chunkX, int chunkZ, WorldGenElement element) {
-        elements.put(getFromChunkPos(chunkX, chunkZ), element);
+        elements.put(packChunkPosition(chunkX, chunkZ), element);
         setModified();
     }
 
@@ -54,7 +54,7 @@ public class WorldGenSavefile extends WorldSavefile {
         return false;
     }
 
-    private final long getFromChunkPos(int x, int z) {
+    private final long packChunkPosition(int x, int z) {
         if (x >= -CHUNK_COORDINATE_OFFSET && z >= -CHUNK_COORDINATE_OFFSET
                 && x < CHUNK_COORDINATE_OFFSET
                 && z < CHUNK_COORDINATE_OFFSET)

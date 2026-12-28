@@ -93,11 +93,11 @@ public class BlobGeneratorRecursive extends BlobGenerator {
             vec = a == 0 ? Vec3.createVectorHelper(0D, 0D, 0D) : DragonUtil.getRandomVector(rand);
             dist = a == 0 ? 0D : firstRad * (minBlobDistMp + rand.nextDouble() * (maxBlobDistMp - minBlobDistMp));
 
-            genNewBlob(gen, rand, vec.xCoord * dist, vec.yCoord * dist, vec.zCoord * dist, rad, 0);
+            generateNewBlob(gen, rand, vec.xCoord * dist, vec.yCoord * dist, vec.zCoord * dist, rad, 0);
         }
     }
 
-    private void genNewBlob(DecoratorFeatureGenerator gen, Random rand, double x, double y, double z, double rad,
+    private void generateNewBlob(DecoratorFeatureGenerator gen, Random rand, double x, double y, double z, double rad,
             int recursionLevel) {
         if (tmpBlobsLeft < 0 || recursionLevel >= maxRecursion) return;
 
@@ -109,7 +109,7 @@ public class BlobGeneratorRecursive extends BlobGenerator {
                     < amount; a++) {
                 Vec3 dir = DragonUtil.getRandomVector(rand);
                 double dist = rad * (minBlobDistMp + rand.nextDouble() * (maxBlobDistMp - minBlobDistMp));
-                genNewBlob(
+                generateNewBlob(
                         gen,
                         rand,
                         x + dir.xCoord * dist,

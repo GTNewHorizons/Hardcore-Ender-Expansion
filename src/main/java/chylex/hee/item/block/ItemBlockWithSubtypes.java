@@ -7,14 +7,14 @@ import net.minecraft.util.IIcon;
 
 public class ItemBlockWithSubtypes extends ItemBlock {
 
-    private final boolean isIBlockSubtypes;
+    private final boolean hasBlockSubtypes;
 
     public ItemBlockWithSubtypes(Block block) {
         super(block);
         setHasSubtypes(true);
         setUnlocalizedName(block.getUnlocalizedName());
 
-        isIBlockSubtypes = block instanceof IBlockSubtypes;
+        hasBlockSubtypes = block instanceof IBlockSubtypes;
     }
 
     @Override
@@ -29,7 +29,7 @@ public class ItemBlockWithSubtypes extends ItemBlock {
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
-        if (isIBlockSubtypes) return ((IBlockSubtypes) field_150939_a).getUnlocalizedName(is);
+        if (hasBlockSubtypes) return ((IBlockSubtypes) field_150939_a).getUnlocalizedName(is);
         else return super.getUnlocalizedName(is);
     }
 

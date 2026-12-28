@@ -56,10 +56,11 @@ public class KnowledgeFragmentCharm extends KnowledgeFragment {
             ItemStack is = a == 5 ? charm : runes[a];
 
             if (is != null && mouseX >= xx + 1 && mouseX <= xx + 18 && mouseY >= yy + 1 && mouseY <= yy + 18) {
-                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> obj = KnowledgeUtils.tryGetFromItemStack(is);
-                if (obj == null) return false;
+                KnowledgeObject<? extends IKnowledgeObjectInstance<?>> knowledgeObject = KnowledgeUtils
+                        .tryGetFromItemStack(is);
+                if (knowledgeObject == null) return false;
 
-                gui.showObject(obj);
+                gui.showObject(knowledgeObject);
                 gui.moveToCurrentObject(true);
                 return true;
             }

@@ -50,12 +50,12 @@ public class BlobPopulatorSpikes extends BlobPopulator {
                 y = maxOffsetFromCenter == 0 ? 0 : rand.nextInt(maxOffsetFromCenter * 2) - maxOffsetFromCenter;
                 z = maxOffsetFromCenter == 0 ? 0 : rand.nextInt(maxOffsetFromCenter * 2) - maxOffsetFromCenter;
 
-                if (genSpike(gen, x, y, z, vec)) break;
+                if (generateSpike(gen, x, y, z, vec)) break;
             }
         }
     }
 
-    private boolean genSpike(DecoratorFeatureGenerator gen, double x, double y, double z, Vec3 dirVec) {
+    private boolean generateSpike(DecoratorFeatureGenerator gen, double x, double y, double z, Vec3 dirVec) {
         boolean placedSomething = false;
 
         x -= dirVec.xCoord * 16;

@@ -27,9 +27,9 @@ public final class FXHandler {
             case ESSENCE_ALTAR_SMOKE:
                 for (int a = 0; a < 15; a++) world.spawnParticle(
                         "largesmoke",
-                        x + randCenter(0.5D),
+                        x + randomCenteredOffset(0.5D),
                         y + 0.6D + rand.nextDouble() * 0.25D,
-                        z + randCenter(0.5D),
+                        z + randomCenteredOffset(0.5D),
                         0D,
                         0.15D,
                         0D);
@@ -41,9 +41,9 @@ public final class FXHandler {
                 for (int a = 0; a < 10; a++) {
                     for (String pt : particles) world.spawnParticle(
                             pt,
-                            x + randCenter(0.5D),
-                            y + randCenter(0.5D),
-                            z + randCenter(0.5D),
+                            x + randomCenteredOffset(0.5D),
+                            y + randomCenteredOffset(0.5D),
+                            z + randomCenteredOffset(0.5D),
                             0D,
                             0D,
                             0D);
@@ -62,9 +62,9 @@ public final class FXHandler {
             case DUNGEON_PUZZLE_BURN:
                 for (int a = 0; a < 6; a++) world.spawnParticle(
                         "flame",
-                        x + randCenter(0.3D),
+                        x + randomCenteredOffset(0.3D),
                         y + 0.6D * rand.nextDouble(),
-                        z + randCenter(0.3D),
+                        z + randomCenteredOffset(0.3D),
                         0D,
                         0.04D,
                         0D);
@@ -81,20 +81,20 @@ public final class FXHandler {
                 for (int a = 0; a < 40; a++) {
                     world.spawnParticle(
                             "smoke",
-                            x + randCenter(0.8D),
-                            y + randCenter(0.8D),
-                            z + randCenter(0.8D),
-                            randCenter(0.01D),
-                            randCenter(0.01D),
-                            randCenter(0.01D));
+                            x + randomCenteredOffset(0.8D),
+                            y + randomCenteredOffset(0.8D),
+                            z + randomCenteredOffset(0.8D),
+                            randomCenteredOffset(0.01D),
+                            randomCenteredOffset(0.01D),
+                            randomCenteredOffset(0.01D));
                     world.spawnParticle(
                             "portal",
-                            x + randCenter(0.8D),
-                            y + randCenter(0.8D) - 0.5D,
-                            z + randCenter(0.8D),
-                            randCenter(2D),
-                            randCenter(2D),
-                            randCenter(2D));
+                            x + randomCenteredOffset(0.8D),
+                            y + randomCenteredOffset(0.8D) - 0.5D,
+                            z + randomCenteredOffset(0.8D),
+                            randomCenteredOffset(2D),
+                            randomCenteredOffset(2D),
+                            randomCenteredOffset(2D));
                 }
 
                 world.playSound(x, y, z, "mob.endermen.portal", 1.2F, world.rand.nextFloat() * 0.05F + 0.85F, false);
@@ -164,18 +164,18 @@ public final class FXHandler {
             case IGNEOUS_ROCK_MELT:
                 for (int a = 0; a < 40; a++) HardcoreEnderExpansion.fx.flame(
                         player.worldObj,
-                        x + randCenter(1.25D),
-                        y + randCenter(1.25D),
-                        z + randCenter(1.25D),
+                        x + randomCenteredOffset(1.25D),
+                        y + randomCenteredOffset(1.25D),
+                        z + randomCenteredOffset(1.25D),
                         12 + rand.nextInt(9));
                 break;
 
             case ENDERMAN_BLOODLUST_TRANSFORMATION:
                 for (int a = 0; a < 20; a++) world.spawnParticle(
                         "largesmoke",
-                        x + randCenter(0.3D),
+                        x + randomCenteredOffset(0.3D),
                         y + rand.nextDouble() * 2.8D,
-                        z + randCenter(0.3D),
+                        z + randomCenteredOffset(0.3D),
                         0D,
                         0D,
                         0D);
@@ -184,12 +184,12 @@ public final class FXHandler {
             case LOUSE_ARMOR_HIT:
                 for (int a = 0; a < 10; a++) world.spawnParticle(
                         "magicCrit",
-                        x + randCenter(0.4D),
+                        x + randomCenteredOffset(0.4D),
                         y + rand.nextDouble() * 0.45D,
-                        z + randCenter(0.4D),
-                        randCenter(0.2D),
-                        randCenter(0.2D),
-                        randCenter(0.2D));
+                        z + randomCenteredOffset(0.4D),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D));
                 break;
 
             case HOMELAND_ENDERMAN_TP_OVERWORLD:
@@ -197,32 +197,36 @@ public final class FXHandler {
                     HardcoreEnderExpansion.fx.omnipresent(
                             "portal",
                             world,
-                            x + randCenter(1D),
+                            x + randomCenteredOffset(1D),
                             y + rand.nextDouble() * 2.9,
-                            z + randCenter(1D),
-                            randCenter(0.1D),
-                            randCenter(0.05D),
-                            randCenter(0.1D));
+                            z + randomCenteredOffset(1D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.05D),
+                            randomCenteredOffset(0.1D));
                 }
 
                 for (int a = 120 + rand.nextInt(30); a > 0; a--) {
                     HardcoreEnderExpansion.fx.omnipresent(
                             "portal",
                             world,
-                            x + randCenter(1D),
+                            x + randomCenteredOffset(1D),
                             y + rand.nextDouble() * rand.nextDouble() * 60D,
-                            z + randCenter(1D),
-                            randCenter(0.1D),
-                            randCenter(0.05D),
-                            randCenter(0.1D));
+                            z + randomCenteredOffset(1D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.05D),
+                            randomCenteredOffset(0.1D));
                 }
 
                 world.playSound(x, y + 1D, z, "mob.endermen.portal", 1F, 1F, false);
                 break;
 
             case FIRE_FIEND_FLAME_ATTACK:
-                for (int a = 0; a < 20; a++) HardcoreEnderExpansion.fx
-                        .flame(world, x + randCenter(0.9D), y + rand.nextDouble() * 1.8D, z + randCenter(0.9D), 10);
+                for (int a = 0; a < 20; a++) HardcoreEnderExpansion.fx.flame(
+                        world,
+                        x + randomCenteredOffset(0.9D),
+                        y + rand.nextDouble() * 1.8D,
+                        z + randomCenteredOffset(0.9D),
+                        10);
                 world.playSound(x, y, z, "random.fizz", 2F, 2.2F + (rand.nextFloat() - rand.nextFloat()) * 0.8F, true);
                 break;
 
@@ -238,53 +242,53 @@ public final class FXHandler {
             case CHARM_CRITICAL:
                 for (int a = 0; a < 12; a++) world.spawnParticle(
                         "crit",
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.2D),
-                        randCenter(0.2D),
-                        randCenter(0.2D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D));
                 break;
 
             case CHARM_WITCH:
                 for (int a = 0; a < 18; a++) world.spawnParticle(
                         "witchMagic",
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.1D),
-                        randCenter(0.1D),
-                        randCenter(0.1D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D));
                 break;
 
             case CHARM_BLOCK_EFFECT:
                 for (int a = 0; a < 10; a++) world.spawnParticle(
                         "magicCrit",
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height * 1.4D,
-                        z + randCenter(width),
-                        randCenter(0.2D),
-                        randCenter(0.2D),
-                        randCenter(0.2D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D),
+                        randomCenteredOffset(0.2D));
                 break;
 
             case CHARM_LAST_RESORT:
                 for (int a = 0; a < 35; a++) world.spawnParticle(
                         "smoke",
-                        x + randCenter(width * 1.25D),
+                        x + randomCenteredOffset(width * 1.25D),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width * 1.25D),
-                        randCenter(0.1D),
-                        randCenter(0.1D),
-                        randCenter(0.1D));
+                        z + randomCenteredOffset(width * 1.25D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D));
                 for (int a = 0; a < 75; a++) HardcoreEnderExpansion.fx.portalBig(
                         world,
-                        x + randCenter(width * 1.25D),
+                        x + randomCenteredOffset(width * 1.25D),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width * 1.25D),
-                        randCenter(0.1D),
-                        randCenter(0.1D),
-                        randCenter(0.1D),
+                        z + randomCenteredOffset(width * 1.25D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D),
                         0.72F + rand.nextFloat() * 0.2F);
                 world.playSound(x, y + 0.1D, z, "mob.endermen.portal", 1.1F, 1F + rand.nextFloat() * 0.1F, false);
                 break;
@@ -292,9 +296,9 @@ public final class FXHandler {
             case GEM_TELEPORT_FROM:
                 for (int a = 0; a < 20; a++) world.spawnParticle(
                         "largesmoke",
-                        x + randCenter(width * 1.2D),
+                        x + randomCenteredOffset(width * 1.2D),
                         y + rand.nextDouble() * height * 0.9D,
-                        z + randCenter(width * 1.2D),
+                        z + randomCenteredOffset(width * 1.2D),
                         0D,
                         0.04D,
                         0D);
@@ -304,9 +308,9 @@ public final class FXHandler {
             case ORB_TRANSFORMATION:
                 for (int a = 0; a < 18; a++) world.spawnParticle(
                         "largesmoke",
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + 0.1D + rand.nextDouble() * height,
-                        z + randCenter(width),
+                        z + randomCenteredOffset(width),
                         0D,
                         0D,
                         0D);
@@ -329,9 +333,9 @@ public final class FXHandler {
             case LOUSE_REGEN:
                 for (int a = 0; a < 6; a++) HardcoreEnderExpansion.fx.aura(
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
+                        z + randomCenteredOffset(width),
                         0F,
                         0.7F,
                         0F,
@@ -342,53 +346,53 @@ public final class FXHandler {
                 for (int a = 0; a < 25; a++) HardcoreEnderExpansion.fx.omnipresent(
                         "smoke",
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.05D),
-                        randCenter(0.05D),
-                        randCenter(0.05D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D));
                 for (int a = 0; a < 8; a++) HardcoreEnderExpansion.fx.omnipresent(
                         "largesmoke",
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.05D),
-                        randCenter(0.05D),
-                        randCenter(0.05D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D));
                 break;
 
             case BABY_ENDERMAN_GROW:
                 for (int a = 0; a < 20; a++) HardcoreEnderExpansion.fx.omnipresent(
                         "smoke",
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.05D),
-                        randCenter(0.05D),
-                        randCenter(0.05D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D),
+                        randomCenteredOffset(0.05D));
                 for (int a = 0; a < 20; a++) HardcoreEnderExpansion.fx.omnipresent(
                         "portal",
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.1D),
-                        randCenter(0.1D),
-                        randCenter(0.1D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D),
+                        randomCenteredOffset(0.1D));
                 break;
 
             case ENDER_GUARDIAN_DASH:
                 for (int a = 0; a < 50; a++) HardcoreEnderExpansion.fx.portalBig(
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.3D),
-                        randCenter(0.3D),
-                        randCenter(0.3D),
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.3D),
+                        randomCenteredOffset(0.3D),
+                        randomCenteredOffset(0.3D),
                         0.5F + rand.nextFloat() * 0.4F);
                 break;
 
@@ -397,12 +401,12 @@ public final class FXHandler {
                 for (int a = 0; a < 30; a++) HardcoreEnderExpansion.fx.omnipresent(
                         "portal",
                         world,
-                        x + randCenter(width),
+                        x + randomCenteredOffset(width),
                         y + rand.nextDouble() * height,
-                        z + randCenter(width),
-                        randCenter(0.15D),
-                        randCenter(0.15D),
-                        randCenter(0.15D));
+                        z + randomCenteredOffset(width),
+                        randomCenteredOffset(0.15D),
+                        randomCenteredOffset(0.15D),
+                        randomCenteredOffset(0.15D));
                 if (fx != FXType.Entity.SIMPLE_TELEPORT_NOSOUND)
                     world.playSound(x, y, z, "mob.endermen.portal", 1F, 1F, false);
                 break;
@@ -439,12 +443,12 @@ public final class FXHandler {
                 for (int a = 0; a < len * 2D; a++) {
                     for (int b = 0; b < 3; b++) HardcoreEnderExpansion.fx.magicCrit(
                             world,
-                            x1 + randCenter(0.4D),
-                            y1 + 0.2D + randCenter(0.4D),
-                            z1 + randCenter(0.4D),
-                            randCenter(0.1D),
-                            randCenter(0.1D),
-                            randCenter(0.1D),
+                            x1 + randomCenteredOffset(0.4D),
+                            y1 + 0.2D + randomCenteredOffset(0.4D),
+                            z1 + randomCenteredOffset(0.4D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.1D),
                             red,
                             green,
                             blue);
@@ -463,12 +467,12 @@ public final class FXHandler {
 
                 for (int a = 0; a < 35; a++) world.spawnParticle(
                         "smoke",
-                        x1 + randCenter(0.8D),
-                        y1 + randCenter(0.8D),
-                        z1 + randCenter(0.8D),
-                        randCenter(0.01D),
-                        randCenter(0.01D),
-                        randCenter(0.01D));
+                        x1 + randomCenteredOffset(0.8D),
+                        y1 + randomCenteredOffset(0.8D),
+                        z1 + randomCenteredOffset(0.8D),
+                        randomCenteredOffset(0.01D),
+                        randomCenteredOffset(0.01D),
+                        randomCenteredOffset(0.01D));
 
                 for (int a = 0; a < len * 4D; a++) {
                     for (int b = 0; b < 4; b++) HardcoreEnderExpansion.fx.portalBig(
@@ -476,9 +480,9 @@ public final class FXHandler {
                             x1,
                             y1,
                             z1,
-                            randCenter(0.01D),
-                            randCenter(0.01D),
-                            randCenter(0.01D),
+                            randomCenteredOffset(0.01D),
+                            randomCenteredOffset(0.01D),
+                            randomCenteredOffset(0.01D),
                             0.15F);
 
                     x1 += addX;
@@ -515,9 +519,9 @@ public final class FXHandler {
                 for (int a = 0; a < len * 8D; a++) {
                     HardcoreEnderExpansion.fx.aura(
                             world,
-                            x1 + randCenter(0.1D),
-                            y1 + randCenter(0.1D),
-                            z1 + randCenter(0.1D),
+                            x1 + randomCenteredOffset(0.1D),
+                            y1 + randomCenteredOffset(0.1D),
+                            z1 + randomCenteredOffset(0.1D),
                             0F,
                             0.7F,
                             0F,
@@ -531,15 +535,15 @@ public final class FXHandler {
 
             case ENDERMAN_TELEPORT:
             case DUNGEON_PUZZLE_TELEPORT:
-                double mp = fx == FXType.Line.DUNGEON_PUZZLE_TELEPORT ? 1.6D : 1.2D;
+                double maxOffset = fx == FXType.Line.DUNGEON_PUZZLE_TELEPORT ? 1.6D : 1.2D;
                 double height = fx == FXType.Line.DUNGEON_PUZZLE_TELEPORT ? 1.8D : 2.9D;
 
                 for (int a = 0, particleAmt = fx == FXType.Line.DUNGEON_PUZZLE_TELEPORT ? 256 : 128; a
                         < particleAmt; a++) {
                     double linePosition = a / (particleAmt - 1D);
-                    double particleX = x1 + (x2 - x1) * linePosition + (rand.nextDouble() - 0.5D) * mp;
+                    double particleX = x1 + (x2 - x1) * linePosition + (rand.nextDouble() - 0.5D) * maxOffset;
                     double particleY = y1 + (y2 - y1) * linePosition + rand.nextDouble() * height;
-                    double particleZ = z1 + (z2 - z1) * linePosition + (rand.nextDouble() - 0.5D) * mp;
+                    double particleZ = z1 + (z2 - z1) * linePosition + (rand.nextDouble() - 0.5D) * maxOffset;
                     world.spawnParticle(
                             "portal",
                             particleX,
@@ -564,12 +568,12 @@ public final class FXHandler {
                 for (int a = 0; a < len * 4D; a++) {
                     if (rand.nextBoolean()) HardcoreEnderExpansion.fx.portalColor(
                             world,
-                            x1 + randCenter(0.25D),
-                            y1 + randCenter(0.25D),
-                            z1 + randCenter(0.25D),
-                            randCenter(1D),
+                            x1 + randomCenteredOffset(0.25D),
+                            y1 + randomCenteredOffset(0.25D),
+                            z1 + randomCenteredOffset(0.25D),
+                            randomCenteredOffset(1D),
                             -rand.nextDouble(),
-                            randCenter(1D),
+                            randomCenteredOffset(1D),
                             role.red,
                             role.green,
                             role.blue);
@@ -588,12 +592,12 @@ public final class FXHandler {
                 for (int a = 0; a < len * 2D; a++) {
                     if (rand.nextBoolean()) HardcoreEnderExpansion.fx.flame(
                             world,
-                            x1 + randCenter(0.1D),
-                            y1 + randCenter(0.1D),
-                            z1 + randCenter(0.1D),
-                            randCenter(0.1D),
-                            randCenter(0.1D),
-                            randCenter(0.1D),
+                            x1 + randomCenteredOffset(0.1D),
+                            y1 + randomCenteredOffset(0.1D),
+                            z1 + randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.1D),
+                            randomCenteredOffset(0.1D),
                             12);
                     x1 += addX;
                     y1 += addY;
@@ -604,7 +608,7 @@ public final class FXHandler {
         }
     }
 
-    private static double randCenter(double mp) {
-        return (rand.nextDouble() - 0.5D) * 2D * mp;
+    private static double randomCenteredOffset(double maxOffset) {
+        return (rand.nextDouble() - 0.5D) * 2D * maxOffset;
     }
 }

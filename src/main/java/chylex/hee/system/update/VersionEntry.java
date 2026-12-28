@@ -35,12 +35,12 @@ final class VersionEntry implements Comparable<VersionEntry> {
         releaseDate = node.get("releaseDate").getAsString();
 
         byte i = 0;
-        String tmp = modVersion;
+        String versionName = modVersion;
         String[] idSplit = versionIdentifier.split(" - ");
 
         if (idSplit.length != 2) Log.error("Incorrect version identifier: $0", versionIdentifier);
         else {
-            tmp = idSplit[1];
+            versionName = idSplit[1];
 
             try {
                 i = Byte.parseByte(idSplit[0]);
@@ -50,7 +50,7 @@ final class VersionEntry implements Comparable<VersionEntry> {
         }
 
         orderId = i;
-        modVersionName = tmp;
+        modVersionName = versionName;
     }
 
     public boolean isSupportedByMC(String mcVersion) {

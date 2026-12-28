@@ -266,9 +266,10 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
         if (!worldObj.isRemote && worldObj.provider.dimensionId == 1
                 && worldObj.getTotalWorldTime() - EntityBossDragon.lastUpdate < 20
                 && source.getEntity() instanceof EntityPlayer) {
-            for (Object o : worldObj.loadedEntityList) {
-                if (o instanceof EntityBossDragon) {
-                    ((EntityBossDragon) o).achievements.onPlayerKilledEnderman((EntityPlayer) source.getEntity());
+            for (Object loadedEntity : worldObj.loadedEntityList) {
+                if (loadedEntity instanceof EntityBossDragon) {
+                    ((EntityBossDragon) loadedEntity).achievements
+                            .onPlayerKilledEnderman((EntityPlayer) source.getEntity());
                     break;
                 }
             }

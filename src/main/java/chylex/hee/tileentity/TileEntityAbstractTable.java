@@ -15,7 +15,7 @@ public abstract class TileEntityAbstractTable extends TileEntityAbstractEnergyIn
     protected short time, timeStep;
     protected float storedEnergy;
     protected byte requiredStardust;
-    private boolean postLoadInvalidate;
+    private boolean invalidateAfterLoad;
 
     /**
      * Return true to reset time and required stardust.
@@ -61,8 +61,8 @@ public abstract class TileEntityAbstractTable extends TileEntityAbstractEnergyIn
     public void updateEntity() {
         super.updateEntity();
 
-        if (worldObj != null && !worldObj.isRemote && postLoadInvalidate) {
-            postLoadInvalidate = false;
+        if (worldObj != null && !worldObj.isRemote && invalidateAfterLoad) {
+            invalidateAfterLoad = false;
             invalidateInventory();
         }
     }
@@ -128,6 +128,6 @@ public abstract class TileEntityAbstractTable extends TileEntityAbstractEnergyIn
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
         if (nbt.hasKey("storedEng")) storedEnergy = nbt.getFloat("storedEng");
-        postLoadInvalidate = true;
+        invalidateAfterLoad = true;
     }
 }

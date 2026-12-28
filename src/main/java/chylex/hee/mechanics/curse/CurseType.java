@@ -471,25 +471,26 @@ public enum CurseType {
     static {
         TELEPORTATION.setRecipe(Items.ender_pearl, Items.ender_pearl, Items.ender_pearl, Items.ender_pearl)
                 .setUses(EnumCurseUse.BLOCK, 22, 34).setUses(EnumCurseUse.ENTITY, 7, 12)
-                .setUses(EnumCurseUse.PLAYER, 3, 6).setColor1h(290).setColor2h(270);
+                .setUses(EnumCurseUse.PLAYER, 3, 6).setColor1Hue(290).setColor2Hue(270);
 
         CONFUSION.setRecipe(Items.flint, new ItemStack(Items.dye, 1, 0), ItemList.instability_orb, Items.blaze_powder)
-                .setUses(EnumCurseUse.BLOCK, 11, 15).setUses(EnumCurseUse.ENTITY, 6, 10).setColor1h(180).setColor2h(0);
+                .setUses(EnumCurseUse.BLOCK, 11, 15).setUses(EnumCurseUse.ENTITY, 6, 10).setColor1Hue(180)
+                .setColor2Hue(0);
 
         TRANQUILITY.setRecipe(Items.flint, new ItemStack(Items.dye, 1, 0), Items.string, Items.leather)
                 .setUses(EnumCurseUse.BLOCK, 68 >> 1, 96 >> 1).setUses(EnumCurseUse.ENTITY, 150 >> 1, 210 >> 1)
-                .setColor1h(180).setColor2h(210);
+                .setColor1Hue(180).setColor2Hue(210);
 
         SLOWNESS.setRecipe(Items.sugar, Items.sugar, Items.fermented_spider_eye, Items.fermented_spider_eye)
                 .setUses(EnumCurseUse.BLOCK, 35, 42).setUses(EnumCurseUse.ENTITY, 16, 21)
-                .setUses(EnumCurseUse.PLAYER, 5, 8).setColor1g(50).setColor2h(35);
+                .setUses(EnumCurseUse.PLAYER, 5, 8).setColor1Grayscale(50).setColor2Hue(35);
 
         WEAKNESS.setRecipe(
                 Items.blaze_powder,
                 Items.blaze_powder,
                 Items.fermented_spider_eye,
                 Items.fermented_spider_eye).setUses(EnumCurseUse.BLOCK, 35, 42).setUses(EnumCurseUse.ENTITY, 16, 21)
-                .setUses(EnumCurseUse.PLAYER, 5, 8).setColor1g(50).setColor2h(0);
+                .setUses(EnumCurseUse.PLAYER, 5, 8).setColor1Grayscale(50).setColor2Hue(0);
 
         BLINDNESS
                 .setRecipe(
@@ -498,27 +499,27 @@ public enum CurseType {
                         new ItemStack(Items.dye, 1, 0),
                         new ItemStack(Items.dye, 1, 0))
                 .setUses(EnumCurseUse.BLOCK, 30, 39).setUses(EnumCurseUse.ENTITY, 12, 16)
-                .setUses(EnumCurseUse.PLAYER, 3, 5).setColor1g(50).setColor2h(150);
+                .setUses(EnumCurseUse.PLAYER, 3, 5).setColor1Grayscale(50).setColor2Hue(150);
 
         DEATH.setRecipe(Items.blaze_rod, ItemList.ectoplasm, ItemList.silverfish_blood, Items.bone)
                 .setUses(EnumCurseUse.BLOCK, 28, 36).setUses(EnumCurseUse.ENTITY, 12, 16)
-                .setUses(EnumCurseUse.PLAYER, 6, 9).setColor1g(40).setColor2g(57);
+                .setUses(EnumCurseUse.PLAYER, 6, 9).setColor1Grayscale(40).setColor2Grayscale(57);
 
         DECAY.setRecipe(ItemList.stardust, ItemList.stardust, Items.iron_ingot, ItemList.instability_orb)
                 .setUses(EnumCurseUse.BLOCK, 18, 25).setUses(EnumCurseUse.ENTITY, 14, 19)
-                .setUses(EnumCurseUse.PLAYER, 9, 14).setColor1h(46).setColor2g(52);
+                .setUses(EnumCurseUse.PLAYER, 9, 14).setColor1Hue(46).setColor2Grayscale(52);
 
         VAMPIRE.setRecipe(Items.glowstone_dust, Items.quartz, ItemList.igneous_rock, ItemList.silverfish_blood)
                 .setUses(EnumCurseUse.BLOCK, 15, 22).setUses(EnumCurseUse.ENTITY, 8, 13)
-                .setUses(EnumCurseUse.PLAYER, 6, 9).setColor1h(55).setColor2h(9);
+                .setUses(EnumCurseUse.PLAYER, 6, 9).setColor1Hue(55).setColor2Hue(9);
 
         REBOUND.setRecipe(Items.ender_eye, Items.gold_nugget, Items.flint, Items.gold_nugget)
                 .setUses(EnumCurseUse.BLOCK, 20, 26).setUses(EnumCurseUse.ENTITY, 15, 22)
-                .setUses(EnumCurseUse.PLAYER, 12, 16).setColor1h(0).setColor2h(200);
+                .setUses(EnumCurseUse.PLAYER, 12, 16).setColor1Hue(0).setColor2Hue(200);
 
         LOSS.setRecipe(ItemList.instability_orb, Items.book, Items.redstone, Items.emerald)
                 .setUses(EnumCurseUse.BLOCK, 14, 19).setUses(EnumCurseUse.ENTITY, 10, 12)
-                .setUses(EnumCurseUse.PLAYER, 8, 11).setColor1h(300).setColor2g(50);
+                .setUses(EnumCurseUse.PLAYER, 8, 11).setColor1Hue(300).setColor2Grayscale(50);
     }
 
     public static final CurseType[] VALUES = values();
@@ -562,11 +563,11 @@ public enum CurseType {
         return this;
     }
 
-    private CurseType setColor1h(int hue) {
+    private CurseType setColor1Hue(int hue) {
         return setColor1(hue, 75, 90);
     }
 
-    private CurseType setColor1g(int value) {
+    private CurseType setColor1Grayscale(int value) {
         return setColor1(0, 0, value);
     }
 
@@ -577,11 +578,11 @@ public enum CurseType {
         return this;
     }
 
-    private CurseType setColor2h(int hue) {
+    private CurseType setColor2Hue(int hue) {
         return setColor2(hue, 75, 90);
     }
 
-    private CurseType setColor2g(int value) {
+    private CurseType setColor2Grayscale(int value) {
         return setColor2(0, 0, value);
     }
 

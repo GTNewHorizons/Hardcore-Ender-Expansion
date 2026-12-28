@@ -32,9 +32,9 @@ public final class ReflectionPublicizer {
         Stopwatch.finish("ReflectionPublicizer");
     }
 
-    public static Object invoke(Method method, Object o, Object... params) {
+    public static Object invoke(Method method, Object target, Object... params) {
         try {
-            return method.invoke(o, params);
+            return method.invoke(target, params);
         } catch (Exception e) {
             e.printStackTrace();
             return null;

@@ -52,10 +52,11 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
     public int getHeight(GuiEnderCompendium gui, boolean isUnlocked) {
         boolean origFont = gui.mc.fontRenderer.getUnicodeFlag();
         gui.mc.fontRenderer.setUnicodeFlag(true);
-        int h = gui.mc.fontRenderer.listFormattedStringToWidth(getString(true), GuiEnderCompendium.guiPageWidth - 10)
-                .size() * gui.mc.fontRenderer.FONT_HEIGHT;
+        int textHeight = gui.mc.fontRenderer
+                .listFormattedStringToWidth(getString(true), GuiEnderCompendium.guiPageWidth - 10).size()
+                * gui.mc.fontRenderer.FONT_HEIGHT;
         gui.mc.fontRenderer.setUnicodeFlag(origFont);
-        return h;
+        return textHeight;
     }
 
     @Override
@@ -63,10 +64,10 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
     public boolean onClick(GuiEnderCompendium gui, int x, int y, int mouseX, int mouseY, int buttonId,
             boolean isUnlocked) {
         if (isUnlocked) {
-            KnowledgeObject<?> obj = getHoveredObject(gui.mc.fontRenderer, mouseX, mouseY, x, y);
+            KnowledgeObject<?> knowledgeObject = getHoveredObject(gui.mc.fontRenderer, mouseX, mouseY, x, y);
 
-            if (obj != null) {
-                gui.showObject(obj);
+            if (knowledgeObject != null) {
+                gui.showObject(knowledgeObject);
                 gui.moveToCurrentObject(true);
                 return true;
             }
@@ -82,11 +83,13 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
         renderString(str, x + 1, y, GuiEnderCompendium.guiPageWidth - 10, gui);
 
         if (isUnlocked) {
-            KnowledgeObject<?> obj = getHoveredObject(gui.mc.fontRenderer, mouseX, mouseY, x, y);
-            if (obj != null) GuiItemRenderHelper.setupTooltip(
+            KnowledgeObject<?> knowledgeObject = getHoveredObject(gui.mc.fontRenderer, mouseX, mouseY, x, y);
+            if (knowledgeObject != null) GuiItemRenderHelper.setupTooltip(
                     mouseX,
                     mouseY,
-                    obj.getTooltip() + "\n" + EnumChatFormatting.DARK_PURPLE + I18n.format("compendium.viewObject"));
+                    knowledgeObject.getTooltip() + "\n"
+                            + EnumChatFormatting.DARK_PURPLE
+                            + I18n.format("compendium.viewObject"));
         }
     }
 
@@ -136,7 +139,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
         if (str.indexOf('$') == -1) return parsed = str;
 
         int index, lastIndex = 0;
-        char type, tmp;
+        char type, linkChar;
         StringBuilder build = new StringBuilder(str.length()), tmpBuild = new StringBuilder(16);
 
         while (true) {
@@ -158,9 +161,12 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
             tmpBuild.setLength(0);
 
             while (index < str.length() - 1) {
-                tmp = Character.toLowerCase(str.charAt(++index));
+                linkChar = Character.toLowerCase(str.charAt(++index));
 
-                if ((tmp >= 'a' && tmp <= 'z') || (tmp >= '0' && tmp <= '9') || tmp == '_' || tmp == '/' || tmp == '~')
+                if ((linkChar >= 'a' && linkChar <= 'z') || (linkChar >= '0' && linkChar <= '9')
+                        || linkChar == '_'
+                        || linkChar == '/'
+                        || linkChar == '~')
                     tmpBuild.append(str.charAt(index));
                 else break;
             }
@@ -249,7 +255,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
 
     @SideOnly(Side.CLIENT)
     private static Pair<String, KnowledgeObject<?>> getObject(char type, String identifier) {
-        KnowledgeObject<?> obj = null;
+        KnowledgeObject<?> knowledgeObject = null;
         String text = null;
 
         boolean isHEE = identifier.charAt(0) == '~' && identifier.length() > 1;
@@ -270,7 +276,7 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
                 if (item != null) {
                     text = StatCollector
                             .translateToLocal(item.getUnlocalizedName(new ItemStack(item, 1, meta)) + ".name");
-                    obj = KnowledgeObject.getObject(
+                    knowledgeObject = KnowledgeObject.getObject(
                             type == 'b'
                                     ? (item instanceof ItemBlock
                                             ? new BlockMetaWrapper(((ItemBlock) item).field_150939_a, meta)
@@ -287,18 +293,18 @@ public class KnowledgeFragmentText extends KnowledgeFragment {
                 else text = StatCollector.translateToLocal("entity." + identifier + ".name");
 
                 Class<?> cls = (Class<?>) EntityList.stringToClassMapping.get(identifier);
-                if (cls != null) obj = KnowledgeObject.getObject(cls);
+                if (cls != null) knowledgeObject = KnowledgeObject.getObject(cls);
                 break;
 
             case 'd':
-                obj = KnowledgeObject.getObject(identifier);
-                if (obj != null) text = obj.getTooltip();
+                knowledgeObject = KnowledgeObject.getObject(identifier);
+                if (knowledgeObject != null) text = knowledgeObject.getTooltip();
                 break;
         }
 
-        if (text == null || obj == null) {
+        if (text == null || knowledgeObject == null) {
             Log.warn("Invalid object type or identifier: $0:$1", type, identifier);
-            return Pair.<String, KnowledgeObject<?>>of(text == null ? identifier : text, obj);
-        } else return Pair.<String, KnowledgeObject<?>>of(text, obj);
+            return Pair.<String, KnowledgeObject<?>>of(text == null ? identifier : text, knowledgeObject);
+        } else return Pair.<String, KnowledgeObject<?>>of(text, knowledgeObject);
     }
 }

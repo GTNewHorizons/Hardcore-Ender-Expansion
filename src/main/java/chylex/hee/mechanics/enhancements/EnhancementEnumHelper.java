@@ -25,13 +25,13 @@ public final class EnhancementEnumHelper {
         List<Enum> types = new ArrayList<>();
         if (str.isEmpty()) return types;
 
-        for (String s : str.split(",")) {
+        for (String entryName : str.split(",")) {
             try {
-                types.add(Enum.valueOf(enumClass, s));
+                types.add(Enum.valueOf(enumClass, entryName));
             } catch (IllegalArgumentException e) {
                 Log.error(
                         "Unknown enhancement (" + enumClass
-                                .getSimpleName() + ") entry: " + s + " (saved data: " + str + ")");
+                                .getSimpleName() + ") entry: " + entryName + " (saved data: " + str + ")");
             }
         }
 

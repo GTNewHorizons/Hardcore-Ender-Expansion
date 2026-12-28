@@ -141,15 +141,15 @@ public class BlockSpookyLog extends Block {
         if (world.isRemote || BlockPosM.tmp(x, y, z).getMetadata(world) == 0) return;
 
         if (rand.nextInt(4) == 0 && !isBlockSeen(world, x, y, z)) {
-            int w = rand.nextInt(5); // 0,1 = rotate, 2 = move up or down, 3,4 = move tree
+            int action = rand.nextInt(5); // 0,1 = rotate, 2 = move up or down, 3,4 = move tree
             boolean moved = false;
             BlockPosM pos = new BlockPosM(x, y, z);
 
-            if (w == 0 || w == 1) {
+            if (action == 0 || action == 1) {
                 pos.setMetadata(world, rand.nextInt(4) + 1);
                 world.scheduleBlockUpdate(x, y, z, this, tickRate(world));
                 moved = true;
-            } else if (w == 2) {
+            } else if (action == 2) {
                 int dir = rand.nextInt(2) * 2 - 1;
                 BlockPosM tmpPos = BlockPosM.tmp();
 

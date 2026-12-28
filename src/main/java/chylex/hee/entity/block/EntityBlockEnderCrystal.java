@@ -70,31 +70,31 @@ public class EntityBlockEnderCrystal extends EntityEnderCrystal {
                 }
 
                 for (int a = 0; a < 8; a++) {
-                    float v = 0.15F + (rand.nextFloat() / 8F);
+                    float speed = 0.15F + (rand.nextFloat() / 8F);
                     float tx = 0F, tz = 0F;
 
                     switch (a) {
                         case 0:
                         case 1:
                         case 2:
-                            tx = v;
+                            tx = speed;
                             break;
                         case 5:
                         case 6:
                         case 7:
-                            tx = -v;
+                            tx = -speed;
                             break;
                     }
                     switch (a) {
                         case 0:
                         case 3:
                         case 5:
-                            tz = -v;
+                            tz = -speed;
                             break;
                         case 2:
                         case 4:
                         case 7:
-                            tz = v;
+                            tz = speed;
                             break;
                     }
 

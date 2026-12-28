@@ -43,21 +43,21 @@ public class RenderWeatherLightningBoltPurple extends RenderLightningBolt {
             rand.setSeed(bolt.boltVertex);
 
             for (int k = 0; k < 3; ++k) {
-                int l = 7;
+                int startSegment = 7;
                 int i1 = 0;
 
                 if (k > 0) {
-                    l = 7 - k;
+                    startSegment = 7 - k;
                 }
 
                 if (k > 0) {
-                    i1 = l - 2;
+                    i1 = startSegment - 2;
                 }
 
-                double d5 = xOffsets[l] - d3;
-                double d6 = zOffsets[l] - d4;
+                double d5 = xOffsets[startSegment] - d3;
+                double d6 = zOffsets[startSegment] - d4;
 
-                for (int j1 = l; j1 >= i1; --j1) {
+                for (int j1 = startSegment; j1 >= i1; --j1) {
                     double d7 = d5;
                     double d8 = d6;
 

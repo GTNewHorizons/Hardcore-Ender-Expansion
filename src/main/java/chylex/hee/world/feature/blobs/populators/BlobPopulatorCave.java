@@ -82,11 +82,11 @@ public class BlobPopulatorCave extends BlobPopulator {
 
         for (int amount = fullAmountGen.generate(rand, minFullCaveAmount, maxFullCaveAmount), attempt = 0,
                 generated = 0; attempt < amount * 5 && generated < amount; attempt++) {
-            if (genFullCave(gen, rand, minRad + rand.nextDouble() * (maxRad - minRad))) ++generated;
+            if (generateFullCave(gen, rand, minRad + rand.nextDouble() * (maxRad - minRad))) ++generated;
         }
     }
 
-    private boolean genFullCave(DecoratorFeatureGenerator gen, Random rand, double rad) {
+    private boolean generateFullCave(DecoratorFeatureGenerator gen, Random rand, double rad) {
         int side = rand.nextInt(6);
         float x = 0F, y = 0F, z = 0F;
 
@@ -99,13 +99,13 @@ public class BlobPopulatorCave extends BlobPopulator {
         if (side >= 2) z = rand.nextInt(32) - 16;
         else z = side == 0 ? 15 : -16;
 
-        if (genCave(gen, rand, x, y, z, rad, Vec3.createVectorHelper(-x, -y, -z).normalize(), 0)) {
+        if (generateCave(gen, rand, x, y, z, rad, Vec3.createVectorHelper(-x, -y, -z).normalize(), 0)) {
             --tmpCavesLeft;
             return true;
         } else return false;
     }
 
-    private boolean genCave(DecoratorFeatureGenerator gen, Random rand, double x, double y, double z, double rad,
+    private boolean generateCave(DecoratorFeatureGenerator gen, Random rand, double x, double y, double z, double rad,
             Vec3 dirVec, int recursionLevel) {
         if (tmpCavesLeft < 0 || recursionLevel > maxRecursion) return false;
 
@@ -140,7 +140,7 @@ public class BlobPopulatorCave extends BlobPopulator {
             for (double[] loc : recursionLocs) {
                 Vec3 newVec = dirVec.crossProduct(DragonUtil.getRandomVector(rand)).normalize();
 
-                if (genCave(
+                if (generateCave(
                         gen,
                         rand,
                         loc[0],

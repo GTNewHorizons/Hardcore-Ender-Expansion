@@ -140,11 +140,11 @@ public class KnowledgeFragmentCrafting extends KnowledgeFragment {
             boolean isUnlocked) {
         if (ingredients == null || output == null || !isUnlocked || buttonId != 0) return false;
 
-        KnowledgeObject<?> obj = null;
+        KnowledgeObject<?> knowledgeObject = null;
 
         for (int a = 0, cnt = 0, xx = x, yy = y; a < ingredients.length; a++, xx += 19) {
             if (ingredients[a] != null && checkRect(mouseX, mouseY, xx + 1, yy + 1, 17, 17)) {
-                obj = KnowledgeUtils.tryGetFromItemStack(ingredients[a]);
+                knowledgeObject = KnowledgeUtils.tryGetFromItemStack(ingredients[a]);
                 break;
             }
 
@@ -155,12 +155,12 @@ public class KnowledgeFragmentCrafting extends KnowledgeFragment {
             }
         }
 
-        if (obj == null && checkRect(mouseX, mouseY, x + 95, y + 20, 17, 17)) {
-            obj = KnowledgeUtils.tryGetFromItemStack(output);
+        if (knowledgeObject == null && checkRect(mouseX, mouseY, x + 95, y + 20, 17, 17)) {
+            knowledgeObject = KnowledgeUtils.tryGetFromItemStack(output);
         }
 
-        if (obj != null) {
-            gui.showObject(obj);
+        if (knowledgeObject != null) {
+            gui.showObject(knowledgeObject);
             gui.moveToCurrentObject(true);
             return true;
         } else return false;

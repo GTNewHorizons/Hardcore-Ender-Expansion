@@ -93,7 +93,7 @@ public class RenderMobLouse extends RenderLiving {
 
             if (attributes.isEmpty() && abilities.isEmpty()) return -1;
 
-            ResourceLocation res;
+            ResourceLocation runeTexture;
             RuneColor color = RuneColor.RED;
 
             if (abilities.isEmpty()) {
@@ -114,10 +114,10 @@ public class RenderMobLouse extends RenderLiving {
             for (EnumLouseAttribute attribute : attributes) rand.nextInt(1 + attribute.ordinal());
             for (EnumLouseAbility ability : abilities) rand.nextInt(1 + ability.ordinal());
 
-            if (pass == 1) res = texLouseRuneBottom[rand.nextInt(texLouseRuneBottom.length)];
-            else res = texLouseRuneTop[rand.nextInt(texLouseRuneTop.length)];
+            if (pass == 1) runeTexture = texLouseRuneBottom[rand.nextInt(texLouseRuneBottom.length)];
+            else runeTexture = texLouseRuneTop[rand.nextInt(texLouseRuneTop.length)];
 
-            bindTexture(res);
+            bindTexture(runeTexture);
             GL11.glMatrixMode(GL11.GL_TEXTURE);
             GL11.glLoadIdentity();
             setRenderPassModel(mainModel);

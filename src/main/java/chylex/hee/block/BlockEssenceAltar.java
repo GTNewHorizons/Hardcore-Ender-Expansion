@@ -108,16 +108,16 @@ public class BlockEssenceAltar extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
-        String s = getTextureName() + "_";
+        String texturePrefix = getTextureName() + "_";
 
         iconTop = new IIcon[EssenceType.VALUES.length];
         iconSide = new IIcon[iconTop.length];
         iconBottom = new IIcon[iconTop.length];
 
         for (int a = 0; a < iconTop.length; a++) {
-            iconTop[a] = iconRegister.registerIcon(s + a + "_top");
-            iconSide[a] = iconRegister.registerIcon(s + a + "_side");
-            iconBottom[a] = iconRegister.registerIcon(s + a + "_bottom");
+            iconTop[a] = iconRegister.registerIcon(texturePrefix + a + "_top");
+            iconSide[a] = iconRegister.registerIcon(texturePrefix + a + "_side");
+            iconBottom[a] = iconRegister.registerIcon(texturePrefix + a + "_bottom");
         }
     }
 }
