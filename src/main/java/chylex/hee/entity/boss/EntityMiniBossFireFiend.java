@@ -1,7 +1,6 @@
 package chylex.hee.entity.boss;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import javax.annotation.Nonnull;
@@ -276,10 +275,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
         List<EntityPlayer> allNearby = worldObj
                 .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(164D, 164D, 164D));
 
-        for (Iterator<EntityPlayer> iter = allNearby.iterator(); iter.hasNext();) {
-            EntityPlayer player = iter.next();
-            if (player.getDistanceToEntity(this) > 164D || player.isDead) iter.remove();
-        }
+        allNearby.removeIf(player -> player.getDistanceToEntity(this) > 164D || player.isDead);
 
         return allNearby;
     }

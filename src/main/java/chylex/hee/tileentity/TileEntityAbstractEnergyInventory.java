@@ -2,7 +2,6 @@ package chylex.hee.tileentity;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -115,9 +114,8 @@ public abstract class TileEntityAbstractEnergyInventory extends TileEntityAbstra
                 if (!clusters.isEmpty()) {
                     Collections.shuffle(clusters, worldObj.rand);
 
-                    for (Iterator<TileEntityEnergyCluster> iter = clusters.iterator(); iter.hasNext();) {
-                        if ((drain = iter.next().drainEnergy(drain, this)) < EnergyChunkData.minSignificantEnergy)
-                            break;
+                    for (TileEntityEnergyCluster cluster : clusters) {
+                        if ((drain = cluster.drainEnergy(drain, this)) < EnergyChunkData.minSignificantEnergy) break;
                     }
                 }
             }

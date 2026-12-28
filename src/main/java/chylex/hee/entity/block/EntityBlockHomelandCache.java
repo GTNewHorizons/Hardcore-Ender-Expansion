@@ -1,6 +1,5 @@
 package chylex.hee.entity.block;
 
-import java.util.Iterator;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
@@ -145,9 +144,7 @@ public class EntityBlockHomelandCache extends Entity {
                                 EntityMobHomelandEnderman.class,
                                 enderman.boundingBox.expand(96D, 128D, 96D));
 
-                        for (Iterator<EntityMobHomelandEnderman> iter = list.iterator(); iter.hasNext();) {
-                            if (iter.next().getHomelandRole() != HomelandRole.GUARD) iter.remove();
-                        }
+                        list.removeIf(endermanGuard -> endermanGuard.getHomelandRole() != HomelandRole.GUARD);
 
                         for (int a = 2 + rand.nextInt(2); a > 0 && !list.isEmpty(); a--) {
                             EntityMobHomelandEnderman guard = list.remove(rand.nextInt(list.size()));

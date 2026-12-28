@@ -257,11 +257,10 @@ public class DragonEssenceHandler extends AltarActionHandler {
                 for (int attempt = 0; attempt < 3; attempt++) {
                     final WeightedList<ObjectWeightPair<Enchantment>> list = new WeightedList<>();
 
-                    final ObjectWeightPair<?>[] eligibleEnchants = IntStream.range(0, enchants.tagCount())
+                    IntStream.range(0, enchants.tagCount())
                             .mapToObj(i -> Enchantment.enchantmentsList[enchants.getCompoundTagAt(i).getShort("id")])
                             .filter(Objects::nonNull).map(e -> ObjectWeightPair.of(e, e.getWeight()))
-                            .toArray(ObjectWeightPair<?>[]::new);
-                    list.addAll((ObjectWeightPair<Enchantment>[]) eligibleEnchants);
+                            .forEachOrdered(list::add);
 
                     if (list.isEmpty()) continue; // the enchantments are no longer in the game
 

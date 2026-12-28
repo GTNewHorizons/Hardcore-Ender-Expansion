@@ -1,6 +1,5 @@
 package chylex.hee.entity.mob;
 
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -319,8 +318,7 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
             else if (!attributes.isEmpty()) {
                 int n = rand.nextInt(attributes.size());
 
-                for (Iterator<EnumLouseAttribute> iter = attributes.iterator(); iter.hasNext();) {
-                    EnumLouseAttribute attribute = iter.next();
+                for (EnumLouseAttribute attribute : attributes) {
 
                     if (--n < 0) {
                         entityDropItem(new ItemStack(ItemList.rune, 1, attribute.ordinal()), 0F);

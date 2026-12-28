@@ -43,7 +43,7 @@ public class CharmRecipe {
     public boolean checkRunes(RuneType[] runes) {
         if (runes.length != runeAmount) return false;
 
-        List<RuneType> runeList = new ArrayList<>();
+        List<RuneType> runeList = new ArrayList<>(runes.length);
         for (RuneType rune : runes) runeList.add(rune);
 
         for (TObjectByteIterator<RuneType> iter = this.runes.iterator(); iter.hasNext();) {
@@ -59,7 +59,10 @@ public class CharmRecipe {
 
     public Map<RuneType, Byte> getRunes() {
         Map<RuneType, Byte> runes = new HashMap<>();
-        for (RuneType type : this.runes.keySet()) runes.put(type, this.runes.get(type));
+        this.runes.forEachEntry((type, amount) -> {
+            runes.put(type, amount);
+            return true;
+        });
         return runes;
     }
 }
