@@ -17,6 +17,7 @@ public class SlotBrewingStandIngredient extends Slot {
     public boolean isItemValid(ItemStack is) {
         if (is == null) return false;
         Item item = is.getItem();
+        if (item == null) return false;
         return PotionTypes.getItemIndexes(is).length > 0 || item.isPotionIngredient(is)
                 || PotionTypes.isSpecialIngredient(item);
     }

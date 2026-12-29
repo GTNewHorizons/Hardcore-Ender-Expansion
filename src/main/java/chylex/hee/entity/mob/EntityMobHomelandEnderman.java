@@ -758,8 +758,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
             } else {
                 attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
 
-                if (currentTask == EndermanTask.NONE && entityToAttack == null
-                        && ++randomTpTimer > 70 + rand.nextInt(50)) {
+                if (currentTask == EndermanTask.NONE && ++randomTpTimer > 70 + rand.nextInt(50)) {
                     if (rand.nextInt(19) == 0) {
                         for (int attempt = 0; attempt < MAX_IDLE_TELEPORT_ATTEMPTS; attempt++) {
                             if (teleportRandomly(10D)) break;

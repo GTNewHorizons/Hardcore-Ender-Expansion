@@ -220,6 +220,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
         List<Enum> enhancements = altar.getEnhancements();
 
         ItemStack is = item.getEntityItem();
+        if (is == null || is.getItem() == null) return;
 
         /*
          * REPAIRING

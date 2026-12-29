@@ -24,7 +24,9 @@ public class GuiItemRenderHelper {
     private static final RenderBlocks renderBlocks = new RenderBlocks();
 
     public static void renderItemIntoGUI(TextureManager textureManager, ItemStack is, int x, int y) {
+        if (is == null) return;
         Item item = is.getItem();
+        if (item == null) return;
         int damage = is.getItemDamage();
         Object object = is.getIconIndex();
         Block block = item instanceof ItemBlock ? Block.getBlockFromItem(item) : null;

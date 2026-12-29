@@ -37,7 +37,9 @@ public final class Log {
                 Properties properties = new Properties();
                 properties.setProperty("eula", "true");
                 properties.store(fos, "Screw your EULA, I don't want that stuff in my workspace.");
-            } catch (Exception e) {}
+            } catch (Exception e) {
+                logger.warn("Unable to write development EULA file.", e);
+            }
         }
     }
 

@@ -189,8 +189,7 @@ public class ContainerEndPowderEnhancements extends Container {
 
         if (enhancements == null) return;
 
-        PlayerCompendiumData compendiumData = mainIS != null ? HardcoreEnderExpansion.proxy.getClientCompendiumData()
-                : null;
+        PlayerCompendiumData compendiumData = HardcoreEnderExpansion.proxy.getClientCompendiumData();
 
         for (int a = 0; a < enhancements.size(); a++) {
             IEnhancementEnum enhancement = enhancements.get(a);
