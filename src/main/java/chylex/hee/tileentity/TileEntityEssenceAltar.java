@@ -223,8 +223,6 @@ public class TileEntityEssenceAltar extends TileEntityAbstractSynchronized imple
             }
         }
 
-        if (is == null) return;
-
         int giveAmount = player.capabilities.isCreativeMode ? (player.isSneaking() ? 1 : 32)
                 : Math.min(is.stackSize, player.isSneaking() ? 1 : 32);
 

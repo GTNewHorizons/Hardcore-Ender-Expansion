@@ -98,8 +98,6 @@ public class PacketPipeline {
                             }
                         }
                     }
-                } catch (IOException e) {
-                    throw e;
                 }
             }
 

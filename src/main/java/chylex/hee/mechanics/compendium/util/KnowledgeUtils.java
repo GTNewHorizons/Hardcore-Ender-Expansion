@@ -38,7 +38,9 @@ public final class KnowledgeUtils {
 
         try {
             uniqueId = GameRegistry.findUniqueIdentifierFor(is.getItem());
-        } catch (Exception e) {} // protection against idiots who can't register their shit properly
+        } catch (Exception ignored) {
+            return null;
+        }
 
         if (uniqueId != null && uniqueId.modId.equalsIgnoreCase("hardcoreenderexpansion")) {
             if (is.getItem() == ItemList.spawn_eggs) {

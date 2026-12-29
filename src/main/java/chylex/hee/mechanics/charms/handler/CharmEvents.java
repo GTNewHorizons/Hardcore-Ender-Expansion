@@ -503,7 +503,9 @@ public final class CharmEvents {
                                                                                                  // Thaumcraft bullshit
 
         // SECOND_DURABILITY
-        if (e.original.isItemStackDamageable() && e.original.getItem().isRepairable()) {
+        if (e.original != null && e.original.getItem() != null
+                && e.original.isItemStackDamageable()
+                && e.original.getItem().isRepairable()) {
             float[] repair = getProp(e.entityPlayer, "recdurabilitychance");
 
             if (repair.length > 0) {

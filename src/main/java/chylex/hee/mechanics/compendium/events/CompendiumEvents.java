@@ -111,7 +111,7 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
             }
         }
 
-        if (distBlock < distEntity && mopBlock != null) {
+        if (distBlock < distEntity) {
             BlockPosM tmpPos = BlockPosM.tmp(mopBlock.blockX, mopBlock.blockY, mopBlock.blockZ);
             BlockMetaWrapper wrapper = new BlockMetaWrapper(
                     tmpPos.getBlock(player.worldObj),

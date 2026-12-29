@@ -162,7 +162,9 @@ class UpdateThread extends Thread {
                 for (String line : message.toString().split("\n"))
                     HardcoreEnderExpansion.notifications.report(line, true);
             }
-        } catch (UnknownHostException e) {} catch (Exception e) {
+        } catch (UnknownHostException ignored) {
+            Log.debug("Update server unavailable.");
+        } catch (Exception e) {
             Log.throwable(e, "Error detecting updates!");
         }
     }

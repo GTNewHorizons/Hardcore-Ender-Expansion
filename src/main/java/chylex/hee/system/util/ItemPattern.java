@@ -48,7 +48,7 @@ public class ItemPattern {
     public boolean matches(ItemStack is) {
         if (!(isNameWildcard && prefix.isEmpty())) {
             UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(is.getItem());
-            if (!(prefix.equals(id.modId) && (isNameWildcard || name.equals(id.name)))) return false;
+            if (id == null || !(prefix.equals(id.modId) && (isNameWildcard || name.equals(id.name)))) return false;
         }
 
         if (!(damageValues.length == 0 || ArrayUtils.contains(damageValues, (short) is.getItemDamage()))) return false;

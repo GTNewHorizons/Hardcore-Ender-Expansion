@@ -241,8 +241,6 @@ public class ItemSpawnEggs extends ItemMonsterPlacer {
                 return null;
             }
 
-            if (e == null) return null;
-
             e.setLocationAndAngles(x, y, z, MathHelper.wrapAngleTo180_float(itemRand.nextFloat() * 360F), 0F);
             e.rotationYawHead = e.rotationYaw;
             e.renderYawOffset = e.rotationYaw;

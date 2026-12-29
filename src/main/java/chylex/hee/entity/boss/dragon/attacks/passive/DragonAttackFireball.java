@@ -17,7 +17,7 @@ public class DragonAttackFireball extends DragonPassiveAttackBase {
     @Override
     public void update() {
         if (dragon.target == null) timer = 8;
-        else if (dragon.target != null && ++timer
+        else if (++timer
                 >= (24 - dragon.worldObj.difficultySetting.getDifficultyId() * 4) + (dragon.angryStatus ? 5 : 20)
                         - (ModCommonProxy.opMobs ? 5 : 0)
                         - ((100 - dragon.attacks.getHealthPercentage()) >> 4)) {

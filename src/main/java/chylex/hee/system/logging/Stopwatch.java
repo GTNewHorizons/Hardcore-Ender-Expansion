@@ -142,7 +142,10 @@ public final class Stopwatch {
                     Stopwatch.timeAverage("Stopwatch - test average", 10);
                     Thread.sleep(10L * a);
                     Stopwatch.finish("Stopwatch - test average");
-                } catch (InterruptedException e) {}
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
             }
         }
     };

@@ -168,7 +168,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
                         itemDecisionTimer = 0;
                     }
                 }
-            } else if (target != null) {
+            } else {
                 if (--attentionLossTimer < -124 || target.isDead) target = null; // is target dead
                 else if (!hasIS && getDistanceToEntity(target) < STEAL_DISTANCE) { // steal from target
                     for (int attempt = 0, slot; attempt < MAX_STEAL_ATTEMPTS; attempt++) {
