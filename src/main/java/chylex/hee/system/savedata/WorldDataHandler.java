@@ -34,7 +34,7 @@ public final class WorldDataHandler {
 
         if (savefile == null) {
             try {
-                instance.cache.put(cls, savefile = cls.newInstance());
+                instance.cache.put(cls, savefile = cls.getDeclaredConstructor().newInstance());
 
                 File file = new File(instance.worldSaveDir, savefile.filename);
 
@@ -49,7 +49,7 @@ public final class WorldDataHandler {
                         Log.throwable(ioe, "Error reading NBT file - $0", cls.getName());
                     }
                 } else savefile.loadFromNBT(new NBTTagCompound());
-            } catch (InstantiationException | IllegalAccessException e) {
+            } catch (ReflectiveOperationException e) {
                 throw new RuntimeException("Could not construct a new instance of WorldSavefile - " + cls.getName(), e);
             }
         }

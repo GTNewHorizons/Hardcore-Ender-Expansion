@@ -20,35 +20,22 @@ import chylex.hee.system.J8;
  */
 public final class RecipeUnifier {
 
-    private static final Function<Object, ItemStack> mapToItemStack = new Function<Object, ItemStack>() {
-
-        @Override
-        public ItemStack apply(Object recipeInput) {
-            if (recipeInput instanceof ItemStack) return (ItemStack) recipeInput;
-            if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
-                return (ItemStack) ((ArrayList<?>) recipeInput).get(0);
-            return null;
-        }
+    private static final Function<Object, ItemStack> mapToItemStack = recipeInput -> {
+        if (recipeInput instanceof ItemStack) return (ItemStack) recipeInput;
+        if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
+            return (ItemStack) ((ArrayList<?>) recipeInput).get(0);
+        return null;
     };
 
-    private static final Function<Object, ItemStack[]> mapToOreStack = new Function<Object, ItemStack[]>() {
-
-        @Override
-        public ItemStack[] apply(Object recipeInput) {
-            if (recipeInput instanceof ItemStack) return new ItemStack[] { (ItemStack) recipeInput };
-            if (recipeInput instanceof ArrayList<?>)
-                return ((ArrayList<?>) recipeInput).toArray(new ItemStack[((ArrayList<?>) recipeInput).size()]);
-            return new ItemStack[0];
-        }
+    private static final Function<Object, ItemStack[]> mapToOreStack = recipeInput -> {
+        if (recipeInput instanceof ItemStack) return new ItemStack[] { (ItemStack) recipeInput };
+        if (recipeInput instanceof ArrayList<?>)
+            return ((ArrayList<?>) recipeInput).toArray(new ItemStack[((ArrayList<?>) recipeInput).size()]);
+        return new ItemStack[0];
     };
 
-    private static final Function<ItemStack, ItemStack[]> mapItemStackToArray = new Function<ItemStack, ItemStack[]>() {
-
-        @Override
-        public ItemStack[] apply(ItemStack is) {
-            return is == null ? new ItemStack[0] : new ItemStack[] { is };
-        }
-    };
+    private static final Function<ItemStack, ItemStack[]> mapItemStackToArray = is -> is == null ? new ItemStack[0]
+            : new ItemStack[] { is };
 
     private boolean align, pad;
 

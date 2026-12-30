@@ -6,7 +6,6 @@ import java.util.Random;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
@@ -44,7 +43,6 @@ import chylex.hee.world.feature.blobs.populators.BlobPopulatorSpikes;
 import chylex.hee.world.feature.blobs.populators.BlobPopulatorTransportBeacon;
 import chylex.hee.world.feature.util.DecoratorFeatureGenerator;
 import chylex.hee.world.feature.util.DecoratorFeatureGenerator.IDecoratorGenPass;
-import chylex.hee.world.loot.IItemPostProcessor;
 import chylex.hee.world.loot.LootItemStack;
 import chylex.hee.world.loot.WeightedLootList;
 import chylex.hee.world.util.IRandomAmount;
@@ -187,22 +185,14 @@ public class WorldGenBlob extends WorldGenerator {
                                                                                 .setWeight(5),
                                                                         new LootItemStack(Items.ender_eye)
                                                                                 .setWeight(4) }).addItemPostProcessor(
-                                                                                        new IItemPostProcessor() {
-
-                                                                                            @Override
-                                                                                            public ItemStack processItem(
-                                                                                                    ItemStack is,
-                                                                                                    Random rand) {
-                                                                                                return is.getItem()
-                                                                                                        == ItemList.knowledge_note
-                                                                                                                ? ItemKnowledgeNote
-                                                                                                                        .setRandomNote(
-                                                                                                                                is,
-                                                                                                                                rand,
-                                                                                                                                3)
-                                                                                                                : is;
-                                                                                            }
-                                                                                        }),
+                                                                                        (is, rand) -> is.getItem()
+                                                                                                == ItemList.knowledge_note
+                                                                                                        ? ItemKnowledgeNote
+                                                                                                                .setRandomNote(
+                                                                                                                        is,
+                                                                                                                        rand,
+                                                                                                                        3)
+                                                                                                        : is),
                                                         IRandomAmount.preferSmaller,
                                                         3,
                                                         10).onlyInside(),

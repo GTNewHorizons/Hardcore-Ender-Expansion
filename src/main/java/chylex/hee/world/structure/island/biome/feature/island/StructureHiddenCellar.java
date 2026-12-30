@@ -7,7 +7,6 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 
@@ -23,7 +22,6 @@ import chylex.hee.system.util.BlockPosM;
 import chylex.hee.system.util.CollectionUtil;
 import chylex.hee.system.util.DragonUtil;
 import chylex.hee.system.util.MathUtil;
-import chylex.hee.world.loot.IItemPostProcessor;
 import chylex.hee.world.loot.LootItemStack;
 import chylex.hee.world.loot.WeightedLootList;
 import chylex.hee.world.structure.island.biome.feature.AbstractIslandStructure;
@@ -59,16 +57,10 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
                     new LootItemStack(Blocks.dirt).setAmount(1, 4).setWeight(4),
                     new LootItemStack(Blocks.sand).setAmount(1, 4).setWeight(4),
                     new LootItemStack(Blocks.gravel).setAmount(1, 4).setWeight(4),
-                    new LootItemStack(Blocks.clay).setAmount(1, 4).setWeight(4) })
-                            .addItemPostProcessor(new IItemPostProcessor() {
-
-                                @Override
-                                public ItemStack processItem(ItemStack is, Random rand) {
-                                    if (is.getItem() == ItemList.knowledge_note)
-                                        ItemKnowledgeNote.setRandomNote(is, rand, 4);
-                                    return is;
-                                }
-                            });
+                    new LootItemStack(Blocks.clay).setAmount(1, 4).setWeight(4) }).addItemPostProcessor((is, rand) -> {
+                        if (is.getItem() == ItemList.knowledge_note) ItemKnowledgeNote.setRandomNote(is, rand, 4);
+                        return is;
+                    });
 
     public static final WeightedLootList[] normalChestVariation = new WeightedLootList[] {
             normalChest.copy().addAll(
@@ -84,29 +76,22 @@ public class StructureHiddenCellar extends AbstractIslandStructure implements IT
                     new LootItemStack(Items.diamond).setAmount(2, 5).setWeight(10),
                     new LootItemStack(ItemList.knowledge_note).setWeight(7),
                     new LootItemStack(Items.ender_pearl).setAmount(3, 9).setWeight(5),
-                    new LootItemStack(ItemList.temple_caller).setWeight(5) })
-                            .addItemPostProcessor(new IItemPostProcessor() {
+                    new LootItemStack(ItemList.temple_caller).setWeight(5) }).addItemPostProcessor((is, rand) -> {
+                        if (is.getItem() == ItemList.knowledge_note) ItemKnowledgeNote.setRandomNote(is, rand, 6);
+                        else if (is.getItem() == ItemList.enhanced_ender_pearl) {
+                            List<EnderPearlEnhancements> availableTypes = CollectionUtil
+                                    .newList(EnderPearlEnhancements.values());
 
-                                @Override
-                                public ItemStack processItem(ItemStack is, Random rand) {
-                                    if (is.getItem() == ItemList.knowledge_note)
-                                        ItemKnowledgeNote.setRandomNote(is, rand, 6);
-                                    else if (is.getItem() == ItemList.enhanced_ender_pearl) {
-                                        List<EnderPearlEnhancements> availableTypes = CollectionUtil
-                                                .newList(EnderPearlEnhancements.values());
+                            for (int a = 0; a
+                                    < 1 + Math.abs(Math.round(rand.nextDouble() * rand.nextGaussian() * 3.2D)); a++) {
+                                is = EnhancementHandler
+                                        .addEnhancement(is, availableTypes.remove(rand.nextInt(availableTypes.size())));
+                                if (availableTypes.isEmpty()) break;
+                            }
+                        }
 
-                                        for (int a = 0; a < 1 + Math
-                                                .abs(Math.round(rand.nextDouble() * rand.nextGaussian() * 3.2D)); a++) {
-                                            is = EnhancementHandler.addEnhancement(
-                                                    is,
-                                                    availableTypes.remove(rand.nextInt(availableTypes.size())));
-                                            if (availableTypes.isEmpty()) break;
-                                        }
-                                    }
-
-                                    return is;
-                                }
-                            });
+                        return is;
+                    });
 
     public static final WeightedLootList[] rareChestVariation = new WeightedLootList[] {
             rareChest.copy().addAll(new LootItemStack[] {

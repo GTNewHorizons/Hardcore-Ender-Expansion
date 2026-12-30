@@ -31,52 +31,35 @@ public enum Facing {
     }
 
     public Facing getRotatedLeft() {
-        switch (this) {
-            case NORTH_NEGZ:
-                return EAST_POSX;
-            case EAST_POSX:
-                return SOUTH_POSZ;
-            case SOUTH_POSZ:
-                return WEST_NEGX;
-            case WEST_NEGX:
-                return NORTH_NEGZ;
-            default:
-                return this;
-        }
+        return switch (this) {
+            case NORTH_NEGZ -> EAST_POSX;
+            case EAST_POSX -> SOUTH_POSZ;
+            case SOUTH_POSZ -> WEST_NEGX;
+            case WEST_NEGX -> NORTH_NEGZ;
+            default -> this;
+        };
     }
 
     public Facing getRotatedRight() {
-        switch (this) {
-            case NORTH_NEGZ:
-                return WEST_NEGX;
-            case WEST_NEGX:
-                return SOUTH_POSZ;
-            case SOUTH_POSZ:
-                return EAST_POSX;
-            case EAST_POSX:
-                return NORTH_NEGZ;
-            default:
-                return this;
-        }
+        return switch (this) {
+            case NORTH_NEGZ -> WEST_NEGX;
+            case WEST_NEGX -> SOUTH_POSZ;
+            case SOUTH_POSZ -> EAST_POSX;
+            case EAST_POSX -> NORTH_NEGZ;
+            default -> this;
+        };
     }
 
     public Facing getReversed() {
-        switch (this) {
-            case DOWN:
-                return UP;
-            case UP:
-                return DOWN;
-            case NORTH_NEGZ:
-                return SOUTH_POSZ;
-            case SOUTH_POSZ:
-                return NORTH_NEGZ;
-            case WEST_NEGX:
-                return EAST_POSX;
-            case EAST_POSX:
-                return WEST_NEGX;
-            default:
-                return this;
-        }
+        return switch (this) {
+            case DOWN -> UP;
+            case UP -> DOWN;
+            case NORTH_NEGZ -> SOUTH_POSZ;
+            case SOUTH_POSZ -> NORTH_NEGZ;
+            case WEST_NEGX -> EAST_POSX;
+            case EAST_POSX -> WEST_NEGX;
+            default -> this;
+        };
     }
 
     public static Facing from4Directional(int index) {

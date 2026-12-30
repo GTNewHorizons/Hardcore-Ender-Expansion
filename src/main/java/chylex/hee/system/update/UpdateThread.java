@@ -4,7 +4,6 @@ import java.net.URL;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map.Entry;
 
@@ -68,7 +67,7 @@ class UpdateThread extends Thread {
                 } else versionList.add(new VersionEntry(entry.getKey(), entry.getValue().getAsJsonObject()));
             }
 
-            Collections.sort(versionList);
+            versionList.sort(null);
 
             for (VersionEntry version : versionList) {
                 Log.debug("Reading update data: $0", version.versionIdentifier);

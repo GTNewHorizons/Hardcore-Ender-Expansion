@@ -21,16 +21,12 @@ public enum EndMusicType {
     }
 
     public MusicType toMusicType() {
-        switch (this) {
-            case EXPLORATION:
-                return CustomMusicTicker.HEE_END;
-            case DRAGON_CALM:
-                return CustomMusicTicker.HEE_END_DRAGON_CALM;
-            case DRAGON_ANGRY:
-                return CustomMusicTicker.HEE_END_DRAGON_ANGRY;
-            default:
-                return null;
-        }
+        return switch (this) {
+            case EXPLORATION -> CustomMusicTicker.HEE_END;
+            case DRAGON_CALM -> CustomMusicTicker.HEE_END_DRAGON_CALM;
+            case DRAGON_ANGRY -> CustomMusicTicker.HEE_END_DRAGON_ANGRY;
+            default -> null;
+        };
     }
 
     private static EndMusicType cachedType = null;

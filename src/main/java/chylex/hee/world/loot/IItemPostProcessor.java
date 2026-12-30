@@ -6,13 +6,7 @@ import net.minecraft.item.ItemStack;
 
 public interface IItemPostProcessor {
 
-    public static final IItemPostProcessor genericPostProcessor = new IItemPostProcessor() {
-
-        @Override
-        public ItemStack processItem(ItemStack is, Random rand) {
-            return is;
-        }
-    };
+    public static final IItemPostProcessor genericPostProcessor = (is, rand) -> is;
 
     public ItemStack processItem(ItemStack is, Random rand);
 }

@@ -105,32 +105,19 @@ public class BlockCrossedDecoration extends BlockFlower implements IShearable, I
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
-        switch (is.getItemDamage()) {
-            case dataThornBush:
-                return "tile.crossedDecoration.thornyBush";
-            case dataInfestedFern:
-                return "tile.crossedDecoration.infestedFern";
-            case dataInfestedGrass:
-                return "tile.crossedDecoration.infestedBush";
-            case dataInfestedTallgrass:
-                return "tile.crossedDecoration.infestedGrass";
-            case dataLilyFire:
-                return "tile.crossedDecoration.lilyfire";
-            case dataVioletMossTall:
-                return "tile.crossedDecoration.violetMoss.tall";
-            case dataVioletMossModerate:
-                return "tile.crossedDecoration.violetMoss.moderate";
-            case dataVioletMossShort:
-                return "tile.crossedDecoration.violetMoss.short";
-            case dataFlameweed1:
-            case dataFlameweed2:
-            case dataFlameweed3:
-                return "tile.crossedDecoration.flameweed";
-            case dataShadowOrchid:
-                return "tile.crossedDecoration.shadowOrchid";
-            default:
-                return "";
-        }
+        return switch (is.getItemDamage()) {
+            case dataThornBush -> "tile.crossedDecoration.thornyBush";
+            case dataInfestedFern -> "tile.crossedDecoration.infestedFern";
+            case dataInfestedGrass -> "tile.crossedDecoration.infestedBush";
+            case dataInfestedTallgrass -> "tile.crossedDecoration.infestedGrass";
+            case dataLilyFire -> "tile.crossedDecoration.lilyfire";
+            case dataVioletMossTall -> "tile.crossedDecoration.violetMoss.tall";
+            case dataVioletMossModerate -> "tile.crossedDecoration.violetMoss.moderate";
+            case dataVioletMossShort -> "tile.crossedDecoration.violetMoss.short";
+            case dataFlameweed1, dataFlameweed2, dataFlameweed3 -> "tile.crossedDecoration.flameweed";
+            case dataShadowOrchid -> "tile.crossedDecoration.shadowOrchid";
+            default -> "";
+        };
     }
 
     @Override

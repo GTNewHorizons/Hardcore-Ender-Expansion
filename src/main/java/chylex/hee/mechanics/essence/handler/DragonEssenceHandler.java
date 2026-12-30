@@ -113,9 +113,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
 
                             blocks[range + xx - altar.xCoord][range + zz - altar.zCoord] = block;
 
-                            if (blockCounts.containsKey(block))
-                                blockCounts.put(block, (byte) (blockCounts.get(block) + 1));
-                            else blockCounts.put(block, (byte) 1);
+                            blockCounts.merge(block, (byte) 1, (count, increment) -> (byte) (count + increment));
                         }
                     }
                 }

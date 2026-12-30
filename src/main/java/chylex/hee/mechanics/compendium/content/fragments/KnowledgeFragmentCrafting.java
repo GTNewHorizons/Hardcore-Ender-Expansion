@@ -1,6 +1,7 @@
 package chylex.hee.mechanics.compendium.content.fragments;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 import javax.annotation.Nullable;
 
@@ -12,7 +13,6 @@ import net.minecraft.item.crafting.IRecipe;
 import org.lwjgl.opengl.GL11;
 
 import com.google.common.base.Joiner;
-import com.google.common.base.Predicate;
 
 import chylex.hee.gui.GuiEnderCompendium;
 import chylex.hee.gui.helpers.GuiItemRenderHelper;
@@ -21,7 +21,6 @@ import chylex.hee.item.ItemSpecialEffects;
 import chylex.hee.mechanics.compendium.content.KnowledgeFragment;
 import chylex.hee.mechanics.compendium.content.KnowledgeObject;
 import chylex.hee.mechanics.compendium.util.KnowledgeUtils;
-import chylex.hee.system.J8;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.util.RecipeUnifier;
 import chylex.hee.system.util.RecipeUnifier.Recipe;
@@ -47,15 +46,10 @@ public class KnowledgeFragmentCrafting extends KnowledgeFragment {
 
                 if (matchIngredients == null) return unified;
                 else if (matchIngredients.length == ingredients.length
-                        && J8.allMatch(ingredients.length, new Predicate<Integer>() {
-
-                            @Override
-                            public boolean apply(Integer index) {
-                                return ingredients[index].getItem() == matchIngredients[index].getItem()
+                        && IntStream.range(0, ingredients.length).allMatch(
+                                index -> ingredients[index].getItem() == matchIngredients[index].getItem()
                                         && ingredients[index].getItemDamage()
-                                                == matchIngredients[index].getItemDamage();
-                            }
-                        }))
+                                                == matchIngredients[index].getItemDamage()))
                     return unified;
             }
         }
@@ -112,20 +106,16 @@ public class KnowledgeFragmentCrafting extends KnowledgeFragment {
             return;
         } else if (ItemStack.areItemStacksEqual(recipe.getOutput(), output) && ingredients != null
                 && ingredients.length == recipe.getIngredientArray().length
-                && J8.allMatch(ingredients.length, new Predicate<Integer>() {
-
-                    @Override
-                    public boolean apply(Integer index) {
-                        return ItemStack.areItemStacksEqual(ingredients[index], recipe.getIngredientArray()[index]);
-                    }
-                })) {
-                    status = Status.FINE;
-                    return;
-                } else {
-                    this.ingredients = recipe.getIngredientArray();
-                    this.output = recipe.getOutput();
-                    this.status = Status.CHANGED;
-                }
+                && IntStream.range(0, ingredients.length).allMatch(
+                        index -> ItemStack
+                                .areItemStacksEqual(ingredients[index], recipe.getIngredientArray()[index]))) {
+                                    status = Status.FINE;
+                                    return;
+                                } else {
+                                    this.ingredients = recipe.getIngredientArray();
+                                    this.output = recipe.getOutput();
+                                    this.status = Status.CHANGED;
+                                }
     }
 
     @Override

@@ -45,9 +45,7 @@ public class DragonAchievementManager {
     }
 
     private AchievementData getData(UUID id) {
-        AchievementData data = playerData.get(id);
-        if (data == null) playerData.put(id, data = new AchievementData());
-        return data;
+        return playerData.computeIfAbsent(id, key -> new AchievementData());
     }
 
     public void onPlayerDied(EntityPlayer player) {
