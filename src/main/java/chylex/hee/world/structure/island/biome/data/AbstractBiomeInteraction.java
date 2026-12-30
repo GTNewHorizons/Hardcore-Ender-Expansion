@@ -77,10 +77,10 @@ public abstract class AbstractBiomeInteraction {
 
         public AbstractBiomeInteraction create() {
             try {
-                AbstractBiomeInteraction interaction = interactionClass.newInstance();
+                AbstractBiomeInteraction interaction = interactionClass.getDeclaredConstructor().newInstance();
                 interaction.identifier = identifier;
                 return interaction;
-            } catch (InstantiationException | IllegalAccessException e) {
+            } catch (ReflectiveOperationException e) {
                 Log.throwable(e, "Could not create Biome Island Interaction ($0).", interactionClass.getSimpleName());
                 return null;
             }

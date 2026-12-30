@@ -25,13 +25,7 @@ public class PlayerTransportBeacons implements IExtendedEntityProperties {
     public static void register() {
         PlayerDataHandler.registerProperty(
                 PLAYER_PROPERTY_IDENTIFIER,
-                new IExtendedPropertyInitializer<PlayerTransportBeacons>() {
-
-                    @Override
-                    public PlayerTransportBeacons createNew(Entity entity) {
-                        return new PlayerTransportBeacons();
-                    }
-                });
+                (IExtendedPropertyInitializer<PlayerTransportBeacons>) entity -> new PlayerTransportBeacons());
     }
 
     public static PlayerTransportBeacons getInstance(EntityPlayer player) {

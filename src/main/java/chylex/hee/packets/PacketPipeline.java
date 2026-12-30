@@ -101,7 +101,7 @@ public class PacketPipeline {
                 }
             }
 
-            Collections.sort(classes);
+            classes.sort(null);
 
             for (String cls : classes) registerPacket(++id, (Class<? extends AbstractPacket>) Class.forName(cls));
         } catch (NoSuchFieldException | IllegalArgumentException | IllegalAccessException | IOException
@@ -128,7 +128,7 @@ public class PacketPipeline {
         ByteBuf buffer = fmlPacket.payload();
 
         try {
-            AbstractPacket packet = idToPacket.get(buffer.readByte()).newInstance();
+            AbstractPacket packet = idToPacket.get(buffer.readByte()).getDeclaredConstructor().newInstance();
             packet.read(buffer.slice());
 
             switch (side) {
@@ -140,7 +140,7 @@ public class PacketPipeline {
                     packet.handle(Side.SERVER, ((NetHandlerPlayServer) fmlPacket.handler()).playerEntity);
                     break;
             }
-        } catch (InstantiationException | IllegalAccessException e) {
+        } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }
     }

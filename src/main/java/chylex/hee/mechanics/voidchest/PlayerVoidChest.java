@@ -17,14 +17,9 @@ public class PlayerVoidChest implements IExtendedEntityProperties {
     private static final String PLAYER_PROPERTY_IDENTIFIER = "HardcoreEnderExpansion~VoidChest";
 
     static void register() {
-        PlayerDataHandler
-                .registerProperty(PLAYER_PROPERTY_IDENTIFIER, new IExtendedPropertyInitializer<PlayerVoidChest>() {
-
-                    @Override
-                    public PlayerVoidChest createNew(Entity entity) {
-                        return new PlayerVoidChest();
-                    }
-                });
+        PlayerDataHandler.registerProperty(
+                PLAYER_PROPERTY_IDENTIFIER,
+                (IExtendedPropertyInitializer<PlayerVoidChest>) entity -> new PlayerVoidChest());
     }
 
     public static InventoryVoidChest getInventory(EntityPlayer player) {

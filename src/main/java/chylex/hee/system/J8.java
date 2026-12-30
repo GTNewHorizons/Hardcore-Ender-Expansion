@@ -3,6 +3,7 @@ package chylex.hee.system;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
@@ -38,13 +39,7 @@ public final class J8 {
         return arr;
     }
 
-    public static Predicate<Object> nonNull = new Predicate<Object>() {
-
-        @Override
-        public boolean apply(Object input) {
-            return input != null;
-        }
-    };
+    public static Predicate<Object> nonNull = Objects::nonNull;
 
     private J8() {}
 }

@@ -1,7 +1,6 @@
 package chylex.hee.world.feature.blobs;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
@@ -20,12 +19,8 @@ public final class BlobPattern implements IWeightProvider {
     private IRandomAmount populatorAmountGen;
     private int minPopulatorAmount, maxPopulatorAmount;
 
-    private final Comparator<BlobPopulator> populatorSorter = new Comparator<BlobPopulator>() {
-
-        @Override
-        public int compare(BlobPopulator pop1, BlobPopulator pop2) {
-            return populators.indexOf(pop1) < populators.indexOf(pop2) ? -1 : 1; // never equal
-        }
+    private final Comparator<BlobPopulator> populatorSorter = (pop1, pop2) -> {
+        return populators.indexOf(pop1) < populators.indexOf(pop2) ? -1 : 1; // never equal
     };
 
     public BlobPattern(int weight) {
@@ -65,7 +60,7 @@ public final class BlobPattern implements IWeightProvider {
                 blobPopulators.remove(populator);
             }
 
-            Collections.sort(chosenPopulators, populatorSorter);
+            chosenPopulators.sort(populatorSorter);
         }
 
         return Pair.of(generators.getRandomItem(rand), chosenPopulators);

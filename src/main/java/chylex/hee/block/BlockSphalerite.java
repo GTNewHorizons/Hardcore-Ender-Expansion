@@ -51,14 +51,11 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
-        switch (is.getItemDamage()) {
-            case META_NORMAL:
-                return "tile.sphalerite";
-            case META_STARDUST:
-                return "tile.sphalerite.stardust";
-            default:
-                return "";
-        }
+        return switch (is.getItemDamage()) {
+            case META_NORMAL -> "tile.sphalerite";
+            case META_STARDUST -> "tile.sphalerite.stardust";
+            default -> "";
+        };
     }
 
     @Override

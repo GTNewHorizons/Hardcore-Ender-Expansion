@@ -38,29 +38,21 @@ public class BlockEndstoneTerrain extends Block implements IBlockSubtypes {
 
     @Override
     public boolean canCreatureSpawn(EnumCreatureType type, IBlockAccess world, int x, int y, int z) {
-        switch (BlockPosM.tmp(x, y, z).getMetadata(world)) {
-            case metaInfested:
-                return BlockList.blockRandom.nextInt(10) <= 2;
-            case metaBurned:
-                return false;
-            case metaEnchanted:
-            default:
-                return true;
-        }
+        return switch (BlockPosM.tmp(x, y, z).getMetadata(world)) {
+            case metaInfested -> BlockList.blockRandom.nextInt(10) <= 2;
+            case metaBurned -> false;
+            default -> true;
+        };
     }
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
-        switch (is.getItemDamage()) {
-            case BlockEndstoneTerrain.metaInfested:
-                return "tile.endStoneTerrain.infested";
-            case BlockEndstoneTerrain.metaBurned:
-                return "tile.endStoneTerrain.burned";
-            case BlockEndstoneTerrain.metaEnchanted:
-                return "tile.endStoneTerrain.enchanted";
-            default:
-                return "";
-        }
+        return switch (is.getItemDamage()) {
+            case BlockEndstoneTerrain.metaInfested -> "tile.endStoneTerrain.infested";
+            case BlockEndstoneTerrain.metaBurned -> "tile.endStoneTerrain.burned";
+            case BlockEndstoneTerrain.metaEnchanted -> "tile.endStoneTerrain.enchanted";
+            default -> "";
+        };
     }
 
     @Override

@@ -27,7 +27,7 @@ public final class ModIntegrationManager {
 
         for (Class<? extends IIntegrationHandler> cls : handlerClasses) {
             try {
-                IIntegrationHandler handler = cls.newInstance();
+                IIntegrationHandler handler = cls.getDeclaredConstructor().newInstance();
                 String modId = handler.getModId();
                 if (Loader.isModLoaded(modId) && !blacklistedMods.contains(modId)) handler.integrate();
             } catch (Throwable e) {
@@ -46,7 +46,7 @@ public final class ModIntegrationManager {
 
         for (Class<? extends IIntegrationHandler> cls : handlerClasses) {
             try {
-                IIntegrationHandler handler = cls.newInstance();
+                IIntegrationHandler handler = cls.getDeclaredConstructor().newInstance();
                 String modId = handler.getModId();
                 if (Loader.isModLoaded(modId) && !blacklistedMods.contains(modId)) handler.integrate();
             } catch (Throwable e) {

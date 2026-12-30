@@ -13,53 +13,24 @@ public interface IRandomAmount {
 
     public static final IRandomAmount
 
-    exact = new IRandomAmount() {
+    exact = (rand, minAmount, maxAmount) -> minAmount,
 
-        @Override
-        public int generate(Random rand, int minAmount, int maxAmount) {
-            return minAmount;
-        }
-    },
+            linear = (rand, minAmount, maxAmount) -> minAmount + rand.nextInt(maxAmount - minAmount + 1),
 
-            linear = new IRandomAmount() {
+            preferSmaller = (rand, minAmount, maxAmount) -> minAmount
+                    + MathUtil.floor(rand.nextDouble() * rand.nextDouble() * (1 + maxAmount - minAmount)),
 
-                @Override
-                public int generate(Random rand, int minAmount, int maxAmount) {
-                    return minAmount + rand.nextInt(maxAmount - minAmount + 1);
-                }
-            },
-
-            preferSmaller = new IRandomAmount() {
-
-                @Override
-                public int generate(Random rand, int minAmount, int maxAmount) {
-                    return minAmount
-                            + MathUtil.floor(rand.nextDouble() * rand.nextDouble() * (1 + maxAmount - minAmount));
-                }
-            },
-
-            aroundCenter = new IRandomAmount() {
-
-                @Override
-                public int generate(Random rand, int minAmount, int maxAmount) {
-                    return MathUtil.clamp(
+            aroundCenter = (rand, minAmount, maxAmount) -> MathUtil
+                    .clamp(
                             (int) Math.round(
                                     minAmount + (maxAmount - minAmount) * 0.5D
                                             + (rand.nextDouble() - 0.5D) * rand.nextDouble()
                                                     * (1 + maxAmount - minAmount)),
                             minAmount,
-                            maxAmount);
-                }
-            },
+                            maxAmount),
 
-            gaussian = new IRandomAmount() {
-
-                @Override
-                public int generate(Random rand, int minAmount, int maxAmount) {
-                    return minAmount + (int) Math
-                            .round(MathUtil.clamp(rand.nextGaussian() * 0.5D, 0D, 1D) * (maxAmount - minAmount));
-                }
-            };
+            gaussian = (rand, minAmount, maxAmount) -> minAmount
+                    + (int) Math.round(MathUtil.clamp(rand.nextGaussian() * 0.5D, 0D, 1D) * (maxAmount - minAmount));
 
     public static final HeeTest $debugTest = new HeeTest() {
 

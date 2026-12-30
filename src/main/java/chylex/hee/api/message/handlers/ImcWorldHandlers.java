@@ -9,8 +9,6 @@ import net.minecraft.item.ItemStack;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Pair;
 
-import com.google.common.base.Function;
-
 import chylex.hee.api.message.MessageHandler;
 import chylex.hee.api.message.MessageRunner;
 import chylex.hee.api.message.element.IntValue;
@@ -73,21 +71,11 @@ public final class ImcWorldHandlers extends ImcHandler {
                 Pair.of(IslandBiomeBase.enchantedIsland, IslandBiomeEnchantedIsland.LABORATORY));
     }
 
-    private static final StringValue lootName = StringValue.function(new Function<String, Boolean>() {
+    private static final StringValue lootName = StringValue
+            .function(input -> Boolean.valueOf(lootNames.containsKey(input)));
 
-        @Override
-        public Boolean apply(String input) {
-            return Boolean.valueOf(lootNames.containsKey(input));
-        }
-    });
-
-    private static final StringValue biomeName = StringValue.function(new Function<String, Boolean>() {
-
-        @Override
-        public Boolean apply(String input) {
-            return Boolean.valueOf(biomeNames.containsKey(input));
-        }
-    });
+    private static final StringValue biomeName = StringValue
+            .function(input -> Boolean.valueOf(biomeNames.containsKey(input)));
 
     private static final MessageHandler lootAdd = new MessageHandler() {
 

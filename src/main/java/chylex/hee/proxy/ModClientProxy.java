@@ -15,7 +15,6 @@ import net.minecraft.client.settings.GameSettings;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
-import net.minecraft.stats.IStatStringFormat;
 import net.minecraft.tileentity.TileEntityEndPortal;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -267,30 +266,20 @@ public class ModClientProxy extends ModCommonProxy {
         FXEvents.register();
         HeeClientCommand.register();
 
-        AchievementManager.ENDER_COMPENDIUM.setStatStringFormatter(new IStatStringFormat() {
+        AchievementManager.ENDER_COMPENDIUM.setStatStringFormatter(str -> {
+            if (hardcoreEnderbacon) str = StatCollector.translateToLocal("achievement.enderCompendium.desc.bacon");
 
-            @Override
-            public String formatString(String str) {
-                if (hardcoreEnderbacon) str = StatCollector.translateToLocal("achievement.enderCompendium.desc.bacon");
-
-                try {
-                    return String.format(
-                            str,
-                            GameSettings.getKeyDisplayString(CompendiumEventsClient.getCompendiumKeyCode()));
-                } catch (Exception e) {
-                    return "Error: " + e.getLocalizedMessage();
-                }
+            try {
+                return String
+                        .format(str, GameSettings.getKeyDisplayString(CompendiumEventsClient.getCompendiumKeyCode()));
+            } catch (Exception e) {
+                return "Error: " + e.getLocalizedMessage();
             }
         });
 
-        AchievementManager.VOID_CHEST.setStatStringFormatter(new IStatStringFormat() {
-
-            @Override
-            public String formatString(String str) {
-                return modifyVoidChestDescription ? StatCollector.translateToLocal("achievement.voidChest.notification")
-                        : str;
-            }
-        });
+        AchievementManager.VOID_CHEST.setStatStringFormatter(
+                str -> modifyVoidChestDescription ? StatCollector.translateToLocal("achievement.voidChest.notification")
+                        : str);
 
         Stopwatch.finish("ModClientProxy - events");
     }

@@ -5,8 +5,6 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 
 import chylex.hee.init.BlockList;
@@ -14,10 +12,8 @@ import chylex.hee.init.ItemList;
 import chylex.hee.item.ItemKnowledgeNote;
 import chylex.hee.system.collections.WeightedList;
 import chylex.hee.system.collections.weight.ObjectWeightPair;
-import chylex.hee.world.loot.IItemPostProcessor;
 import chylex.hee.world.loot.LootItemStack;
 import chylex.hee.world.loot.WeightedLootList;
-import chylex.hee.world.structure.util.pregen.ITileEntityGenerator;
 import chylex.hee.world.structure.util.pregen.LargeStructureWorld;
 import chylex.hee.world.util.Direction;
 
@@ -102,17 +98,13 @@ public final class LaboratoryContent {
 
             case LOOT_CHEST:
                 world.setBlock(x, y + 1, z, Blocks.chest, rand.nextInt(4));
-                world.setTileEntityGenerator(x, y + 1, z, "LabSmallChest", new ITileEntityGenerator() {
+                world.setTileEntityGenerator(x, y + 1, z, "LabSmallChest", (key, tile, rand1) -> {
+                    TileEntityChest chest = (TileEntityChest) tile;
 
-                    @Override
-                    public void onTileEntityRequested(String key, TileEntity tile, Random rand) {
-                        TileEntityChest chest = (TileEntityChest) tile;
-
-                        for (int a = 0; a < 3 + rand.nextInt(8 - rand.nextInt(3)); a++) {
-                            chest.setInventorySlotContents(
-                                    rand.nextInt(chest.getSizeInventory()),
-                                    smallChestLoot.generateIS(rand));
-                        }
+                    for (int a = 0; a < 3 + rand1.nextInt(8 - rand1.nextInt(3)); a++) {
+                        chest.setInventorySlotContents(
+                                rand1.nextInt(chest.getSizeInventory()),
+                                smallChestLoot.generateIS(rand1));
                     }
                 });
 
@@ -217,17 +209,13 @@ public final class LaboratoryContent {
                                 y + 1,
                                 z + Direction.offsetZ[dir] * 4,
                                 "LabLargeChest",
-                                new ITileEntityGenerator() {
+                                (key, tile, rand1) -> {
+                                    TileEntityChest chest = (TileEntityChest) tile;
 
-                                    @Override
-                                    public void onTileEntityRequested(String key, TileEntity tile, Random rand) {
-                                        TileEntityChest chest = (TileEntityChest) tile;
-
-                                        for (int a = 0; a < 3 + rand.nextInt(6 + rand.nextInt(3)); a++) {
-                                            chest.setInventorySlotContents(
-                                                    rand.nextInt(chest.getSizeInventory()),
-                                                    largeChestLoot.generateIS(rand));
-                                        }
+                                    for (int a = 0; a < 3 + rand1.nextInt(6 + rand1.nextInt(3)); a++) {
+                                        chest.setInventorySlotContents(
+                                                rand1.nextInt(chest.getSizeInventory()),
+                                                largeChestLoot.generateIS(rand1));
                                     }
                                 });
 
@@ -283,14 +271,10 @@ public final class LaboratoryContent {
                     new LootItemStack(ItemList.knowledge_note).setWeight(15),
                     new LootItemStack(Items.dye).setAmount(1, 3).setDamage(4).setWeight(10),
                     new LootItemStack(Items.emerald).setAmount(1, 3).setWeight(10) })
-                            .addItemPostProcessor(new IItemPostProcessor() {
-
-                                @Override
-                                public ItemStack processItem(ItemStack is, Random rand) {
-                                    if (is.getItem() == ItemList.knowledge_note)
-                                        ItemKnowledgeNote.setRandomNote(is, rand, 4);
-                                    return is;
-                                }
+                            .addItemPostProcessor((is, rand) -> {
+                                if (is.getItem() == ItemList.knowledge_note)
+                                    ItemKnowledgeNote.setRandomNote(is, rand, 4);
+                                return is;
                             });
 
     public static final WeightedLootList largeChestLoot = new WeightedLootList(
@@ -301,14 +285,10 @@ public final class LaboratoryContent {
                     new LootItemStack(ItemList.knowledge_note).setWeight(10),
                     new LootItemStack(Items.iron_ingot).setAmount(2, 5).setWeight(8),
                     new LootItemStack(Items.gold_ingot).setAmount(2, 4).setWeight(7) })
-                            .addItemPostProcessor(new IItemPostProcessor() {
-
-                                @Override
-                                public ItemStack processItem(ItemStack is, Random rand) {
-                                    if (is.getItem() == ItemList.knowledge_note)
-                                        ItemKnowledgeNote.setRandomNote(is, rand, 6);
-                                    return is;
-                                }
+                            .addItemPostProcessor((is, rand) -> {
+                                if (is.getItem() == ItemList.knowledge_note)
+                                    ItemKnowledgeNote.setRandomNote(is, rand, 6);
+                                return is;
                             });
 
     private LaboratoryContent() {}

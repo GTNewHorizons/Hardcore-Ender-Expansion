@@ -73,14 +73,11 @@ public class BlockObsidianSpecial extends Block implements IBlockSubtypes {
 
     @Override
     public String getUnlocalizedName(ItemStack is) {
-        switch (is.getItemDamage()) {
-            case metaChiseled:
-                return isGlowing ? "tile.obsidianSpecialGlowing.chiseled" : "tile.obsidianSpecial.chiseled";
-            case metaPillarV:
-                return isGlowing ? "tile.obsidianSpecialGlowing.pillar" : "tile.obsidianSpecial.pillar";
-            default:
-                return isGlowing ? "tile.obsidianSpecialGlowing.smooth" : "tile.obsidianSpecial.smooth";
-        }
+        return switch (is.getItemDamage()) {
+            case metaChiseled -> isGlowing ? "tile.obsidianSpecialGlowing.chiseled" : "tile.obsidianSpecial.chiseled";
+            case metaPillarV -> isGlowing ? "tile.obsidianSpecialGlowing.pillar" : "tile.obsidianSpecial.pillar";
+            default -> isGlowing ? "tile.obsidianSpecialGlowing.smooth" : "tile.obsidianSpecial.smooth";
+        };
     }
 
     @Override
