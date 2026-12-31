@@ -98,7 +98,7 @@ public class BlockDeathFlower extends BlockFlower {
                                     continue;
                                 }
 
-                                if (block == Blocks.grass && tmpPos.copy().moveUp().isAir(world))
+                                if (block == Blocks.grass && world.isAirBlock(tmpPos.x, tmpPos.y + 1, tmpPos.z))
                                     tmpPos.setBlock(world, Blocks.mycelium);
                                 else if (block == Blocks.stone) tmpPos.setBlock(world, Blocks.cobblestone);
                                 else if (block == Blocks.stonebrick) tmpPos.setMetadata(world, 1);

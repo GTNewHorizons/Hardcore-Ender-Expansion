@@ -86,7 +86,7 @@ public abstract class IslandBiomeBase {
     public final IslandBiomeData generateData(Random rand) {
         BiomeContentVariation contentVariation = contentVariations.getRandomItem(rand);
 
-        List<BiomeRandomDeviation> available = new ArrayList<>(), selected = new ArrayList<>();
+        List<BiomeRandomDeviation> available = new ArrayList<>(randomDeviations.size()), selected = new ArrayList<>();
 
         for (BiomeRandomDeviation deviation : randomDeviations) {
             if (deviation.isCompatible(contentVariation)) available.add(deviation);

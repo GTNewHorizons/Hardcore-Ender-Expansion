@@ -20,6 +20,8 @@ import chylex.hee.system.J8;
  */
 public final class RecipeUnifier {
 
+    private static final ItemStack[] EMPTY_INGREDIENTS = new ItemStack[0];
+
     private static final Function<Object, ItemStack> mapToItemStack = recipeInput -> {
         if (recipeInput instanceof ItemStack) return (ItemStack) recipeInput;
         if (recipeInput instanceof ArrayList<?> && !((ArrayList<?>) recipeInput).isEmpty())
@@ -31,10 +33,10 @@ public final class RecipeUnifier {
         if (recipeInput instanceof ItemStack) return new ItemStack[] { (ItemStack) recipeInput };
         if (recipeInput instanceof ArrayList<?>)
             return ((ArrayList<?>) recipeInput).toArray(new ItemStack[((ArrayList<?>) recipeInput).size()]);
-        return new ItemStack[0];
+        return EMPTY_INGREDIENTS;
     };
 
-    private static final Function<ItemStack, ItemStack[]> mapItemStackToArray = is -> is == null ? new ItemStack[0]
+    private static final Function<ItemStack, ItemStack[]> mapItemStackToArray = is -> is == null ? EMPTY_INGREDIENTS
             : new ItemStack[] { is };
 
     private boolean align, pad;
@@ -102,12 +104,12 @@ public final class RecipeUnifier {
 
         if (pad && ingredients != null) {
             ingredients = Arrays.copyOf(ingredients, 9);
-            while (oreIngredients != null && oreIngredients.size() < 9) oreIngredients.add(new ItemStack[0]);
+            while (oreIngredients != null && oreIngredients.size() < 9) oreIngredients.add(EMPTY_INGREDIENTS);
         }
 
         return new Recipe(
                 recipe.getRecipeOutput(),
-                ingredients == null ? new ItemStack[0] : ingredients,
+                ingredients == null ? EMPTY_INGREDIENTS : ingredients,
                 oreIngredients,
                 isShaped);
     }

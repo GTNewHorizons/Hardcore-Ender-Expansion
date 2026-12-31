@@ -70,7 +70,7 @@ public final class DungeonLayer {
         Set<DungeonElement> connected = elementList.getGrouped(elementList.getAt(x, y));
         if (connected.size() != 4) throw new IllegalStateException("Cannot create end, invalid dungeon element size!");
 
-        List<DungeonElement> endElements = new ArrayList<>();
+        List<DungeonElement> endElements = new ArrayList<>(connected.size());
 
         for (DungeonElement element : connected) {
             elementList.remove(element);

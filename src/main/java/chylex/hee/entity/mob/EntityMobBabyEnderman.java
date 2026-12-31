@@ -57,7 +57,7 @@ public class EntityMobBabyEnderman extends EntityMob implements IEndermanRendere
     private static final int MAX_ESCAPE_ATTEMPTS = 100;
 
     private EntityPlayer target;
-    private final List<ItemPriorityLevel> itemPriorities = new ArrayList<>();
+    private final List<ItemPriorityLevel> itemPriorities = new ArrayList<>(ItemPriorityLevel.values.length);
     private ItemPriorityLevel carryingLevel = ItemPriorityLevel.RANDOM;
     private byte itemDecisionTimer, attentionLossTimer = -125;
     private boolean isFamilyChosen, isScared;

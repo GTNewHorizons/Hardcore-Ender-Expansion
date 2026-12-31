@@ -15,13 +15,13 @@ import chylex.hee.world.structure.util.pregen.LargeStructureWorld;
 
 public class CaveGenerator {
 
-    private static final double[] distanceValues = new double[64];
+    private static final double[] distanceValues = new double[512];
 
     static {
-        for (int x = 0; x < 4; x++) {
-            for (int y = 0; y < 4; y++) {
-                for (int z = 0; z < 4; z++) {
-                    distanceValues[16 * x + 4 * y + z] = Math.sqrt(x * x + y * y + z * z);
+        for (int x = 0; x < 8; x++) {
+            for (int y = 0; y < 8; y++) {
+                for (int z = 0; z < 8; z++) {
+                    distanceValues[64 * x + 8 * y + z] = Math.sqrt(x * x + y * y + z * z);
                 }
             }
         }
@@ -153,7 +153,7 @@ public class CaveGenerator {
         if (ydiff < 0) ydiff *= -1;
         if (zdiff < 0) zdiff *= -1;
 
-        if (xdiff > 3 || ydiff > 3 || zdiff > 3) return Math.sqrt(xdiff * xdiff + ydiff * ydiff + zdiff * zdiff);
-        return distanceValues[16 * xdiff + 4 * ydiff + zdiff];
+        if (xdiff > 7 || ydiff > 7 || zdiff > 7) return Math.sqrt(xdiff * xdiff + ydiff * ydiff + zdiff * zdiff);
+        return distanceValues[64 * xdiff + 8 * ydiff + zdiff];
     }
 }

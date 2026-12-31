@@ -65,7 +65,7 @@ public final class AchievementEvents implements IQuickSavefile {
     @Override
     public void onSave(NBTTagCompound nbt) {
         for (UUID id : delayedAchievements.keySet()) {
-            List<String> achievements = new ArrayList<>();
+            List<String> achievements = new ArrayList<>(delayedAchievements.get(id).size());
             for (Achievement achievement : delayedAchievements.get(id)) achievements.add(achievement.statId);
             nbt.setString(id.toString(), Joiner.on('|').join(achievements));
         }
