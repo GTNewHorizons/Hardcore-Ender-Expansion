@@ -223,7 +223,7 @@ public class ModelEnderDragon extends ModelBase {
         GL11.glPopMatrix();
     }
 
-    private float updateRotations(double angle) {
+    private static float updateRotations(double angle) {
         while (angle >= 180D) angle -= 360D;
         while (angle < -180D) angle += 360D;
         return (float) angle;

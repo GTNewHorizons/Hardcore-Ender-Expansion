@@ -128,7 +128,7 @@ public class BlockEnhancedTNT extends BlockContainer {
         }
     }
 
-    private boolean tryIgniteTNT(World world, int x, int y, int z, boolean ignite, EntityLivingBase igniter) {
+    private static boolean tryIgniteTNT(World world, int x, int y, int z, boolean ignite, EntityLivingBase igniter) {
         if (!world.isRemote) {
             TileEntityEnhancedTNT tile = (TileEntityEnhancedTNT) world.getTileEntity(x, y, z);
 

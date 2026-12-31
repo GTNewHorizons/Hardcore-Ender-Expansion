@@ -58,7 +58,7 @@ public class WorldGenMeteoroid extends WorldGenerator {
         return true;
     }
 
-    private boolean canPlaceAt(World world, int x, int y, int z) {
+    private static boolean canPlaceAt(World world, int x, int y, int z) {
         Block block = BlockPosM.tmp(x, y, z).getBlock(world);
         return block.getMaterial() == Material.air || block == Blocks.end_stone;
     }

@@ -106,17 +106,7 @@ public class HardcoreEnderExpansion {
 
         // INITIALIZATION
 
-        Stopwatch.time("PreInitEvent - data");
-
-        ModCreativeTab.registerTabs();
-        BlockList.registerBlocks();
-        ItemList.registerItems();
-        BlockList.configureBlocks();
-        ItemList.configureItems();
-        EntityList.registerEntities();
-        BlockList.registerTileEntities();
-
-        Stopwatch.finish("PreInitEvent - data");
+        registerGameData();
 
         // DIMENSION
 
@@ -129,6 +119,30 @@ public class HardcoreEnderExpansion {
 
         // FORGE AND FML
 
+        registerEvents();
+
+        proxy.registerSidedEvents();
+        proxy.registerRenderers();
+        notifications.register();
+
+        Stopwatch.finish("PreInitEvent");
+    }
+
+    private static void registerGameData() {
+        Stopwatch.time("PreInitEvent - data");
+
+        ModCreativeTab.registerTabs();
+        BlockList.registerBlocks();
+        ItemList.registerItems();
+        BlockList.configureBlocks();
+        ItemList.configureItems();
+        EntityList.registerEntities();
+        BlockList.registerTileEntities();
+
+        Stopwatch.finish("PreInitEvent - data");
+    }
+
+    private static void registerEvents() {
         Stopwatch.time("PreInitEvent - events");
 
         MinecraftForge.EVENT_BUS.register(new MiscEvents());
@@ -148,12 +162,6 @@ public class HardcoreEnderExpansion {
         ModIntegrationManager.preInit();
 
         Stopwatch.finish("PreInitEvent - events");
-
-        proxy.registerSidedEvents();
-        proxy.registerRenderers();
-        notifications.register();
-
-        Stopwatch.finish("PreInitEvent");
     }
 
     @EventHandler

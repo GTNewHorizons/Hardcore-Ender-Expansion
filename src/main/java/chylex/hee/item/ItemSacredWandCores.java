@@ -11,11 +11,11 @@ public class ItemSacredWandCores extends Item {
     // 0-19 - WandType
     // 20+ - WandCore
 
-    public static WandType getTypeFromDamage(int damage) {
+    private static WandType getTypeFromDamage(int damage) {
         return WandType.values[damage >= 0 && damage < WandType.values.length ? damage : 0];
     }
 
-    public static WandCore getCoreFromDamage(int damage) {
+    private static WandCore getCoreFromDamage(int damage) {
         damage -= 20;
         return WandCore.values[damage >= 0 && damage < WandCore.values.length ? damage : 0];
     }

@@ -242,16 +242,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
                 setScreaming(false);
             }
 
-            if (!onGround && ++fallTimer > BASE_FALL_TIMEOUT + rand.nextInt(FALL_TIMEOUT_VARIANCE)) {
-                fallTimer = 0;
-
-                for (int attempt = 0; attempt < MAX_FALL_ESCAPE_ATTEMPTS; attempt++) {
-                    if (teleportRandomly(48D)) {
-                        resetTask();
-                        break;
-                    }
-                }
-            }
+            updateFallRecovery();
 
             prevTeleportAttempt = null;
 
@@ -259,517 +250,13 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
             long overtakeGroup = HomelandEndermen.getOvertakeGroup(this);
 
-            if (currentTask == EndermanTask.WAIT || currentTask == EndermanTask.GET_TNT) {
-                moveForward = moveStrafing = 0F;
-                fallDistance = 0F;
-                fallTimer = 0;
-                posY = 10000D;
+            updateWaitingTask();
 
-                if (--currentTaskTimer == 0) {
-                    BlockPosM tmpPos = BlockPosM.tmp();
+            updateCalmTasks(overtakeGroup);
 
-                    for (int attempt = 0; attempt < MAX_TERRAIN_SEARCH_ATTEMPTS; attempt++) {
-                        tmpPos.set(posX + rand.nextInt(41) - 20, -1, rand.nextInt(41) - 20)
-                                .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
+            updateOvertakeTasks(overtakeGroup);
 
-                        if (tmpPos.getBlock(worldObj) == BlockList.end_terrain) {
-                            teleportTo(
-                                    tmpPos.x + 0.3D + rand.nextDouble() * 0.4D,
-                                    tmpPos.y + 1D,
-                                    tmpPos.z + 0.3D + rand.nextDouble() * 0.4D,
-                                    true);
-                            PacketPipeline.sendToAllAround(
-                                    this,
-                                    256D,
-                                    new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
-
-                            if (overtakeGroupRole == OvertakeGroupRole.CHAOSMAKER) {
-                                setCarrying(new ItemStack(Blocks.tnt));
-                            } else if (homelandRole == HomelandRole.COLLECTOR && rand.nextInt(4) != 0) {
-                                setCarrying(new ItemStack(endermanBlockList[rand.nextInt(endermanBlockList.length)]));
-                            }
-
-                            break;
-                        }
-                    }
-
-                    resetTask();
-                }
-            }
-
-            if (overtakeGroup == -1) { // calm situation
-                if (currentTask != EndermanTask.NONE && currentTask != EndermanTask.WAIT) { // has a task
-                    --currentTaskTimer;
-
-                    if (currentTask == EndermanTask.LISTEN_TO_RECRUITER
-                            || currentTask == EndermanTask.RECRUIT_TO_GROUP) {
-                        moveForward = moveStrafing = 0F;
-
-                        if (currentTaskTimer == 0 && currentTask == EndermanTask.RECRUIT_TO_GROUP) {
-                            int chance = 50, reportChance = 10;
-                            EntityMobHomelandEnderman target = (EntityMobHomelandEnderman) currentTaskData;
-
-                            switch (target.homelandRole) {
-                                case WORKER:
-                                    chance = 30;
-                                    break;
-                                case GUARD:
-                                    chance = 15;
-                                    reportChance = 35;
-                                    break;
-                                case INTELLIGENCE:
-                                    chance = 80;
-                                    reportChance = 22;
-                                    break;
-                                case BUSINESSMAN:
-                                    chance = 40;
-                                    reportChance = 14;
-                                    break;
-                                default:
-                            }
-
-                            if (rand.nextInt(100) < chance) {
-                                target.setGroupMember(groupId, OvertakeGroupRole.getRandomMember(rand));
-
-                                PacketPipeline.sendToAllAround(
-                                        this,
-                                        64D,
-                                        new C21EffectEntity(FXType.Entity.HOMELAND_ENDERMAN_RECRUIT, this));
-                                PacketPipeline.sendToAllAround(
-                                        this,
-                                        64D,
-                                        new C21EffectEntity(FXType.Entity.HOMELAND_ENDERMAN_RECRUIT, target));
-
-                                for (int attempt = 0; attempt < MAX_RECRUIT_ESCAPE_ATTEMPTS; attempt++) {
-                                    if (teleportRandomly()) break;
-                                }
-                            } else if (rand.nextInt(100) < reportChance) {
-                                boolean escaped = false;
-                                double oldX = posX, oldY = posY, oldZ = posZ;
-
-                                if (rand.nextInt(5) != 0) {
-                                    for (int attempt = 0; attempt < MAX_REPORT_ESCAPE_ATTEMPTS; attempt++) {
-                                        if (teleportRandomly()) {
-                                            escaped = true;
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                List<EntityMobHomelandEnderman> guards = HomelandEndermen
-                                        .getByHomelandRole(this, HomelandRole.GUARD);
-
-                                for (int a = 0, guardCount = Math.max(3, (int) Math.round(guards.size() * 0.3D)); a
-                                        < guardCount; a++) {
-                                    EntityMobHomelandEnderman guard = guards.get(rand.nextInt(guards.size()));
-                                    guard.setScreaming(true);
-
-                                    PacketPipeline.sendToAllAround(
-                                            this,
-                                            256D,
-                                            new C22EffectLine(FXType.Line.HOMELAND_ENDERMAN_GUARD_CALL, target, guard));
-
-                                    if (!escaped) {
-                                        guard.teleportToEntity(this);
-                                        guard.setTarget(this);
-                                    } else if (rand.nextInt(4) != 0) guard.teleportTo(
-                                            oldX + 4D * (rand.nextDouble() - 0.5D),
-                                            oldY + 2D + rand.nextDouble() * 4D,
-                                            oldZ + 4D * (rand.nextDouble() - 0.5D));
-                                }
-                            }
-
-                            recruitCooldown = RECRUIT_COOLDOWN;
-                        }
-                    } else if (currentTask == EndermanTask.STROLL) {
-                        if (currentTaskTimer > 0 && currentTaskTimer < 20 && rand.nextInt(3) == 0) {
-                            Vec3 strollPosition = (Vec3) currentTaskData;
-
-                            if ((strollPosition.distanceTo(Vec3.createVectorHelper(posX, posY, posZ)) <= 0.5D
-                                    || rand.nextInt(10) == 0) && randomTpTimer > 30) {
-                                for (int attempt = 0; attempt < MAX_TASK_TELEPORT_ATTEMPTS; attempt++) {
-                                    if (teleportRandomly(48D)) {
-                                        currentTaskData = Vec3.createVectorHelper(posX, posY, posZ);
-                                        randomTpTimer -= 40 + rand.nextInt(30);
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-
-                        if (currentTaskTimer == 0 && rand.nextInt(5) == 0) {
-                            currentTaskTimer = 10 + rand.nextInt(60);
-                        }
-                    } else if (currentTask == EndermanTask.WALK) {
-                        ChunkPosition pos = (ChunkPosition) currentTaskData;
-
-                        if (MathUtil.distance(posX - pos.chunkPosX, posY - pos.chunkPosY, posZ - pos.chunkPosZ) < 3D)
-                            resetTask();
-                    } else if (currentTask == EndermanTask.COMMUNICATE) {
-                        moveForward = moveStrafing = 0F;
-                    }
-
-                    if (currentTaskTimer <= 0) resetTask();
-                } else if (entityToAttack == null) { // no task, not attacking
-                    if (groupId != -1 && rand.nextInt(400) == 0
-                            && (recruitCooldown < -RECRUIT_COOLDOWN || --recruitCooldown < -RECRUIT_COOLDOWN)) {
-                        List<EntityMobHomelandEnderman> total = HomelandEndermen.getAll(this);
-                        int groupAmt = HomelandEndermen.getInSameGroup(this).size();
-                        int totalAmt = total.size();
-
-                        if (totalAmt > 8 && (rand.nextInt(5) <= 2
-                                || groupAmt < (totalAmt >> 2) + rand.nextInt(totalAmt >> 3) - rand.nextInt(4))) {
-                            for (int attempt = 0; attempt < MAX_GROUP_MEMBER_SEARCH_ATTEMPTS; attempt++) {
-                                EntityMobHomelandEnderman enderman = total.get(rand.nextInt(totalAmt));
-
-                                if (enderman == this || enderman.groupId != -1
-                                        || !enderman.onGround
-                                        || enderman.homelandRole == HomelandRole.ISLAND_LEADERS
-                                        || enderman.getDistanceToEntity(this) > 80D)
-                                    continue;
-                                if (groupAmt > 3 && ((enderman.homelandRole == HomelandRole.GUARD
-                                        || enderman.homelandRole == HomelandRole.WORKER) && rand.nextInt(5) != 0))
-                                    continue;
-
-                                boolean tp = false;
-
-                                for (int tpAttempt = 0; tpAttempt < MAX_GROUP_TELEPORT_ATTEMPTS; tpAttempt++) {
-                                    if (teleportTo(
-                                            enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
-                                            enderman.posY,
-                                            enderman.posZ + (rand.nextDouble() - 0.5D) * 2D)) {
-                                        tp = true;
-                                        break;
-                                    }
-                                }
-
-                                if (!tp) continue;
-
-                                currentTask = EndermanTask.RECRUIT_TO_GROUP;
-                                currentTaskData = enderman;
-                                enderman.currentTask = EndermanTask.LISTEN_TO_RECRUITER;
-                                enderman.currentTaskTimer = currentTaskTimer = 20 + rand.nextInt(60);
-                                break;
-                            }
-                        }
-                    }
-
-                    if (currentTask == EndermanTask.NONE && rand.nextInt(80) == 0) {
-                        switch (homelandRole) {
-                            case ISLAND_LEADERS:
-                                if (rand.nextInt(13) == 0) {
-                                    teleportRandomly();
-                                } else {
-                                    Vec3 look = getLookVec();
-
-                                    for (int attempt = 0, pathX, pathY, pathZ; attempt
-                                            < MAX_PATH_SEARCH_ATTEMPTS; attempt++) {
-                                        if (attempt > 8 || rand.nextInt(6) == 0) look = Vec3.createVectorHelper(
-                                                rand.nextDouble() - 0.5D,
-                                                0D,
-                                                rand.nextDouble() - 0.5D).normalize();
-
-                                        pathX = (int) (posX + look.xCoord * 16D + (rand.nextDouble() - 0.5D) * 5D);
-                                        pathZ = (int) (posZ + look.zCoord * 16D + (rand.nextDouble() - 0.5D) * 5D);
-                                        pathY = worldObj.getTopSolidOrLiquidBlock(pathX, pathZ) - 1;
-
-                                        if (worldObj.getBlock(pathX, pathY, pathZ) == BlockList.end_terrain
-                                                && MathUtil.distance(posX - pathX, posY - pathY, posZ - pathZ) > 5D) {
-                                            setPathToEntity(
-                                                    worldObj.getEntityPathToXYZ(
-                                                            this,
-                                                            pathX,
-                                                            pathY + 1,
-                                                            pathZ,
-                                                            30F,
-                                                            true,
-                                                            false,
-                                                            false,
-                                                            true));
-                                            currentTask = EndermanTask.STROLL;
-                                            currentTaskTimer = 65 + rand.nextInt(60);
-                                            currentTaskData = Vec3.createVectorHelper(posX, posY, posZ);
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                break;
-
-                            case BUSINESSMAN:
-                                if (rand.nextInt(18) == 0) {
-                                    List<EntityMobHomelandEnderman> businessmen = HomelandEndermen
-                                            .getByHomelandRole(this, HomelandRole.BUSINESSMAN);
-
-                                    if (!businessmen.isEmpty()) {
-                                        EntityMobHomelandEnderman enderman = businessmen
-                                                .get(rand.nextInt(businessmen.size()));
-
-                                        if (enderman.currentTask == EndermanTask.NONE) {
-                                            for (int tpAttempt = 0; tpAttempt
-                                                    < MAX_COMMUNICATION_TELEPORT_ATTEMPTS; tpAttempt++) {
-                                                if (teleportTo(
-                                                        enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
-                                                        enderman.posY,
-                                                        enderman.posZ + (rand.nextDouble() - 0.5D) * 2D)) {
-                                                    currentTask = enderman.currentTask = EndermanTask.COMMUNICATE;
-                                                    currentTaskTimer = enderman.currentTaskTimer = 30
-                                                            + rand.nextInt(50 + rand.nextInt(80));
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                    }
-                                } else if (rand.nextInt(10) == 0) {
-                                    int walkToX, walkToY, walkToZ;
-
-                                    for (int attempt = 0; attempt < MAX_WALK_DESTINATION_ATTEMPTS; attempt++) {
-                                        walkToX = (int) posX + rand.nextInt(251) - 125;
-                                        walkToZ = (int) posZ + rand.nextInt(251) - 125;
-                                        walkToY = worldObj.getTopSolidOrLiquidBlock(walkToX, walkToZ) - 1;
-
-                                        if (worldObj.getBlock(walkToX, walkToY, walkToZ) == BlockList.end_terrain) {
-                                            setPathToEntity(
-                                                    worldObj.getEntityPathToXYZ(
-                                                            this,
-                                                            walkToX,
-                                                            walkToY + 1,
-                                                            walkToZ,
-                                                            100F,
-                                                            true,
-                                                            false,
-                                                            false,
-                                                            true));
-                                            currentTask = EndermanTask.WALK;
-                                            currentTaskTimer = 200 + rand.nextInt(100);
-                                            currentTaskData = new ChunkPosition(walkToX, walkToY, walkToZ);
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                break;
-
-                            case WORKER:
-                                if (rand.nextInt(270) == 0
-                                        && BlockPosM.tmp(this).moveUp().getBlock(worldObj) != BlockList.ender_goo) {
-                                    BlockPosM tmpPos = BlockPosM.tmp();
-
-                                    for (int attempt = 0; attempt < MAX_GOO_SEARCH_ATTEMPTS; attempt++) {
-                                        tmpPos.set(posX + rand.nextInt(71) - 35, -1, posZ + rand.nextInt(71) - 35)
-                                                .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
-
-                                        if (tmpPos.getBlock(worldObj) == BlockList.ender_goo) {
-                                            tmpPos.x += 0.5D + (rand.nextDouble() - 0.5D) * 0.3D;
-                                            tmpPos.y += 1D;
-                                            tmpPos.z += 0.5D + (rand.nextDouble() - 0.5D) * 0.3D;
-
-                                            PacketPipeline.sendToAllAround(
-                                                    this,
-                                                    256D,
-                                                    new C22EffectLine(
-                                                            FXType.Line.ENDERMAN_TELEPORT,
-                                                            posX,
-                                                            posY,
-                                                            posZ,
-                                                            tmpPos.x,
-                                                            tmpPos.y,
-                                                            tmpPos.z));
-                                            teleportTo(tmpPos.x, tmpPos.y, tmpPos.z, true);
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                break;
-
-                            case COLLECTOR:
-                                if (rand.nextInt(30) == 0 && (!isCarrying() || rand.nextInt(4) == 0)) {
-                                    PacketPipeline.sendToAllAround(
-                                            this,
-                                            256D,
-                                            new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
-                                    currentTask = EndermanTask.WAIT;
-                                    currentTaskTimer = 150 + rand.nextInt(600 + rand.nextInt(1800));
-                                    setCarrying(null);
-                                    teleportTo(posX, 10000D, posZ, true);
-                                }
-
-                                break;
-
-                            case OVERWORLD_EXPLORER:
-                                if (rand.nextInt(140) == 0) {
-                                    currentTask = EndermanTask.WAIT;
-                                    currentTaskTimer = 500 + rand.nextInt(800)
-                                            + rand.nextInt(1000) * (1 + rand.nextInt(4));
-
-                                    List<EntityMobHomelandEnderman> explorers = HomelandEndermen
-                                            .getByHomelandRole(this, HomelandRole.OVERWORLD_EXPLORER);
-
-                                    for (int a = 0; a < 1 + rand.nextInt(7) && !explorers.isEmpty(); a++) {
-                                        if (rand.nextInt(3) == 0) break;
-
-                                        EntityMobHomelandEnderman enderman = explorers
-                                                .remove(rand.nextInt(explorers.size()));
-                                        if (enderman == this) continue;
-
-                                        PacketPipeline.sendToAllAround(
-                                                this,
-                                                256D,
-                                                new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, enderman));
-                                        enderman.currentTask = EndermanTask.WAIT;
-                                        enderman.currentTaskTimer = currentTaskTimer + rand.nextInt(500);
-                                        enderman.teleportTo(enderman.posX, 10000D, enderman.posZ, true);
-                                    }
-
-                                    PacketPipeline.sendToAllAround(
-                                            this,
-                                            256D,
-                                            new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
-                                    teleportTo(posX, 10000D, posZ, true);
-                                }
-
-                                break;
-
-                            default:
-                        }
-                    }
-                }
-            }
-
-            if (overtakeGroup != -1) {
-                if (overtakeGroup == groupId) { // overtaking group
-                    if (currentTask == EndermanTask.NONE) {
-                        switch (overtakeGroupRole) {
-                            case TELEPORTER:
-                                if (rand.nextInt(8) == 0) teleportRandomly(12D);
-                                break;
-
-                            case CHAOSMAKER:
-                                if (isCarrying() && getCarrying().getItem() == Item.getItemFromBlock(Blocks.tnt)) {
-                                    if (rand.nextInt(50) == 0) {
-                                        BlockPosM tmpPos = BlockPosM.tmp(), testPos = new BlockPosM();
-
-                                        for (int attempt = 0; attempt < MAX_TNT_PLACEMENT_ATTEMPTS; attempt++) {
-                                            tmpPos.set(this).move(
-                                                    rand.nextInt(7) - 3,
-                                                    rand.nextInt(3) - 1,
-                                                    rand.nextInt(7) - 3);
-
-                                            if (tmpPos.getBlock(worldObj) == BlockList.end_terrain
-                                                    && testPos.set(tmpPos).moveUp().isAir(worldObj)) {
-                                                worldObj.spawnEntityInWorld(
-                                                        new EntityTNTPrimed(
-                                                                worldObj,
-                                                                tmpPos.x + 0.5D,
-                                                                tmpPos.y + 1.5D,
-                                                                tmpPos.z + 0.5D,
-                                                                this));
-                                                setCarrying(null);
-                                                break;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    PacketPipeline.sendToAllAround(
-                                            this,
-                                            256D,
-                                            new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
-                                    currentTask = EndermanTask.GET_TNT;
-                                    currentTaskTimer = 30 + rand.nextInt(80);
-                                    setPosition(posX, 10000D, posZ);
-                                }
-
-                                break;
-
-                            case LEADER:
-                            case FIGHTER:
-                                if (!(entityToAttack instanceof EntityMobHomelandEnderman)) {
-                                    EntityMobHomelandEnderman target = null;
-
-                                    if (overtakeGroupRole == OvertakeGroupRole.LEADER || rand.nextInt(4) == 0) {
-                                        List<EntityMobHomelandEnderman> list = HomelandEndermen
-                                                .getByHomelandRole(this, HomelandRole.ISLAND_LEADERS);
-                                        if (!list.isEmpty()) target = list.get(rand.nextInt(list.size()));
-                                    }
-
-                                    if (target == null) {
-                                        List<EntityMobHomelandEnderman> other = HomelandEndermen.getAll(this);
-
-                                        for (int attempt = 0, size = other.size(); attempt
-                                                < MAX_RIVAL_SEARCH_ATTEMPTS; attempt++) {
-                                            EntityMobHomelandEnderman potentialTarget = other.get(rand.nextInt(size));
-                                            if (potentialTarget == this || potentialTarget.isInSameGroup(this))
-                                                continue;
-
-                                            HomelandRole role = potentialTarget.homelandRole;
-                                            if (role == HomelandRole.GUARD && rand.nextInt(3) != 0)
-                                                target = potentialTarget;
-                                            else if (role != HomelandRole.WORKER || rand.nextInt(5) <= 1)
-                                                target = potentialTarget;
-
-                                            break;
-                                        }
-                                    }
-
-                                    setTarget(target);
-                                }
-
-                                break;
-
-                            default:
-                        }
-                    }
-
-                    if (!worldObj.getEntitiesWithinAABB(EntityTNTPrimed.class, boundingBox.expand(5D, 3D, 5D))
-                            .isEmpty())
-                        teleportRandomly();
-                } else if (groupId != -1) { // different group - join them or be against them
-                    if (rand.nextInt(3) == 0) setGroupMember(overtakeGroup, OvertakeGroupRole.getRandomMember(rand));
-                    else setGroupMember(-1, null);
-                } else if (entityToAttack == null
-                        && ((homelandRole == HomelandRole.GUARD && rand.nextInt(30) == 0) || rand.nextInt(200) == 0)) {
-                            List<EntityMobHomelandEnderman> all = HomelandEndermen.getAll(this);
-
-                            for (int attempt = 0; attempt < MAX_OVERTAKE_TARGET_ATTEMPTS && !all.isEmpty(); attempt++) {
-                                EntityMobHomelandEnderman enderman = all.remove(rand.nextInt(all.size()));
-
-                                if (enderman.groupId == overtakeGroup) {
-                                    setTarget(enderman);
-                                    break;
-                                }
-                            }
-                        }
-            }
-
-            if (entityToAttack != null) {
-                ++attackTpTimer;
-
-                if (((attackTpTimer > 50 + rand.nextInt(30) && rand.nextInt(20) == 0)
-                        || attackTpTimer > ATTACK_TELEPORT_MAX_WAIT)
-                        && entityToAttack.getDistanceSqToEntity(this) < CLOSE_ATTACK_DISTANCE_SQ) {
-                    teleportRandomly(8D);
-                    attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
-                } else
-                    if (entityToAttack.getDistanceSqToEntity(this) > ATTACK_TELEPORT_DISTANCE_SQ && attackTpTimer > 30
-                            && teleportToEntity(entityToAttack)) {
-                                attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
-                            }
-            } else {
-                attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
-
-                if (currentTask == EndermanTask.NONE && ++randomTpTimer > 70 + rand.nextInt(50)) {
-                    if (rand.nextInt(19) == 0) {
-                        for (int attempt = 0; attempt < MAX_IDLE_TELEPORT_ATTEMPTS; attempt++) {
-                            if (teleportRandomly(10D)) break;
-                        }
-                    }
-
-                    randomTpTimer -= 110 + rand.nextInt(40);
-                }
-
-                if (screamTimer > 0 && --screamTimer == 0 && isScreaming()) setScreaming(false);
-            }
+            updateTeleportation();
 
             if (lastEntityToAttack != entityToAttack) {
                 IAttributeInstance attribute = getEntityAttribute(SharedMonsterAttributes.movementSpeed);
@@ -785,6 +272,531 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
         if (entityToAttack != null) faceEntity(entityToAttack, 100F, 100F);
 
         super.onLivingUpdate();
+    }
+
+    private void updateFallRecovery() {
+        if (!onGround && ++fallTimer > BASE_FALL_TIMEOUT + rand.nextInt(FALL_TIMEOUT_VARIANCE)) {
+            fallTimer = 0;
+
+            for (int attempt = 0; attempt < MAX_FALL_ESCAPE_ATTEMPTS; attempt++) {
+                if (teleportRandomly(48D)) {
+                    resetTask();
+                    break;
+                }
+            }
+        }
+    }
+
+    private void updateWaitingTask() {
+        if (currentTask == EndermanTask.WAIT || currentTask == EndermanTask.GET_TNT) {
+            moveForward = moveStrafing = 0F;
+            fallDistance = 0F;
+            fallTimer = 0;
+            posY = 10000D;
+
+            if (--currentTaskTimer == 0) {
+                BlockPosM tmpPos = BlockPosM.tmp();
+
+                for (int attempt = 0; attempt < MAX_TERRAIN_SEARCH_ATTEMPTS; attempt++) {
+                    tmpPos.set(posX + rand.nextInt(41) - 20, -1, rand.nextInt(41) - 20)
+                            .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
+
+                    if (tmpPos.getBlock(worldObj) == BlockList.end_terrain) {
+                        teleportTo(
+                                tmpPos.x + 0.3D + rand.nextDouble() * 0.4D,
+                                tmpPos.y + 1D,
+                                tmpPos.z + 0.3D + rand.nextDouble() * 0.4D,
+                                true);
+                        PacketPipeline.sendToAllAround(
+                                this,
+                                256D,
+                                new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
+
+                        if (overtakeGroupRole == OvertakeGroupRole.CHAOSMAKER) {
+                            setCarrying(new ItemStack(Blocks.tnt));
+                        } else if (homelandRole == HomelandRole.COLLECTOR && rand.nextInt(4) != 0) {
+                            setCarrying(new ItemStack(endermanBlockList[rand.nextInt(endermanBlockList.length)]));
+                        }
+
+                        break;
+                    }
+                }
+
+                resetTask();
+            }
+        }
+    }
+
+    private void updateCalmTasks(long overtakeGroup) {
+        if (overtakeGroup == -1) { // calm situation
+            if (currentTask != EndermanTask.NONE && currentTask != EndermanTask.WAIT) { // has a task
+                --currentTaskTimer;
+
+                if (currentTask == EndermanTask.LISTEN_TO_RECRUITER || currentTask == EndermanTask.RECRUIT_TO_GROUP) {
+                    moveForward = moveStrafing = 0F;
+
+                    if (currentTaskTimer == 0 && currentTask == EndermanTask.RECRUIT_TO_GROUP) {
+                        int chance = 50, reportChance = 10;
+                        EntityMobHomelandEnderman target = (EntityMobHomelandEnderman) currentTaskData;
+
+                        switch (target.homelandRole) {
+                            case WORKER:
+                                chance = 30;
+                                break;
+                            case GUARD:
+                                chance = 15;
+                                reportChance = 35;
+                                break;
+                            case INTELLIGENCE:
+                                chance = 80;
+                                reportChance = 22;
+                                break;
+                            case BUSINESSMAN:
+                                chance = 40;
+                                reportChance = 14;
+                                break;
+                            default:
+                        }
+
+                        if (rand.nextInt(100) < chance) {
+                            target.setGroupMember(groupId, OvertakeGroupRole.getRandomMember(rand));
+
+                            PacketPipeline.sendToAllAround(
+                                    this,
+                                    64D,
+                                    new C21EffectEntity(FXType.Entity.HOMELAND_ENDERMAN_RECRUIT, this));
+                            PacketPipeline.sendToAllAround(
+                                    this,
+                                    64D,
+                                    new C21EffectEntity(FXType.Entity.HOMELAND_ENDERMAN_RECRUIT, target));
+
+                            for (int attempt = 0; attempt < MAX_RECRUIT_ESCAPE_ATTEMPTS; attempt++) {
+                                if (teleportRandomly()) break;
+                            }
+                        } else if (rand.nextInt(100) < reportChance) {
+                            boolean escaped = false;
+                            double oldX = posX, oldY = posY, oldZ = posZ;
+
+                            if (rand.nextInt(5) != 0) {
+                                for (int attempt = 0; attempt < MAX_REPORT_ESCAPE_ATTEMPTS; attempt++) {
+                                    if (teleportRandomly()) {
+                                        escaped = true;
+                                        break;
+                                    }
+                                }
+                            }
+
+                            List<EntityMobHomelandEnderman> guards = HomelandEndermen
+                                    .getByHomelandRole(this, HomelandRole.GUARD);
+
+                            for (int a = 0, guardCount = Math.max(3, (int) Math.round(guards.size() * 0.3D)); a
+                                    < guardCount; a++) {
+                                EntityMobHomelandEnderman guard = guards.get(rand.nextInt(guards.size()));
+                                guard.setScreaming(true);
+
+                                PacketPipeline.sendToAllAround(
+                                        this,
+                                        256D,
+                                        new C22EffectLine(FXType.Line.HOMELAND_ENDERMAN_GUARD_CALL, target, guard));
+
+                                if (!escaped) {
+                                    guard.teleportToEntity(this);
+                                    guard.setTarget(this);
+                                } else if (rand.nextInt(4) != 0) guard.teleportTo(
+                                        oldX + 4D * (rand.nextDouble() - 0.5D),
+                                        oldY + 2D + rand.nextDouble() * 4D,
+                                        oldZ + 4D * (rand.nextDouble() - 0.5D));
+                            }
+                        }
+
+                        recruitCooldown = RECRUIT_COOLDOWN;
+                    }
+                } else if (currentTask == EndermanTask.STROLL) {
+                    if (currentTaskTimer > 0 && currentTaskTimer < 20 && rand.nextInt(3) == 0) {
+                        Vec3 strollPosition = (Vec3) currentTaskData;
+
+                        if ((strollPosition.distanceTo(Vec3.createVectorHelper(posX, posY, posZ)) <= 0.5D
+                                || rand.nextInt(10) == 0) && randomTpTimer > 30) {
+                            for (int attempt = 0; attempt < MAX_TASK_TELEPORT_ATTEMPTS; attempt++) {
+                                if (teleportRandomly(48D)) {
+                                    currentTaskData = Vec3.createVectorHelper(posX, posY, posZ);
+                                    randomTpTimer -= 40 + rand.nextInt(30);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    if (currentTaskTimer == 0 && rand.nextInt(5) == 0) {
+                        currentTaskTimer = 10 + rand.nextInt(60);
+                    }
+                } else if (currentTask == EndermanTask.WALK) {
+                    ChunkPosition pos = (ChunkPosition) currentTaskData;
+
+                    if (MathUtil.distance(posX - pos.chunkPosX, posY - pos.chunkPosY, posZ - pos.chunkPosZ) < 3D)
+                        resetTask();
+                } else if (currentTask == EndermanTask.COMMUNICATE) {
+                    moveForward = moveStrafing = 0F;
+                }
+
+                if (currentTaskTimer <= 0) resetTask();
+            } else if (entityToAttack == null) { // no task, not attacking
+                if (groupId != -1 && rand.nextInt(400) == 0
+                        && (recruitCooldown < -RECRUIT_COOLDOWN || --recruitCooldown < -RECRUIT_COOLDOWN)) {
+                    List<EntityMobHomelandEnderman> total = HomelandEndermen.getAll(this);
+                    int groupAmt = HomelandEndermen.getInSameGroup(this).size();
+                    int totalAmt = total.size();
+
+                    if (totalAmt > 8 && (rand.nextInt(5) <= 2
+                            || groupAmt < (totalAmt >> 2) + rand.nextInt(totalAmt >> 3) - rand.nextInt(4))) {
+                        for (int attempt = 0; attempt < MAX_GROUP_MEMBER_SEARCH_ATTEMPTS; attempt++) {
+                            EntityMobHomelandEnderman enderman = total.get(rand.nextInt(totalAmt));
+
+                            if (enderman == this || enderman.groupId != -1
+                                    || !enderman.onGround
+                                    || enderman.homelandRole == HomelandRole.ISLAND_LEADERS
+                                    || enderman.getDistanceToEntity(this) > 80D)
+                                continue;
+                            if (groupAmt > 3 && ((enderman.homelandRole == HomelandRole.GUARD
+                                    || enderman.homelandRole == HomelandRole.WORKER) && rand.nextInt(5) != 0))
+                                continue;
+
+                            boolean tp = false;
+
+                            for (int tpAttempt = 0; tpAttempt < MAX_GROUP_TELEPORT_ATTEMPTS; tpAttempt++) {
+                                if (teleportTo(
+                                        enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
+                                        enderman.posY,
+                                        enderman.posZ + (rand.nextDouble() - 0.5D) * 2D)) {
+                                    tp = true;
+                                    break;
+                                }
+                            }
+
+                            if (!tp) continue;
+
+                            currentTask = EndermanTask.RECRUIT_TO_GROUP;
+                            currentTaskData = enderman;
+                            enderman.currentTask = EndermanTask.LISTEN_TO_RECRUITER;
+                            enderman.currentTaskTimer = currentTaskTimer = 20 + rand.nextInt(60);
+                            break;
+                        }
+                    }
+                }
+
+                if (currentTask == EndermanTask.NONE && rand.nextInt(80) == 0) {
+                    switch (homelandRole) {
+                        case ISLAND_LEADERS:
+                            if (rand.nextInt(13) == 0) {
+                                teleportRandomly();
+                            } else {
+                                Vec3 look = getLookVec();
+
+                                for (int attempt = 0, pathX, pathY, pathZ; attempt
+                                        < MAX_PATH_SEARCH_ATTEMPTS; attempt++) {
+                                    if (attempt > 8 || rand.nextInt(6) == 0) look = Vec3
+                                            .createVectorHelper(rand.nextDouble() - 0.5D, 0D, rand.nextDouble() - 0.5D)
+                                            .normalize();
+
+                                    pathX = (int) (posX + look.xCoord * 16D + (rand.nextDouble() - 0.5D) * 5D);
+                                    pathZ = (int) (posZ + look.zCoord * 16D + (rand.nextDouble() - 0.5D) * 5D);
+                                    pathY = worldObj.getTopSolidOrLiquidBlock(pathX, pathZ) - 1;
+
+                                    if (worldObj.getBlock(pathX, pathY, pathZ) == BlockList.end_terrain
+                                            && MathUtil.distance(posX - pathX, posY - pathY, posZ - pathZ) > 5D) {
+                                        setPathToEntity(
+                                                worldObj.getEntityPathToXYZ(
+                                                        this,
+                                                        pathX,
+                                                        pathY + 1,
+                                                        pathZ,
+                                                        30F,
+                                                        true,
+                                                        false,
+                                                        false,
+                                                        true));
+                                        currentTask = EndermanTask.STROLL;
+                                        currentTaskTimer = 65 + rand.nextInt(60);
+                                        currentTaskData = Vec3.createVectorHelper(posX, posY, posZ);
+                                        break;
+                                    }
+                                }
+                            }
+
+                            break;
+
+                        case BUSINESSMAN:
+                            if (rand.nextInt(18) == 0) {
+                                List<EntityMobHomelandEnderman> businessmen = HomelandEndermen
+                                        .getByHomelandRole(this, HomelandRole.BUSINESSMAN);
+
+                                if (!businessmen.isEmpty()) {
+                                    EntityMobHomelandEnderman enderman = businessmen
+                                            .get(rand.nextInt(businessmen.size()));
+
+                                    if (enderman.currentTask == EndermanTask.NONE) {
+                                        for (int tpAttempt = 0; tpAttempt
+                                                < MAX_COMMUNICATION_TELEPORT_ATTEMPTS; tpAttempt++) {
+                                            if (teleportTo(
+                                                    enderman.posX + (rand.nextDouble() - 0.5D) * 2D,
+                                                    enderman.posY,
+                                                    enderman.posZ + (rand.nextDouble() - 0.5D) * 2D)) {
+                                                currentTask = enderman.currentTask = EndermanTask.COMMUNICATE;
+                                                currentTaskTimer = enderman.currentTaskTimer = 30
+                                                        + rand.nextInt(50 + rand.nextInt(80));
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            } else if (rand.nextInt(10) == 0) {
+                                int walkToX, walkToY, walkToZ;
+
+                                for (int attempt = 0; attempt < MAX_WALK_DESTINATION_ATTEMPTS; attempt++) {
+                                    walkToX = (int) posX + rand.nextInt(251) - 125;
+                                    walkToZ = (int) posZ + rand.nextInt(251) - 125;
+                                    walkToY = worldObj.getTopSolidOrLiquidBlock(walkToX, walkToZ) - 1;
+
+                                    if (worldObj.getBlock(walkToX, walkToY, walkToZ) == BlockList.end_terrain) {
+                                        setPathToEntity(
+                                                worldObj.getEntityPathToXYZ(
+                                                        this,
+                                                        walkToX,
+                                                        walkToY + 1,
+                                                        walkToZ,
+                                                        100F,
+                                                        true,
+                                                        false,
+                                                        false,
+                                                        true));
+                                        currentTask = EndermanTask.WALK;
+                                        currentTaskTimer = 200 + rand.nextInt(100);
+                                        currentTaskData = new ChunkPosition(walkToX, walkToY, walkToZ);
+                                        break;
+                                    }
+                                }
+                            }
+
+                            break;
+
+                        case WORKER:
+                            if (rand.nextInt(270) == 0
+                                    && BlockPosM.tmp(this).moveUp().getBlock(worldObj) != BlockList.ender_goo) {
+                                BlockPosM tmpPos = BlockPosM.tmp();
+
+                                for (int attempt = 0; attempt < MAX_GOO_SEARCH_ATTEMPTS; attempt++) {
+                                    tmpPos.set(posX + rand.nextInt(71) - 35, -1, posZ + rand.nextInt(71) - 35)
+                                            .setY(worldObj.getTopSolidOrLiquidBlock(tmpPos.x, tmpPos.z) - 1);
+
+                                    if (tmpPos.getBlock(worldObj) == BlockList.ender_goo) {
+                                        tmpPos.x += 0.5D + (rand.nextDouble() - 0.5D) * 0.3D;
+                                        tmpPos.y += 1D;
+                                        tmpPos.z += 0.5D + (rand.nextDouble() - 0.5D) * 0.3D;
+
+                                        PacketPipeline.sendToAllAround(
+                                                this,
+                                                256D,
+                                                new C22EffectLine(
+                                                        FXType.Line.ENDERMAN_TELEPORT,
+                                                        posX,
+                                                        posY,
+                                                        posZ,
+                                                        tmpPos.x,
+                                                        tmpPos.y,
+                                                        tmpPos.z));
+                                        teleportTo(tmpPos.x, tmpPos.y, tmpPos.z, true);
+                                        break;
+                                    }
+                                }
+                            }
+
+                            break;
+
+                        case COLLECTOR:
+                            if (rand.nextInt(30) == 0 && (!isCarrying() || rand.nextInt(4) == 0)) {
+                                PacketPipeline.sendToAllAround(
+                                        this,
+                                        256D,
+                                        new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
+                                currentTask = EndermanTask.WAIT;
+                                currentTaskTimer = 150 + rand.nextInt(600 + rand.nextInt(1800));
+                                setCarrying(null);
+                                teleportTo(posX, 10000D, posZ, true);
+                            }
+
+                            break;
+
+                        case OVERWORLD_EXPLORER:
+                            if (rand.nextInt(140) == 0) {
+                                currentTask = EndermanTask.WAIT;
+                                currentTaskTimer = 500 + rand.nextInt(800) + rand.nextInt(1000) * (1 + rand.nextInt(4));
+
+                                List<EntityMobHomelandEnderman> explorers = HomelandEndermen
+                                        .getByHomelandRole(this, HomelandRole.OVERWORLD_EXPLORER);
+
+                                for (int a = 0; a < 1 + rand.nextInt(7) && !explorers.isEmpty(); a++) {
+                                    if (rand.nextInt(3) == 0) break;
+
+                                    EntityMobHomelandEnderman enderman = explorers
+                                            .remove(rand.nextInt(explorers.size()));
+                                    if (enderman == this) continue;
+
+                                    PacketPipeline.sendToAllAround(
+                                            this,
+                                            256D,
+                                            new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, enderman));
+                                    enderman.currentTask = EndermanTask.WAIT;
+                                    enderman.currentTaskTimer = currentTaskTimer + rand.nextInt(500);
+                                    enderman.teleportTo(enderman.posX, 10000D, enderman.posZ, true);
+                                }
+
+                                PacketPipeline.sendToAllAround(
+                                        this,
+                                        256D,
+                                        new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
+                                teleportTo(posX, 10000D, posZ, true);
+                            }
+
+                            break;
+
+                        default:
+                    }
+                }
+            }
+        }
+    }
+
+    private void updateOvertakeTasks(long overtakeGroup) {
+        if (overtakeGroup != -1) {
+            if (overtakeGroup == groupId) { // overtaking group
+                if (currentTask == EndermanTask.NONE) {
+                    switch (overtakeGroupRole) {
+                        case TELEPORTER:
+                            if (rand.nextInt(8) == 0) teleportRandomly(12D);
+                            break;
+
+                        case CHAOSMAKER:
+                            if (isCarrying() && getCarrying().getItem() == Item.getItemFromBlock(Blocks.tnt)) {
+                                if (rand.nextInt(50) == 0) {
+                                    BlockPosM tmpPos = BlockPosM.tmp(), testPos = new BlockPosM();
+
+                                    for (int attempt = 0; attempt < MAX_TNT_PLACEMENT_ATTEMPTS; attempt++) {
+                                        tmpPos.set(this)
+                                                .move(rand.nextInt(7) - 3, rand.nextInt(3) - 1, rand.nextInt(7) - 3);
+
+                                        if (tmpPos.getBlock(worldObj) == BlockList.end_terrain
+                                                && testPos.set(tmpPos).moveUp().isAir(worldObj)) {
+                                            worldObj.spawnEntityInWorld(
+                                                    new EntityTNTPrimed(
+                                                            worldObj,
+                                                            tmpPos.x + 0.5D,
+                                                            tmpPos.y + 1.5D,
+                                                            tmpPos.z + 0.5D,
+                                                            this));
+                                            setCarrying(null);
+                                            break;
+                                        }
+                                    }
+                                }
+                            } else {
+                                PacketPipeline.sendToAllAround(
+                                        this,
+                                        256D,
+                                        new C20Effect(FXType.Basic.HOMELAND_ENDERMAN_TP_OVERWORLD, this));
+                                currentTask = EndermanTask.GET_TNT;
+                                currentTaskTimer = 30 + rand.nextInt(80);
+                                setPosition(posX, 10000D, posZ);
+                            }
+
+                            break;
+
+                        case LEADER:
+                        case FIGHTER:
+                            if (!(entityToAttack instanceof EntityMobHomelandEnderman)) {
+                                EntityMobHomelandEnderman target = null;
+
+                                if (overtakeGroupRole == OvertakeGroupRole.LEADER || rand.nextInt(4) == 0) {
+                                    List<EntityMobHomelandEnderman> list = HomelandEndermen
+                                            .getByHomelandRole(this, HomelandRole.ISLAND_LEADERS);
+                                    if (!list.isEmpty()) target = list.get(rand.nextInt(list.size()));
+                                }
+
+                                if (target == null) {
+                                    List<EntityMobHomelandEnderman> other = HomelandEndermen.getAll(this);
+
+                                    for (int attempt = 0, size = other.size(); attempt
+                                            < MAX_RIVAL_SEARCH_ATTEMPTS; attempt++) {
+                                        EntityMobHomelandEnderman potentialTarget = other.get(rand.nextInt(size));
+                                        if (potentialTarget == this || potentialTarget.isInSameGroup(this)) continue;
+
+                                        HomelandRole role = potentialTarget.homelandRole;
+                                        if (role == HomelandRole.GUARD && rand.nextInt(3) != 0)
+                                            target = potentialTarget;
+                                        else if (role != HomelandRole.WORKER || rand.nextInt(5) <= 1)
+                                            target = potentialTarget;
+
+                                        break;
+                                    }
+                                }
+
+                                setTarget(target);
+                            }
+
+                            break;
+
+                        default:
+                    }
+                }
+
+                if (!worldObj.getEntitiesWithinAABB(EntityTNTPrimed.class, boundingBox.expand(5D, 3D, 5D)).isEmpty())
+                    teleportRandomly();
+            } else if (groupId != -1) { // different group - join them or be against them
+                if (rand.nextInt(3) == 0) setGroupMember(overtakeGroup, OvertakeGroupRole.getRandomMember(rand));
+                else setGroupMember(-1, null);
+            } else if (entityToAttack == null
+                    && ((homelandRole == HomelandRole.GUARD && rand.nextInt(30) == 0) || rand.nextInt(200) == 0)) {
+                        List<EntityMobHomelandEnderman> all = HomelandEndermen.getAll(this);
+
+                        for (int attempt = 0; attempt < MAX_OVERTAKE_TARGET_ATTEMPTS && !all.isEmpty(); attempt++) {
+                            EntityMobHomelandEnderman enderman = all.remove(rand.nextInt(all.size()));
+
+                            if (enderman.groupId == overtakeGroup) {
+                                setTarget(enderman);
+                                break;
+                            }
+                        }
+                    }
+        }
+    }
+
+    private void updateTeleportation() {
+        if (entityToAttack != null) {
+            ++attackTpTimer;
+
+            if (((attackTpTimer > 50 + rand.nextInt(30) && rand.nextInt(20) == 0)
+                    || attackTpTimer > ATTACK_TELEPORT_MAX_WAIT)
+                    && entityToAttack.getDistanceSqToEntity(this) < CLOSE_ATTACK_DISTANCE_SQ) {
+                teleportRandomly(8D);
+                attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
+            } else if (entityToAttack.getDistanceSqToEntity(this) > ATTACK_TELEPORT_DISTANCE_SQ && attackTpTimer > 30
+                    && teleportToEntity(entityToAttack)) {
+                        attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
+                    }
+        } else {
+            attackTpTimer = ATTACK_TELEPORT_TIMER_RESET;
+
+            if (currentTask == EndermanTask.NONE && ++randomTpTimer > 70 + rand.nextInt(50)) {
+                if (rand.nextInt(19) == 0) {
+                    for (int attempt = 0; attempt < MAX_IDLE_TELEPORT_ATTEMPTS; attempt++) {
+                        if (teleportRandomly(10D)) break;
+                    }
+                }
+
+                randomTpTimer -= 110 + rand.nextInt(40);
+            }
+
+            if (screamTimer > 0 && --screamTimer == 0 && isScreaming()) setScreaming(false);
+        }
     }
 
     @Override
@@ -1028,7 +1040,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
 
     // GETTERS, SETTERS AND DATA WATCHER
 
-    public void refreshRoles() {
+    private void refreshRoles() {
         if (worldObj == null) return;
 
         if (!worldObj.isRemote) {
@@ -1076,7 +1088,7 @@ public class EntityMobHomelandEnderman extends EntityMob implements IEndermanRen
         return groupId == enderman.groupId;
     }
 
-    public void setCarrying(ItemStack is) {
+    private void setCarrying(ItemStack is) {
         dataWatcher.updateObject(CARRIED_ITEM_WATCHER_ID, is);
     }
 

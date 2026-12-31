@@ -215,6 +215,60 @@ public class EntityBossDragon extends EntityLiving
         if (currentAttack == null) currentAttack = defaultAttack;
         angryStatus = isAngry();
 
+        updateServerCombat();
+
+        if (worldObj.isRemote && MathHelper.cos(prevAnimTime * (float) Math.PI * 2F) <= -0.3F
+                && MathHelper.cos(animTime * (float) Math.PI * 2F) >= -0.3F) {
+            worldObj.playSound(posX, posY, posZ, "mob.enderdragon.wings", 5F, 0.8F + rand.nextFloat() * 0.3F, false);
+        }
+
+        prevAnimTime = animTime;
+
+        if (getHealth() <= 0F) worldObj.spawnParticle(
+                "largeexplode",
+                posX + (rand.nextFloat() - 0.5F) * 8F,
+                posY + 2D + (rand.nextFloat() - 0.5F) * 4F,
+                posZ + (rand.nextFloat() - 0.5F) * 8F,
+                0D,
+                0D,
+                0D);
+        else {
+            updateEnderCrystal();
+
+            updateAnimationAndMovementHistory();
+
+            if (worldObj.isRemote) {
+                if (newPosRotationIncrements > 0) {
+                    double finalPosX = posX + (newPosX - posX) / newPosRotationIncrements,
+                            finalPosY = posY + (newPosY - posY) / newPosRotationIncrements,
+                            finalPosZ = posZ + (newPosZ - posZ) / newPosRotationIncrements;
+                    rotationYaw = (float) (rotationYaw + MathHelper.wrapAngleTo180_double(newRotationYaw - rotationYaw)
+                            / newPosRotationIncrements);
+                    rotationPitch = (float) (rotationPitch
+                            + (newRotationPitch - rotationPitch) / newPosRotationIncrements);
+                    --newPosRotationIncrements;
+                    setPosition(finalPosX, finalPosY, finalPosZ);
+                    setRotation(rotationYaw, rotationPitch);
+                }
+            } else {
+                updateServerFlight();
+            }
+
+            updateDragonParts();
+
+            if (!worldObj.isRemote) {
+                slowed = destroyBlocksInAABB(dragonPartHead.boundingBox)
+                        | destroyBlocksInAABB(dragonPartBody.boundingBox);
+                if (currentAttack.id == 1)
+                    slowed |= destroyBlocksInAABB(dragonPartWing1.boundingBox.expand(0.5D, 0.5D, 0.5D))
+                            | destroyBlocksInAABB(dragonPartWing2.boundingBox.expand(0.5D, 0.5D, 0.5D));
+
+                attacks.updatePassiveAttacks(currentAttack);
+            }
+        }
+    }
+
+    private void updateServerCombat() {
         if (!worldObj.isRemote) {
             if (spawnCooldown > 0 && --spawnCooldown > 0 && ticksExisted % SPAWN_UPDATE_INTERVAL == 0) {
                 for (EntityPlayer player : attacks.getViablePlayers()) {
@@ -300,219 +354,172 @@ public class EntityBossDragon extends EntityLiving
 
             if (Log.isDebugEnabled()) DragonDebugManager.updateBoard(this);
         }
+    }
 
-        if (worldObj.isRemote && MathHelper.cos(prevAnimTime * (float) Math.PI * 2F) <= -0.3F
-                && MathHelper.cos(animTime * (float) Math.PI * 2F) >= -0.3F) {
-            worldObj.playSound(posX, posY, posZ, "mob.enderdragon.wings", 5F, 0.8F + rand.nextFloat() * 0.3F, false);
+    private void updateAnimationAndMovementHistory() {
+        float animAdvance = 0.2F / (MathHelper.sqrt_double(motionX * motionX + motionZ * motionZ) * 10F + 1F);
+        animAdvance *= (float) Math.pow(2D, motionY);
+        animAdvance *= getWingSpeed();
+
+        animTime += slowed ? animAdvance * 0.5F : animAdvance;
+
+        rotationYaw = MathHelper.wrapAngleTo180_float(rotationYaw);
+
+        if (movementBufferIndex < 0) {
+            for (int index = 0; index < movementBuffer.length; ++index) {
+                movementBuffer[index][0] = rotationYaw;
+                movementBuffer[index][1] = posY;
+            }
         }
 
-        prevAnimTime = animTime;
+        if (++movementBufferIndex == movementBuffer.length) movementBufferIndex = 0;
 
-        if (getHealth() <= 0F) worldObj.spawnParticle(
-                "largeexplode",
-                posX + (rand.nextFloat() - 0.5F) * 8F,
-                posY + 2D + (rand.nextFloat() - 0.5F) * 4F,
-                posZ + (rand.nextFloat() - 0.5F) * 8F,
-                0D,
-                0D,
-                0D);
-        else {
-            updateEnderCrystal();
+        movementBuffer[movementBufferIndex][0] = rotationYaw;
+        movementBuffer[movementBufferIndex][1] = posY;
+    }
 
-            float animAdvance = 0.2F / (MathHelper.sqrt_double(motionX * motionX + motionZ * motionZ) * 10F + 1F);
-            animAdvance *= (float) Math.pow(2D, motionY);
-            animAdvance *= getWingSpeed();
+    private void updateServerFlight() {
+        double xDiff = targetX - posX, yDiff = targetY - posY, zDiff = targetZ - posZ;
+        double distFromTargetSq = xDiff * xDiff + yDiff * yDiff + zDiff * zDiff;
 
-            animTime += slowed ? animAdvance * 0.5F : animAdvance;
+        if (noViablePlayers) {
+            forceAttackEnd = true;
+            trySetTarget(null);
+            trySetTargetPosition(rand.nextDouble() * 60D - 30D, targetY, rand.nextDouble() * 60D - 30D);
+        }
 
-            rotationYaw = MathHelper.wrapAngleTo180_float(rotationYaw);
+        if (target != null) {
+            targetX = target.posX;
+            targetZ = target.posZ;
+            targetY = target.boundingBox.minY + Math
+                    .min(0.4D + Math.sqrt(Math.pow(targetX - posX, 2) + Math.pow(targetZ - posZ, 2)) / 80D - 1D, 10D);
+        } else trySetTargetPosition(targetX + rand.nextGaussian() * 2D, targetY, targetZ + rand.nextGaussian() * 2D);
 
-            if (movementBufferIndex < 0) {
-                for (int index = 0; index < movementBuffer.length; ++index) {
-                    movementBuffer[index][0] = rotationYaw;
-                    movementBuffer[index][1] = posY;
-                }
-            }
+        if ((target != null && target.isDead) || distFromTargetSq > MAX_TARGET_DISTANCE_SQ)
+            forceAttackEnd = forceNewTarget = true;
 
-            if (++movementBufferIndex == movementBuffer.length) movementBufferIndex = 0;
+        if (forceNewTarget || distFromTargetSq < MIN_TARGET_DISTANCE_SQ
+                || distFromTargetSq > MAX_TARGET_DISTANCE_SQ
+                || isCollidedHorizontally
+                || isCollidedVertically) {
+            setNewTarget();
+        }
 
-            movementBuffer[movementBufferIndex][0] = rotationYaw;
-            movementBuffer[movementBufferIndex][1] = posY;
+        yDiff = MathUtil.clamp(yDiff / MathUtil.distance(xDiff, zDiff), -0.6F, 0.6F);
 
-            if (worldObj.isRemote) {
-                if (newPosRotationIncrements > 0) {
-                    double finalPosX = posX + (newPosX - posX) / newPosRotationIncrements,
-                            finalPosY = posY + (newPosY - posY) / newPosRotationIncrements,
-                            finalPosZ = posZ + (newPosZ - posZ) / newPosRotationIncrements;
-                    rotationYaw = (float) (rotationYaw + MathHelper.wrapAngleTo180_double(newRotationYaw - rotationYaw)
-                            / newPosRotationIncrements);
-                    rotationPitch = (float) (rotationPitch
-                            + (newRotationPitch - rotationPitch) / newPosRotationIncrements);
-                    --newPosRotationIncrements;
-                    setPosition(finalPosX, finalPosY, finalPosZ);
-                    setRotation(rotationYaw, rotationPitch);
-                }
-            } else {
-                double xDiff = targetX - posX, yDiff = targetY - posY, zDiff = targetZ - posZ;
-                double distFromTargetSq = xDiff * xDiff + yDiff * yDiff + zDiff * zDiff;
+        motionY += yDiff * 0.1D;
+        rotationYaw = MathHelper.wrapAngleTo180_float(rotationYaw);
+        double d9 = MathUtil.clamp(
+                MathHelper.wrapAngleTo180_double(180D - MathUtil.toDeg(Math.atan2(xDiff, zDiff)) - rotationYaw),
+                -50D,
+                50D);
 
-                if (noViablePlayers) {
-                    forceAttackEnd = true;
-                    trySetTarget(null);
-                    trySetTargetPosition(rand.nextDouble() * 60D - 30D, targetY, rand.nextDouble() * 60D - 30D);
-                }
+        Vec3 targetDiffVec = Vec3.createVectorHelper(targetX - posX, targetY - posY, targetZ - posZ).normalize();
+        Vec3 rotationVec = Vec3.createVectorHelper(
+                MathHelper.sin(MathUtil.toRad(rotationYaw)),
+                motionY,
+                (-MathHelper.cos(MathUtil.toRad(rotationYaw)))).normalize();
 
-                if (target != null) {
-                    targetX = target.posX;
-                    targetZ = target.posZ;
-                    targetY = target.boundingBox.minY + Math.min(
-                            0.4D + Math.sqrt(Math.pow(targetX - posX, 2) + Math.pow(targetZ - posZ, 2)) / 80D - 1D,
-                            10D);
-                } else trySetTargetPosition(
-                        targetX + rand.nextGaussian() * 2D,
-                        targetY,
-                        targetZ + rand.nextGaussian() * 2D);
+        float f4 = Math.max((float) (rotationVec.dotProduct(targetDiffVec) + 0.5D) / 1.5F, 0F);
 
-                if ((target != null && target.isDead) || distFromTargetSq > MAX_TARGET_DISTANCE_SQ)
-                    forceAttackEnd = forceNewTarget = true;
+        randomYawVelocity *= 0.8F;
+        float speed = MathHelper.sqrt_double(motionX * motionX + motionZ * motionZ) + 1F;
+        double speedLimited = Math.min(Math.sqrt(motionX * motionX + motionZ * motionZ) + 1D, 40D);
 
-                if (forceNewTarget || distFromTargetSq < MIN_TARGET_DISTANCE_SQ
-                        || distFromTargetSq > MAX_TARGET_DISTANCE_SQ
-                        || isCollidedHorizontally
-                        || isCollidedVertically) {
-                    setNewTarget();
-                }
+        randomYawVelocity = (float) (randomYawVelocity + d9 * (0.7D / speedLimited / speed));
+        rotationYaw += randomYawVelocity * 0.1F;
+        float f6 = (float) (2D / (speedLimited + 1D));
+        moveFlying(0F, -1F, 0.06F * (f4 * f6 + (1F - f6)));
 
-                yDiff = MathUtil.clamp(yDiff / MathUtil.distance(xDiff, zDiff), -0.6F, 0.6F);
+        if (frozen) motionX = motionY = motionZ = 0D;
 
-                motionY += yDiff * 0.1D;
-                rotationYaw = MathHelper.wrapAngleTo180_float(rotationYaw);
-                double d9 = MathUtil.clamp(
-                        MathHelper.wrapAngleTo180_double(180D - MathUtil.toDeg(Math.atan2(xDiff, zDiff)) - rotationYaw),
-                        -50D,
-                        50D);
+        MotionUpdateEvent event = new MotionUpdateEvent(motionX, motionY, motionZ);
+        currentAttack.onMotionUpdateEvent(event);
+        motionX = event.motionX;
+        motionY = event.motionY;
+        motionZ = event.motionZ;
 
-                Vec3 targetDiffVec = Vec3.createVectorHelper(targetX - posX, targetY - posY, targetZ - posZ)
-                        .normalize();
-                Vec3 rotationVec = Vec3.createVectorHelper(
-                        MathHelper.sin(MathUtil.toRad(rotationYaw)),
-                        motionY,
-                        (-MathHelper.cos(MathUtil.toRad(rotationYaw)))).normalize();
+        if (slowed)
+            moveEntity(motionX * moveSpeedMp * 0.8D, motionY * moveSpeedMp * 0.8D, motionZ * moveSpeedMp * 0.8D);
+        else moveEntity(motionX * moveSpeedMp, motionY * moveSpeedMp, motionZ * moveSpeedMp);
 
-                float f4 = Math.max((float) (rotationVec.dotProduct(targetDiffVec) + 0.5D) / 1.5F, 0F);
+        double motionMultiplier = 0.8D
+                + 0.15D * ((Vec3.createVectorHelper(motionX, motionY, motionZ).normalize().dotProduct(rotationVec) + 1D)
+                        * 0.5D);
+        motionX *= motionMultiplier;
+        motionZ *= motionMultiplier;
+        motionY *= 0.91D;
+    }
 
-                randomYawVelocity *= 0.8F;
-                float speed = MathHelper.sqrt_double(motionX * motionX + motionZ * motionZ) + 1F;
-                double speedLimited = Math.min(Math.sqrt(motionX * motionX + motionZ * motionZ) + 1D, 40D);
+    private void updateDragonParts() {
+        renderYawOffset = rotationYaw;
+        dragonPartHead.width = dragonPartHead.height = 3F;
+        dragonPartTail1.width = dragonPartTail1.height = 2F;
+        dragonPartTail2.width = dragonPartTail2.height = 2F;
+        dragonPartTail3.width = dragonPartTail3.height = 2F;
+        dragonPartBody.width = 5F;
+        dragonPartBody.height = 3F;
+        dragonPartWing1.width = 4F;
+        dragonPartWing1.height = 2F;
+        dragonPartWing2.width = 4F;
+        dragonPartWing2.height = 3F;
 
-                randomYawVelocity = (float) (randomYawVelocity + d9 * (0.7D / speedLimited / speed));
-                rotationYaw += randomYawVelocity * 0.1F;
-                float f6 = (float) (2D / (speedLimited + 1D));
-                moveFlying(0F, -1F, 0.06F * (f4 * f6 + (1F - f6)));
+        float offsetAngle = MathUtil
+                .toRad((float) (getMovementOffsets(5, 1F)[1] - getMovementOffsets(10, 1F)[1]) * 10F);
+        float angleCos = MathHelper.cos(offsetAngle);
+        float angleSin = -MathHelper.sin(offsetAngle);
+        float yawRad = MathUtil.toRad(rotationYaw);
+        float yawSin = MathHelper.sin(yawRad);
+        float yawCos = MathHelper.cos(yawRad);
+        dragonPartBody.onUpdate();
+        dragonPartBody.setLocationAndAngles(posX + yawSin * 0.5F, posY, posZ - yawCos * 0.5F, 0F, 0F);
+        dragonPartWing1.onUpdate();
+        dragonPartWing1.setLocationAndAngles(posX + yawCos * 4.5F, posY + 2D, posZ + yawSin * 4.5F, 0F, 0F);
+        dragonPartWing2.onUpdate();
+        dragonPartWing2.setLocationAndAngles(posX - yawCos * 4.5F, posY + 2D, posZ - yawSin * 4.5F, 0F, 0F);
 
-                if (frozen) motionX = motionY = motionZ = 0D;
+        collideWithEntities(
+                worldObj.getEntitiesWithinAABBExcludingEntity(
+                        this,
+                        dragonPartWing1.boundingBox.expand(1.5D, 2D, 1.5D).offset(0D, -2D, 0D)));
+        collideWithEntities(
+                worldObj.getEntitiesWithinAABBExcludingEntity(
+                        this,
+                        dragonPartWing2.boundingBox.expand(1.5D, 2D, 1.5D).offset(0D, -2D, 0D)));
+        collideWithEntities(
+                worldObj.getEntitiesWithinAABBExcludingEntity(
+                        this,
+                        dragonPartTail3.boundingBox.expand(0.8D, 1D, 0.8D)));
+        collideWithEntities(
+                worldObj.getEntitiesWithinAABBExcludingEntity(this, dragonPartHead.boundingBox.expand(0.6D, 1D, 0.6D)));
 
-                MotionUpdateEvent event = new MotionUpdateEvent(motionX, motionY, motionZ);
-                currentAttack.onMotionUpdateEvent(event);
-                motionX = event.motionX;
-                motionY = event.motionY;
-                motionZ = event.motionZ;
+        double[] oldOffsets = getMovementOffsets(5, 1F), currentOffsets = getMovementOffsets(0, 1F);
+        float moveX = MathHelper.sin(MathUtil.toRad(rotationYaw) - randomYawVelocity * 0.01F);
+        float moveZ = MathHelper.cos(MathUtil.toRad(rotationYaw) - randomYawVelocity * 0.01F);
+        dragonPartHead.onUpdate();
+        dragonPartHead.setLocationAndAngles(
+                posX + moveX * 5.5F * angleCos,
+                posY + currentOffsets[1] - oldOffsets[1] + angleSin * 5.5F,
+                posZ - moveZ * 5.5F * angleCos,
+                0F,
+                0F);
 
-                if (slowed) moveEntity(
-                        motionX * moveSpeedMp * 0.8D,
-                        motionY * moveSpeedMp * 0.8D,
-                        motionZ * moveSpeedMp * 0.8D);
-                else moveEntity(motionX * moveSpeedMp, motionY * moveSpeedMp, motionZ * moveSpeedMp);
+        for (int part = 0; part < 3; part++) {
+            EntityDragonPart tailPart = part == 0 ? dragonPartTail1 : part == 1 ? dragonPartTail2 : dragonPartTail3;
 
-                double motionMultiplier = 0.8D + 0.15D
-                        * ((Vec3.createVectorHelper(motionX, motionY, motionZ).normalize().dotProduct(rotationVec) + 1D)
-                                * 0.5D);
-                motionX *= motionMultiplier;
-                motionZ *= motionMultiplier;
-                motionY *= 0.91D;
-            }
-
-            renderYawOffset = rotationYaw;
-            dragonPartHead.width = dragonPartHead.height = 3F;
-            dragonPartTail1.width = dragonPartTail1.height = 2F;
-            dragonPartTail2.width = dragonPartTail2.height = 2F;
-            dragonPartTail3.width = dragonPartTail3.height = 2F;
-            dragonPartBody.width = 5F;
-            dragonPartBody.height = 3F;
-            dragonPartWing1.width = 4F;
-            dragonPartWing1.height = 2F;
-            dragonPartWing2.width = 4F;
-            dragonPartWing2.height = 3F;
-
-            float offsetAngle = MathUtil
-                    .toRad((float) (getMovementOffsets(5, 1F)[1] - getMovementOffsets(10, 1F)[1]) * 10F);
-            float angleCos = MathHelper.cos(offsetAngle);
-            float angleSin = -MathHelper.sin(offsetAngle);
-            float yawRad = MathUtil.toRad(rotationYaw);
-            float yawSin = MathHelper.sin(yawRad);
-            float yawCos = MathHelper.cos(yawRad);
-            dragonPartBody.onUpdate();
-            dragonPartBody.setLocationAndAngles(posX + yawSin * 0.5F, posY, posZ - yawCos * 0.5F, 0F, 0F);
-            dragonPartWing1.onUpdate();
-            dragonPartWing1.setLocationAndAngles(posX + yawCos * 4.5F, posY + 2D, posZ + yawSin * 4.5F, 0F, 0F);
-            dragonPartWing2.onUpdate();
-            dragonPartWing2.setLocationAndAngles(posX - yawCos * 4.5F, posY + 2D, posZ - yawSin * 4.5F, 0F, 0F);
-
-            collideWithEntities(
-                    worldObj.getEntitiesWithinAABBExcludingEntity(
-                            this,
-                            dragonPartWing1.boundingBox.expand(1.5D, 2D, 1.5D).offset(0D, -2D, 0D)));
-            collideWithEntities(
-                    worldObj.getEntitiesWithinAABBExcludingEntity(
-                            this,
-                            dragonPartWing2.boundingBox.expand(1.5D, 2D, 1.5D).offset(0D, -2D, 0D)));
-            collideWithEntities(
-                    worldObj.getEntitiesWithinAABBExcludingEntity(
-                            this,
-                            dragonPartTail3.boundingBox.expand(0.8D, 1D, 0.8D)));
-            collideWithEntities(
-                    worldObj.getEntitiesWithinAABBExcludingEntity(
-                            this,
-                            dragonPartHead.boundingBox.expand(0.6D, 1D, 0.6D)));
-
-            double[] oldOffsets = getMovementOffsets(5, 1F), currentOffsets = getMovementOffsets(0, 1F);
-            float moveX = MathHelper.sin(MathUtil.toRad(rotationYaw) - randomYawVelocity * 0.01F);
-            float moveZ = MathHelper.cos(MathUtil.toRad(rotationYaw) - randomYawVelocity * 0.01F);
-            dragonPartHead.onUpdate();
-            dragonPartHead.setLocationAndAngles(
-                    posX + moveX * 5.5F * angleCos,
-                    posY + currentOffsets[1] - oldOffsets[1] + angleSin * 5.5F,
-                    posZ - moveZ * 5.5F * angleCos,
+            double[] partOffsets = getMovementOffsets(12 + part * 2, 1F);
+            float partYaw = MathUtil.toRad(rotationYaw)
+                    + MathUtil.toRad((float) MathHelper.wrapAngleTo180_double(partOffsets[0] - oldOffsets[0]));
+            float partYawSin = MathHelper.sin(partYaw);
+            float partYawCos = MathHelper.cos(partYaw);
+            float partMp = (part + 1) * 2F;
+            tailPart.onUpdate();
+            tailPart.setLocationAndAngles(
+                    posX - ((yawSin * 1.5F + partYawSin * partMp) * angleCos),
+                    posY + (partOffsets[1] - oldOffsets[1]) - ((partMp + 1.5F) * angleSin) + 1.5D,
+                    posZ + ((yawCos * 1.5F + partYawCos * partMp) * angleCos),
                     0F,
                     0F);
-
-            for (int part = 0; part < 3; part++) {
-                EntityDragonPart tailPart = part == 0 ? dragonPartTail1 : part == 1 ? dragonPartTail2 : dragonPartTail3;
-
-                double[] partOffsets = getMovementOffsets(12 + part * 2, 1F);
-                float partYaw = MathUtil.toRad(rotationYaw)
-                        + MathUtil.toRad((float) MathHelper.wrapAngleTo180_double(partOffsets[0] - oldOffsets[0]));
-                float partYawSin = MathHelper.sin(partYaw);
-                float partYawCos = MathHelper.cos(partYaw);
-                float partMp = (part + 1) * 2F;
-                tailPart.onUpdate();
-                tailPart.setLocationAndAngles(
-                        posX - ((yawSin * 1.5F + partYawSin * partMp) * angleCos),
-                        posY + (partOffsets[1] - oldOffsets[1]) - ((partMp + 1.5F) * angleSin) + 1.5D,
-                        posZ + ((yawCos * 1.5F + partYawCos * partMp) * angleCos),
-                        0F,
-                        0F);
-            }
-
-            if (!worldObj.isRemote) {
-                slowed = destroyBlocksInAABB(dragonPartHead.boundingBox)
-                        | destroyBlocksInAABB(dragonPartBody.boundingBox);
-                if (currentAttack.id == 1)
-                    slowed |= destroyBlocksInAABB(dragonPartWing1.boundingBox.expand(0.5D, 0.5D, 0.5D))
-                            | destroyBlocksInAABB(dragonPartWing2.boundingBox.expand(0.5D, 0.5D, 0.5D));
-
-                attacks.updatePassiveAttacks(currentAttack);
-            }
         }
     }
 
@@ -832,7 +839,7 @@ public class EntityBossDragon extends EntityLiving
         return target != null;
     }
 
-    public void trySetTargetPosition(double newTargetX, double newTargetY, double newTargetZ) {
+    private void trySetTargetPosition(double newTargetX, double newTargetY, double newTargetZ) {
         TargetPositionSetEvent event = new TargetPositionSetEvent(
                 target,
                 targetX,
@@ -901,11 +908,11 @@ public class EntityBossDragon extends EntityLiving
         return (dataWatcher.getWatchableObjectByte(ANGRY_WATCHER_ID) & 1) != 0;
     }
 
-    public void setWingSpeed(float wingSpeed) {
+    private void setWingSpeed(float wingSpeed) {
         dataWatcher.updateObject(WING_SPEED_WATCHER_ID, wingSpeed);
     }
 
-    public float getWingSpeed() {
+    private float getWingSpeed() {
         return dataWatcher.getWatchableObjectFloat(WING_SPEED_WATCHER_ID);
     }
 

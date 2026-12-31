@@ -183,7 +183,7 @@ public final class CompendiumEvents implements IExtendedPropertyInitializer<Play
         if (e.player != null && !e.player.worldObj.isRemote) discoverItemStack(e.player, e.crafting);
     }
 
-    private void discoverItemStack(EntityPlayer player, ItemStack is) {
+    private static void discoverItemStack(EntityPlayer player, ItemStack is) {
         if (is.getItem() instanceof ItemBlock) {
             bmwReuse.block = ((ItemBlock) is.getItem()).field_150939_a;
             bmwReuse.metadata = (byte) is.getItemDamage();

@@ -100,265 +100,15 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
         if (dead) return;
 
         if (target == null) {
-            if (--wanderResetTimer < WANDER_RESET_LIMIT || rand.nextInt(300) == 0
-                    || (motionX == 0D && motionZ == 0D && rand.nextInt(20) == 0)) {
-                wanderResetTimer = 0;
-                BlockPosM tmpPos = BlockPosM.tmp();
+            updateWandering();
 
-                for (int attempt = 0; attempt < MAX_WANDER_ATTEMPTS; attempt++) {
-                    tmpPos.set(this).move(rand.nextInt(14) - rand.nextInt(14), 0, rand.nextInt(14) - rand.nextInt(14));
-
-                    if (tmpPos.isAir(worldObj)) {
-                        while (tmpPos.moveDown().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
-                        if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
-                    } else {
-                        while (!tmpPos.moveUp().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
-                        if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
-                    }
-
-                    targetX = tmpPos.x + rand.nextDouble();
-                    targetY = tmpPos.y + rand.nextDouble() * 0.2D + 3D;
-                    targetZ = tmpPos.z + rand.nextDouble();
-                    wanderResetTimer += 40;
-                    break;
-                }
-
-                wanderResetTimer += rand.nextInt(40) + 20;
-            }
-
-            if (rand.nextInt(50) == 0) {
-                List<Entity> entities = worldObj
-                        .getEntitiesWithinAABBExcludingEntity(this, boundingBox.expand(32D, 16D, 32D));
-
-                if (!entities.isEmpty()) {
-                    Entity temp = entities.get(rand.nextInt(entities.size()));
-
-                    if (temp instanceof EntityPlayer) {
-                        if (rand.nextInt(6) == 0) {
-                            InventoryPlayer inv = ((EntityPlayer) temp).inventory;
-                            int foundMiningStuff = 0;
-
-                            for (int a = 0; a < inv.mainInventory.length; a += rand.nextInt(3) + 1) {
-                                ItemStack is = inv.mainInventory[a];
-                                if (is == null) continue;
-
-                                Item item = is.getItem();
-                                if (item == ItemList.scorching_pickaxe || item instanceof ItemPickaxe)
-                                    foundMiningStuff += 4;
-                                else if (item == Items.iron_ingot || item == Items.gold_ingot
-                                        || item == Items.diamond
-                                        || item == Items.redstone
-                                        || (item == Items.dye && is.getItemDamage() == 4)
-                                        || item == Items.emerald
-                                        || item == Items.coal
-                                        || item == ItemList.end_powder
-                                        || item == ItemList.igneous_rock
-                                        || item == ItemList.instability_orb
-                                        || item == ItemList.stardust)
-                                    foundMiningStuff += 1 + (is.stackSize >> 3);
-                                else if (item instanceof ItemBlock
-                                        && ItemScorchingPickaxe.isBlockOre(((ItemBlock) item).field_150939_a))
-                                    foundMiningStuff += 1 + (is.stackSize >> 3);
-                            }
-
-                            if (foundMiningStuff >= 13 + rand.nextInt(6)) target = (EntityPlayer) temp;
-                        }
-                    } else if (temp instanceof EntityLivingBase && !(temp instanceof EntityEnderman)
-                            && !temp.isImmuneToFire()) {
-                                target = (EntityLivingBase) temp;
-                            }
-                }
-            }
+            searchForTarget();
         } else {
             targetX = target.posX;
             targetZ = target.posZ;
             targetY = target.posY + 2D;
 
-            if (!worldObj.isRemote) {
-                if (currentAttack != ATTACK_NONE) {
-                    boolean hasFinished = false;
-                    ++currentAttackTime;
-
-                    switch (currentAttack) {
-                        case ATTACK_PROJECTILES:
-                            if (currentAttackTime == 50) {
-                                Vec3 look = getLookVec();
-
-                                look.rotateAroundY(MathUtil.toRad(36F));
-                                worldObj.spawnEntityInWorld(
-                                        new EntityProjectileMinerShot(
-                                                worldObj,
-                                                this,
-                                                posX + look.xCoord * 1.5D,
-                                                posY + 0.7D,
-                                                posZ + look.zCoord * 1.5D,
-                                                target));
-                                look.rotateAroundY(MathUtil.toRad(-72F));
-                                worldObj.spawnEntityInWorld(
-                                        new EntityProjectileMinerShot(
-                                                worldObj,
-                                                this,
-                                                posX + look.xCoord * 1.5D,
-                                                posY + 0.7D,
-                                                posZ + look.zCoord * 1.5D,
-                                                target));
-                                hasFinished = true;
-
-                                PacketPipeline.sendToAllAround(
-                                        this,
-                                        64D,
-                                        new C08PlaySound(C08PlaySound.SPAWN_FIREBALL, posX, posY, posZ, 2F, 1.8F));
-                            }
-
-                            break;
-
-                        case ATTACK_LAVA:
-                            if (currentAttackTime % LAVA_ATTACK_INTERVAL == 0) {
-                                currentAttackTime -= LAVA_ATTACK_INTERVAL;
-
-                                if (attackLavaCounter == 0) {
-                                    attackLavaCounter = 1;
-                                    BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
-
-                                    for (int attempt = 0; attempt < MAX_LAVA_SEARCH_ATTEMPTS; attempt++) {
-                                        tmpPos.set(this).move(
-                                                rand.nextInt(5) - rand.nextInt(5),
-                                                4,
-                                                rand.nextInt(5) - rand.nextInt(5));
-
-                                        for (int yAttempt = 0; yAttempt
-                                                < MAX_LAVA_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
-                                            if (tmpPos.isAir(worldObj) && testPos.set(tmpPos).moveDown()
-                                                    .getBlock(worldObj).isOpaqueCube()) {
-                                                attackLavaCurrentX = tmpPos.x;
-                                                attackLavaCurrentY = tmpPos.y - 2;
-                                                attackLavaCurrentZ = tmpPos.z;
-                                                attempt = 65;
-                                                break;
-                                            } else tmpPos.moveDown();
-                                        }
-                                    }
-                                } else {
-                                    BlockPosM tmpPos = BlockPosM.tmp();
-
-                                    for (int px = -1; px <= 1; px++) {
-                                        for (int pz = -1; pz <= 1; pz++) {
-                                            if (px == 0 && pz == 0) continue;
-                                            tmpPos.set(
-                                                    attackLavaCurrentX + px,
-                                                    attackLavaCurrentY - 1 + attackLavaCounter,
-                                                    attackLavaCurrentZ + pz);
-
-                                            Block block = tmpPos.getBlock(worldObj);
-
-                                            if (block == Blocks.flowing_lava || block == Blocks.lava) continue;
-                                            else if (!MathUtil.floatEquals(
-                                                    block.getBlockHardness(worldObj, tmpPos.x, tmpPos.y, tmpPos.z),
-                                                    -1F)) {
-                                                        tmpPos.setAir(worldObj);
-                                                        worldObj.playAuxSFX(
-                                                                2001,
-                                                                tmpPos.x,
-                                                                tmpPos.y,
-                                                                tmpPos.z,
-                                                                Block.getIdFromBlock(block));
-                                                    }
-                                        }
-                                    }
-
-                                    tmpPos.set(
-                                            attackLavaCurrentX,
-                                            attackLavaCurrentY - 1 + attackLavaCounter,
-                                            attackLavaCurrentZ);
-
-                                    tmpPos.setBlock(worldObj, Blocks.flowing_lava);
-                                    for (int a = 0; a < 5; a++)
-                                        Blocks.flowing_lava.updateTick(worldObj, tmpPos.x, tmpPos.y, tmpPos.z, rand);
-
-                                    if (++attackLavaCounter == 6) {
-                                        if (++attackLavaDone >= 4) {
-                                            attackLavaDone = 0;
-                                            hasFinished = true;
-                                        }
-
-                                        attackLavaCounter = 0;
-                                        attackLavaCurrentX = attackLavaCurrentY = attackLavaCurrentZ = 0;
-                                    }
-                                }
-                            }
-
-                            break;
-
-                        case ATTACK_BLAST_WAVE:
-                            if (currentAttackTime == 30) {
-                                for (Entity entity : (List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(
-                                        this,
-                                        boundingBox.expand(12D, 4D, 12D).offset(0D, -2D, 0D))) {
-                                    double dist = MathUtil.distance(entity.posX - posX, entity.posZ - posZ);
-                                    if (dist > 12D) continue;
-
-                                    double[] vec = DragonUtil
-                                            .getNormalizedVector(entity.posX - posX, entity.posZ - posZ);
-                                    double strength = 0.4D + (12D - dist) * 0.2D;
-                                    vec[0] *= strength;
-                                    vec[1] *= strength;
-
-                                    entity.attackEntityFrom(DamageSource.causeMobDamage(this), 13F);
-                                    if (entity instanceof EntityPlayer) PacketPipeline.sendToPlayer(
-                                            (EntityPlayer) entity,
-                                            new C07AddPlayerVelocity(vec[0], 0.4D, vec[1]));
-
-                                    entity.motionX += vec[0];
-                                    entity.motionY += 0.4D;
-                                    entity.motionZ += vec[1];
-                                }
-
-                                PacketPipeline.sendToAllAround(
-                                        this,
-                                        24D,
-                                        new C08PlaySound(
-                                                C08PlaySound.HAUNTEDMINER_ATTACK_BLAST,
-                                                posX,
-                                                posY,
-                                                posZ,
-                                                1.5F,
-                                                1F));
-                                BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
-
-                                for (int attempt = 0; attempt < MAX_FIRE_PLACEMENT_ATTEMPTS; attempt++) {
-                                    tmpPos.set(this).move(rand.nextInt(21) - 10, -1, rand.nextInt(21) - 10);
-                                    if (MathUtil.distance(tmpPos.x - posX, tmpPos.z - posZ) > 10D) continue;
-
-                                    for (int yAttempt = 0; yAttempt < MAX_FIRE_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
-                                        if (tmpPos.isAir(worldObj) && !testPos.set(tmpPos).moveDown().isAir(worldObj)) {
-                                            tmpPos.setBlock(worldObj, Blocks.fire);
-                                            break;
-                                        } else--tmpPos.y;
-                                    }
-                                }
-
-                                hasFinished = true;
-                            }
-
-                            break;
-
-                        default:
-                            hasFinished = true;
-                    }
-
-                    if (hasFinished || currentAttackTime > 120) {
-                        currentAttack = ATTACK_NONE;
-                        nextAttackTimer = (byte) (ATTACK_TIMER - 5 * worldObj.difficultySetting.getDifficultyId());
-                        currentAttackTime = 0;
-                        dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf((byte) 0));
-                    }
-                } else if (--nextAttackTimer <= 0) {
-                    currentAttack = (MathUtil.distance(target.posX - posX, target.posZ - posZ) < 7.5D
-                            && rand.nextInt(3) != 0) || rand.nextInt(6) == 0 ? ATTACK_BLAST_WAVE
-                                    : (rand.nextInt(4) != 0 ? ATTACK_PROJECTILES : ATTACK_LAVA);
-                    dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf(currentAttack));
-                }
-            }
+            updateCombat();
 
             if (target.isDead || (currentAttack == ATTACK_NONE && getDistanceToEntity(target) > MAX_TARGET_DISTANCE)) {
                 target = null;
@@ -367,6 +117,270 @@ public class EntityMobHauntedMiner extends EntityFlying implements IMob {
             }
         }
 
+        updateMovement();
+    }
+
+    private void updateWandering() {
+        if (--wanderResetTimer < WANDER_RESET_LIMIT || rand.nextInt(300) == 0
+                || (motionX == 0D && motionZ == 0D && rand.nextInt(20) == 0)) {
+            wanderResetTimer = 0;
+            BlockPosM tmpPos = BlockPosM.tmp();
+
+            for (int attempt = 0; attempt < MAX_WANDER_ATTEMPTS; attempt++) {
+                tmpPos.set(this).move(rand.nextInt(14) - rand.nextInt(14), 0, rand.nextInt(14) - rand.nextInt(14));
+
+                if (tmpPos.isAir(worldObj)) {
+                    while (tmpPos.moveDown().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
+                    if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
+                } else {
+                    while (!tmpPos.moveUp().isAir(worldObj) && Math.abs(posY - tmpPos.y) < WANDER_VERTICAL_RANGE);
+                    if (Math.abs(posY - tmpPos.y) >= WANDER_VERTICAL_RANGE) continue;
+                }
+
+                targetX = tmpPos.x + rand.nextDouble();
+                targetY = tmpPos.y + rand.nextDouble() * 0.2D + 3D;
+                targetZ = tmpPos.z + rand.nextDouble();
+                wanderResetTimer += 40;
+                break;
+            }
+
+            wanderResetTimer += rand.nextInt(40) + 20;
+        }
+    }
+
+    private void searchForTarget() {
+        if (rand.nextInt(50) == 0) {
+            List<Entity> entities = worldObj
+                    .getEntitiesWithinAABBExcludingEntity(this, boundingBox.expand(32D, 16D, 32D));
+
+            if (!entities.isEmpty()) {
+                Entity temp = entities.get(rand.nextInt(entities.size()));
+
+                if (temp instanceof EntityPlayer) {
+                    if (rand.nextInt(6) == 0) {
+                        InventoryPlayer inv = ((EntityPlayer) temp).inventory;
+                        int foundMiningStuff = 0;
+
+                        for (int a = 0; a < inv.mainInventory.length; a += rand.nextInt(3) + 1) {
+                            ItemStack is = inv.mainInventory[a];
+                            if (is == null) continue;
+
+                            Item item = is.getItem();
+                            if (item == ItemList.scorching_pickaxe || item instanceof ItemPickaxe)
+                                foundMiningStuff += 4;
+                            else if (item == Items.iron_ingot || item == Items.gold_ingot
+                                    || item == Items.diamond
+                                    || item == Items.redstone
+                                    || (item == Items.dye && is.getItemDamage() == 4)
+                                    || item == Items.emerald
+                                    || item == Items.coal
+                                    || item == ItemList.end_powder
+                                    || item == ItemList.igneous_rock
+                                    || item == ItemList.instability_orb
+                                    || item == ItemList.stardust)
+                                foundMiningStuff += 1 + (is.stackSize >> 3);
+                            else if (item instanceof ItemBlock
+                                    && ItemScorchingPickaxe.isBlockOre(((ItemBlock) item).field_150939_a))
+                                foundMiningStuff += 1 + (is.stackSize >> 3);
+                        }
+
+                        if (foundMiningStuff >= 13 + rand.nextInt(6)) target = (EntityPlayer) temp;
+                    }
+                } else if (temp instanceof EntityLivingBase && !(temp instanceof EntityEnderman)
+                        && !temp.isImmuneToFire()) {
+                            target = (EntityLivingBase) temp;
+                        }
+            }
+        }
+    }
+
+    private void updateCombat() {
+        if (!worldObj.isRemote) {
+            if (currentAttack != ATTACK_NONE) {
+                boolean hasFinished = false;
+                ++currentAttackTime;
+
+                switch (currentAttack) {
+                    case ATTACK_PROJECTILES:
+                        if (currentAttackTime == 50) {
+                            Vec3 look = getLookVec();
+
+                            look.rotateAroundY(MathUtil.toRad(36F));
+                            worldObj.spawnEntityInWorld(
+                                    new EntityProjectileMinerShot(
+                                            worldObj,
+                                            this,
+                                            posX + look.xCoord * 1.5D,
+                                            posY + 0.7D,
+                                            posZ + look.zCoord * 1.5D,
+                                            target));
+                            look.rotateAroundY(MathUtil.toRad(-72F));
+                            worldObj.spawnEntityInWorld(
+                                    new EntityProjectileMinerShot(
+                                            worldObj,
+                                            this,
+                                            posX + look.xCoord * 1.5D,
+                                            posY + 0.7D,
+                                            posZ + look.zCoord * 1.5D,
+                                            target));
+                            hasFinished = true;
+
+                            PacketPipeline.sendToAllAround(
+                                    this,
+                                    64D,
+                                    new C08PlaySound(C08PlaySound.SPAWN_FIREBALL, posX, posY, posZ, 2F, 1.8F));
+                        }
+
+                        break;
+
+                    case ATTACK_LAVA:
+                        if (currentAttackTime % LAVA_ATTACK_INTERVAL == 0) {
+                            currentAttackTime -= LAVA_ATTACK_INTERVAL;
+
+                            if (attackLavaCounter == 0) {
+                                attackLavaCounter = 1;
+                                BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
+
+                                for (int attempt = 0; attempt < MAX_LAVA_SEARCH_ATTEMPTS; attempt++) {
+                                    tmpPos.set(this).move(
+                                            rand.nextInt(5) - rand.nextInt(5),
+                                            4,
+                                            rand.nextInt(5) - rand.nextInt(5));
+
+                                    for (int yAttempt = 0; yAttempt < MAX_LAVA_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
+                                        if (tmpPos.isAir(worldObj)
+                                                && testPos.set(tmpPos).moveDown().getBlock(worldObj).isOpaqueCube()) {
+                                            attackLavaCurrentX = tmpPos.x;
+                                            attackLavaCurrentY = tmpPos.y - 2;
+                                            attackLavaCurrentZ = tmpPos.z;
+                                            attempt = 65;
+                                            break;
+                                        } else tmpPos.moveDown();
+                                    }
+                                }
+                            } else {
+                                BlockPosM tmpPos = BlockPosM.tmp();
+
+                                for (int px = -1; px <= 1; px++) {
+                                    for (int pz = -1; pz <= 1; pz++) {
+                                        if (px == 0 && pz == 0) continue;
+                                        tmpPos.set(
+                                                attackLavaCurrentX + px,
+                                                attackLavaCurrentY - 1 + attackLavaCounter,
+                                                attackLavaCurrentZ + pz);
+
+                                        Block block = tmpPos.getBlock(worldObj);
+
+                                        if (block == Blocks.flowing_lava || block == Blocks.lava) continue;
+                                        else if (!MathUtil.floatEquals(
+                                                block.getBlockHardness(worldObj, tmpPos.x, tmpPos.y, tmpPos.z),
+                                                -1F)) {
+                                                    tmpPos.setAir(worldObj);
+                                                    worldObj.playAuxSFX(
+                                                            2001,
+                                                            tmpPos.x,
+                                                            tmpPos.y,
+                                                            tmpPos.z,
+                                                            Block.getIdFromBlock(block));
+                                                }
+                                    }
+                                }
+
+                                tmpPos.set(
+                                        attackLavaCurrentX,
+                                        attackLavaCurrentY - 1 + attackLavaCounter,
+                                        attackLavaCurrentZ);
+
+                                tmpPos.setBlock(worldObj, Blocks.flowing_lava);
+                                for (int a = 0; a < 5; a++)
+                                    Blocks.flowing_lava.updateTick(worldObj, tmpPos.x, tmpPos.y, tmpPos.z, rand);
+
+                                if (++attackLavaCounter == 6) {
+                                    if (++attackLavaDone >= 4) {
+                                        attackLavaDone = 0;
+                                        hasFinished = true;
+                                    }
+
+                                    attackLavaCounter = 0;
+                                    attackLavaCurrentX = attackLavaCurrentY = attackLavaCurrentZ = 0;
+                                }
+                            }
+                        }
+
+                        break;
+
+                    case ATTACK_BLAST_WAVE:
+                        if (currentAttackTime == 30) {
+                            for (Entity entity : (List<Entity>) worldObj.getEntitiesWithinAABBExcludingEntity(
+                                    this,
+                                    boundingBox.expand(12D, 4D, 12D).offset(0D, -2D, 0D))) {
+                                double dist = MathUtil.distance(entity.posX - posX, entity.posZ - posZ);
+                                if (dist > 12D) continue;
+
+                                double[] vec = DragonUtil.getNormalizedVector(entity.posX - posX, entity.posZ - posZ);
+                                double strength = 0.4D + (12D - dist) * 0.2D;
+                                vec[0] *= strength;
+                                vec[1] *= strength;
+
+                                entity.attackEntityFrom(DamageSource.causeMobDamage(this), 13F);
+                                if (entity instanceof EntityPlayer) PacketPipeline.sendToPlayer(
+                                        (EntityPlayer) entity,
+                                        new C07AddPlayerVelocity(vec[0], 0.4D, vec[1]));
+
+                                entity.motionX += vec[0];
+                                entity.motionY += 0.4D;
+                                entity.motionZ += vec[1];
+                            }
+
+                            PacketPipeline.sendToAllAround(
+                                    this,
+                                    24D,
+                                    new C08PlaySound(
+                                            C08PlaySound.HAUNTEDMINER_ATTACK_BLAST,
+                                            posX,
+                                            posY,
+                                            posZ,
+                                            1.5F,
+                                            1F));
+                            BlockPosM testPos = new BlockPosM(), tmpPos = BlockPosM.tmp();
+
+                            for (int attempt = 0; attempt < MAX_FIRE_PLACEMENT_ATTEMPTS; attempt++) {
+                                tmpPos.set(this).move(rand.nextInt(21) - 10, -1, rand.nextInt(21) - 10);
+                                if (MathUtil.distance(tmpPos.x - posX, tmpPos.z - posZ) > 10D) continue;
+
+                                for (int yAttempt = 0; yAttempt < MAX_FIRE_VERTICAL_SEARCH_ATTEMPTS; yAttempt++) {
+                                    if (tmpPos.isAir(worldObj) && !testPos.set(tmpPos).moveDown().isAir(worldObj)) {
+                                        tmpPos.setBlock(worldObj, Blocks.fire);
+                                        break;
+                                    } else--tmpPos.y;
+                                }
+                            }
+
+                            hasFinished = true;
+                        }
+
+                        break;
+
+                    default:
+                        hasFinished = true;
+                }
+
+                if (hasFinished || currentAttackTime > 120) {
+                    currentAttack = ATTACK_NONE;
+                    nextAttackTimer = (byte) (ATTACK_TIMER - 5 * worldObj.difficultySetting.getDifficultyId());
+                    currentAttackTime = 0;
+                    dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf((byte) 0));
+                }
+            } else if (--nextAttackTimer <= 0) {
+                currentAttack = (MathUtil.distance(target.posX - posX, target.posZ - posZ) < 7.5D
+                        && rand.nextInt(3) != 0) || rand.nextInt(6) == 0 ? ATTACK_BLAST_WAVE
+                                : (rand.nextInt(4) != 0 ? ATTACK_PROJECTILES : ATTACK_LAVA);
+                dataWatcher.updateObject(ATTACK_WATCHER_ID, Byte.valueOf(currentAttack));
+            }
+        }
+    }
+
+    private void updateMovement() {
         double speed = 0.075D;
 
         if (target != null) {

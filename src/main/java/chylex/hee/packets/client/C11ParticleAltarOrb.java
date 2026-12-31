@@ -25,7 +25,7 @@ public class C11ParticleAltarOrb extends AbstractClientPacket {
         this(altar, targetX, targetY, targetZ, (byte) 1);
     }
 
-    public C11ParticleAltarOrb(TileEntityEssenceAltar altar, double targetX, double targetY, double targetZ,
+    private C11ParticleAltarOrb(TileEntityEssenceAltar altar, double targetX, double targetY, double targetZ,
             byte amount) {
         this.startX = altar.xCoord + 0.5D;
         this.startY = altar.yCoord + 0.5D;

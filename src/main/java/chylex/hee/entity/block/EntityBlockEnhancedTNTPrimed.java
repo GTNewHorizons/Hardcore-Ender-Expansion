@@ -77,6 +77,20 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
             fuse = NOCLIP_FUSE_TICKS;
         }
 
+        updateMovement();
+
+        if (fuse-- == EXPLOSION_SYNC_FUSE_TICKS || (fuse == 0 && tntEnhancements.contains(TNTEnhancements.NO_FUSE)))
+            dataWatcher.updateObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 1));
+
+        if (fuse <= 0) {
+            setDead();
+            if (!worldObj.isRemote) explode();
+        } else worldObj.spawnParticle("smoke", posX, posY + 0.5D, posZ, 0D, 0D, 0D);
+
+        setPosition(posX, posY, posZ);
+    }
+
+    private void updateMovement() {
         lastTickPosX = posX;
         lastTickPosY = posY;
         lastTickPosZ = posZ;
@@ -105,16 +119,6 @@ public class EntityBlockEnhancedTNTPrimed extends EntityTNTPrimed {
             motionZ *= 0.7D;
             motionY *= -0.5D;
         }
-
-        if (fuse-- == EXPLOSION_SYNC_FUSE_TICKS || (fuse == 0 && tntEnhancements.contains(TNTEnhancements.NO_FUSE)))
-            dataWatcher.updateObject(EXPLOSION_WATCHER_ID, Byte.valueOf((byte) 1));
-
-        if (fuse <= 0) {
-            setDead();
-            if (!worldObj.isRemote) explode();
-        } else worldObj.spawnParticle("smoke", posX, posY + 0.5D, posZ, 0D, 0D, 0D);
-
-        setPosition(posX, posY, posZ);
     }
 
     private void explode() {

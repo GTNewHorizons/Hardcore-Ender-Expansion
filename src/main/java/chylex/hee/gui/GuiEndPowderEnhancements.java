@@ -152,7 +152,7 @@ public class GuiEndPowderEnhancements extends GuiContainer implements ITooltipRe
         }
     }
 
-    private void drawRectangle(int x1, int y1, int x2, int y2, int color) {
+    private static void drawRectangle(int x1, int y1, int x2, int y2, int color) {
         GL11.glColorMask(true, true, true, false);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
@@ -161,7 +161,7 @@ public class GuiEndPowderEnhancements extends GuiContainer implements ITooltipRe
         GL11.glEnable(GL11.GL_LIGHTING);
     }
 
-    private boolean checkRect(int mouseX, int mouseY, int x, int y, int w, int h) {
+    private static boolean checkRect(int mouseX, int mouseY, int x, int y, int w, int h) {
         return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
     }
 

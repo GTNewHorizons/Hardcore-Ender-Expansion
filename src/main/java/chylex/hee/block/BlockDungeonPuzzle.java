@@ -61,7 +61,7 @@ public class BlockDungeonPuzzle extends Block implements IBlockSubtypes {
         return (meta & 1) == 0 ? meta + 1 : meta - 1;
     }
 
-    public static final boolean isLit(int meta) {
+    private static final boolean isLit(int meta) {
         return (meta & 1) != 0;
     }
 

@@ -1461,40 +1461,40 @@ public final class KnowledgeRegistrations {
         }
     }
 
-    public static KnowledgeObject<ObjectBlock> create(Block block) {
+    private static KnowledgeObject<ObjectBlock> create(Block block) {
         return new KnowledgeObject<>(new ObjectBlock(block));
     }
 
-    public static KnowledgeObject<ObjectBlock> create(Block block, String tooltip) {
+    private static KnowledgeObject<ObjectBlock> create(Block block, String tooltip) {
         return new KnowledgeObject<>(new ObjectBlock(block), tooltip);
     }
 
-    public static KnowledgeObject<ObjectBlock> create(Block block, int metadata) {
+    private static KnowledgeObject<ObjectBlock> create(Block block, int metadata) {
         return new KnowledgeObject<>(new ObjectBlock(block, metadata));
     }
 
-    public static KnowledgeObject<ObjectItem> create(Item item) {
+    private static KnowledgeObject<ObjectItem> create(Item item) {
         return new KnowledgeObject<>(new ObjectItem(item));
     }
 
-    public static KnowledgeObject<ObjectItem> create(Item item, String tooltip) {
+    private static KnowledgeObject<ObjectItem> create(Item item, String tooltip) {
         return new KnowledgeObject<>(new ObjectItem(item), tooltip);
     }
 
-    public static KnowledgeObject<ObjectMob> create(Class<? extends EntityLiving> mobClass) {
+    private static KnowledgeObject<ObjectMob> create(Class<? extends EntityLiving> mobClass) {
         return new KnowledgeObject<>(new ObjectMob(mobClass));
     }
 
-    public static KnowledgeObject<ObjectDummy> dummy(String identifier, ItemStack itemToRender, String tooltip) {
+    private static KnowledgeObject<ObjectDummy> dummy(String identifier, ItemStack itemToRender, String tooltip) {
         return new KnowledgeObject<>(new ObjectDummy(identifier), itemToRender, tooltip);
     }
 
-    public static KnowledgeObject<? extends IKnowledgeObjectInstance<?>> link(
+    private static KnowledgeObject<? extends IKnowledgeObjectInstance<?>> link(
             KnowledgeObject<? extends IKnowledgeObjectInstance<?>> object) {
         return new LinkedKnowledgeObject<>(object);
     }
 
-    public static KnowledgeObject<? extends IKnowledgeObjectInstance<?>> link(
+    private static KnowledgeObject<? extends IKnowledgeObjectInstance<?>> link(
             KnowledgeObject<? extends IKnowledgeObjectInstance<?>> object, ItemStack itemToRender, String tooltip) {
         return new LinkedKnowledgeObject<>(object, itemToRender, tooltip);
     }

@@ -18,7 +18,7 @@ public class EntityItemAltar extends EntityItem {
     private static final int PICKUP_DELAY_TICKS = 50;
 
     public byte pedestalUpdate;
-    public byte essenceType;
+    private byte essenceType;
     public boolean hasChanged = false;
 
     public EntityItemAltar(World world) {

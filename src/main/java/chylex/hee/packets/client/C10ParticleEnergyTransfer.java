@@ -42,7 +42,7 @@ public class C10ParticleEnergyTransfer extends AbstractClientPacket {
         effType = 1;
     }
 
-    public C10ParticleEnergyTransfer(double startX, double startY, double startZ, double targetX, double targetY,
+    private C10ParticleEnergyTransfer(double startX, double startY, double startZ, double targetX, double targetY,
             double targetZ, byte red, byte green, byte blue) {
         this.startX = startX;
         this.startY = startY;
@@ -110,7 +110,7 @@ public class C10ParticleEnergyTransfer extends AbstractClientPacket {
     /**
      * Helper method that returns random number between -1 and 1 multiplied by number provided.
      */
-    private double rand(Random rand, double maxOffset) {
+    private static double rand(Random rand, double maxOffset) {
         return (rand.nextDouble() - rand.nextDouble()) * maxOffset;
     }
 }

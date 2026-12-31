@@ -14,7 +14,7 @@ import gnu.trove.list.array.TFloatArrayList;
 
 public final class CharmEventsClient {
 
-    public static float[] getProp(String prop) {
+    private static float[] getProp(String prop) {
         CharmPouchInfo info = CharmPouchHandlerClient.getActivePouch();
         if (info == null) return ArrayUtils.EMPTY_FLOAT_ARRAY;
 
@@ -27,7 +27,7 @@ public final class CharmEventsClient {
         return values.toArray();
     }
 
-    public static float getPropPercentIncrease(String prop, float baseValue) {
+    private static float getPropPercentIncrease(String prop, float baseValue) {
         float finalValue = 0;
         for (float propertyValue : getProp(prop)) finalValue += (propertyValue * baseValue) - baseValue;
         return finalValue;

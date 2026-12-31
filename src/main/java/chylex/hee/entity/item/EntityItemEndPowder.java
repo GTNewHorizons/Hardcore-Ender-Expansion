@@ -38,6 +38,10 @@ public class EntityItemEndPowder extends EntityItem {
     public void onUpdate() {
         super.onUpdate();
 
+        updateAmuletCrafting();
+    }
+
+    private void updateAmuletCrafting() {
         if (++checkTimer > CHECK_INTERVAL_THRESHOLD) {
             checkTimer = 0;
             if (!isInsideOfMaterial(BlockEnderGoo.enderGoo)) return;

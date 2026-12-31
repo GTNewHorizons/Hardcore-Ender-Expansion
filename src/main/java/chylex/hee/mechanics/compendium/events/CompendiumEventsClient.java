@@ -124,7 +124,7 @@ public final class CompendiumEventsClient {
         Minecraft.getMinecraft().gameSettings.loadOptions();
     }
 
-    private void displayAchievement(Achievement achievement) {
+    private static void displayAchievement(Achievement achievement) {
         Minecraft.getMinecraft().guiAchievement.func_146255_b(achievement);
         instance.achievementTimer = ACHIEVEMENT_DISPLAY_DURATION;
     }

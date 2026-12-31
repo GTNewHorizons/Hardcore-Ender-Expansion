@@ -348,7 +348,7 @@ public class StructureDungeonPuzzle extends AbstractIslandStructure {
         return false;
     }
 
-    private int pickBlock(int meta, Random rand) {
+    private static int pickBlock(int meta, Random rand) {
         return rand.nextInt(9) < 7 ? BlockDungeonPuzzle.getUnlit(meta)
                 : BlockDungeonPuzzle.toggleState(BlockDungeonPuzzle.getUnlit(meta));
     }

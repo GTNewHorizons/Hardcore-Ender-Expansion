@@ -146,7 +146,7 @@ public class PacketPipeline {
     }
 
     @SideOnly(Side.CLIENT)
-    private EntityPlayer getClientPlayer() {
+    private static EntityPlayer getClientPlayer() {
         return Minecraft.getMinecraft().thePlayer;
     }
 

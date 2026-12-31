@@ -99,7 +99,7 @@ public class BlobPopulatorEndermanSpawner extends BlobPopulator {
         }
     }
 
-    private boolean isAirAdjacent(DecoratorFeatureGenerator gen, int x, int y, int z) {
+    private static boolean isAirAdjacent(DecoratorFeatureGenerator gen, int x, int y, int z) {
         return gen.getBlock(x - 1, y, z) == Blocks.air || gen.getBlock(x + 1, y, z) == Blocks.air
                 || gen.getBlock(x, y - 1, z) == Blocks.air
                 || gen.getBlock(x, y + 1, z) == Blocks.air

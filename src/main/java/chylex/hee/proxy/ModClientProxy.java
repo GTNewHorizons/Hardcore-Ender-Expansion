@@ -154,6 +154,18 @@ public class ModClientProxy extends ModCommonProxy {
     public void registerRenderers() {
         Stopwatch.time("ModClientProxy - renderers");
 
+        registerBlockRenderers();
+
+        registerTileAndItemRenderers();
+
+        registerEntityRenderers();
+
+        Stopwatch.finish("ModClientProxy - renderers");
+
+        Baconizer.load();
+    }
+
+    private static void registerBlockRenderers() {
         renderIdObsidianSpecial = RenderingRegistry.getNextAvailableRenderId();
         renderIdFlowerPot = RenderingRegistry.getNextAvailableRenderId();
         renderIdSpookyLeaves = RenderingRegistry.getNextAvailableRenderId();
@@ -167,7 +179,9 @@ public class ModClientProxy extends ModCommonProxy {
         RenderingRegistry.registerBlockHandler(new RenderBlockCrossedDecoration());
         RenderingRegistry.registerBlockHandler(new RenderBlockVoidChest());
         RenderingRegistry.registerBlockHandler(new RenderBlockTransportBeacon());
+    }
 
+    private static void registerTileAndItemRenderers() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEssenceAltar.class, new RenderTileEssenceAltar());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndermanHead.class, new RenderTileEndermanHead());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCustomSpawner.class, new RenderTileCustomSpawner());
@@ -178,7 +192,9 @@ public class ModClientProxy extends ModCommonProxy {
 
         MinecraftForgeClient
                 .registerItemRenderer(Item.getItemFromBlock(BlockList.void_chest), new RenderItemVoidChest());
+    }
 
+    private static void registerEntityRenderers() {
         RenderingRegistry.registerEntityRenderingHandler(EntityBossDragon.class, new RenderBossDragon());
         RenderingRegistry.registerEntityRenderingHandler(EntityBossEnderDemon.class, new RenderBossEnderDemon());
 
@@ -249,10 +265,6 @@ public class ModClientProxy extends ModCommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityTechnicalPuzzleSolved.class, new RenderNothing());
         RenderingRegistry.registerEntityRenderingHandler(EntityTechnicalCurseBlock.class, new RenderNothing());
         RenderingRegistry.registerEntityRenderingHandler(EntityTechnicalCurseEntity.class, new RenderNothing());
-
-        Stopwatch.finish("ModClientProxy - renderers");
-
-        Baconizer.load();
     }
 
     @Override

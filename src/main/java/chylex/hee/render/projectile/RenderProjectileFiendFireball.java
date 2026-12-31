@@ -73,12 +73,12 @@ public class RenderProjectileFiendFireball extends Render {
         return TextureMap.locationItemsTexture;
     }
 
-    private double getX(EntityProjectileFiendFireball fireball, float partialTickTime) {
+    private static double getX(EntityProjectileFiendFireball fireball, float partialTickTime) {
         return fireball.prevActualPosX + (fireball.actualPosX - fireball.prevActualPosX) * partialTickTime
                 - RenderManager.renderPosX;
     }
 
-    private double getZ(EntityProjectileFiendFireball fireball, float partialTickTime) {
+    private static double getZ(EntityProjectileFiendFireball fireball, float partialTickTime) {
         return fireball.prevActualPosZ + (fireball.actualPosZ - fireball.prevActualPosZ) * partialTickTime
                 - RenderManager.renderPosZ;
     }

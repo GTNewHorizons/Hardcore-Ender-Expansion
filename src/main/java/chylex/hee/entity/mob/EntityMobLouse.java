@@ -120,6 +120,20 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
             }
         }
 
+        updateArmorRegeneration();
+
+        if (teleportTimer > 0) --teleportTimer;
+
+        updateHealthRegeneration();
+
+        if (entityToAttack != null && entityToAttack.posY > posY + 1.3D
+                && MathUtil.distance(posX - entityToAttack.posX, posZ - entityToAttack.posZ) <= 3D
+                && (getDistanceToEntity(entityToAttack) < CLOSE_TARGET_DISTANCE || canEntityBeSeen(entityToAttack))) {
+            jump();
+        }
+    }
+
+    private void updateArmorRegeneration() {
         if (armorCapacity > 0) {
             if (armorRegenTimer > 0) --armorRegenTimer;
             else if (armor < armorCapacity) {
@@ -127,9 +141,9 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
                 else armorRegenTimer = (byte) (10 - 2 * louseData.attribute(EnumLouseAttribute.ARMOR));
             }
         }
+    }
 
-        if (teleportTimer > 0) --teleportTimer;
-
+    private void updateHealthRegeneration() {
         if (regenLevel > 1 && getHealth() < getMaxHealth() && ++regenTimer >= 32 - 8 * regenLevel && !isDead) {
             setHealth(getHealth() + 1);
             regenTimer = 0;
@@ -155,12 +169,6 @@ public class EntityMobLouse extends EntityMob implements IIgnoreEnderGoo {
                     }
                 }
             }
-        }
-
-        if (entityToAttack != null && entityToAttack.posY > posY + 1.3D
-                && MathUtil.distance(posX - entityToAttack.posX, posZ - entityToAttack.posZ) <= 3D
-                && (getDistanceToEntity(entityToAttack) < CLOSE_TARGET_DISTANCE || canEntityBeSeen(entityToAttack))) {
-            jump();
         }
     }
 

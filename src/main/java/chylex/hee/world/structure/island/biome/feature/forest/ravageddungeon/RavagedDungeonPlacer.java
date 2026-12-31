@@ -680,106 +680,15 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
 
             switch (design) {
                 case GOO_FOUNTAINS:
-                    for (int a = 0; a < 2; a++) {
-                        for (int b = 0; b < 2; b++) {
-                            world.setBlock(x - 6 + 12 * a, y + hallHeight, z - 6 + 12 * b, BlockList.ender_goo);
-                            world.setBlock(x - 6 + 12 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 5 + 10 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 4 + 8 * a, y + 1, z - 4 + 8 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 3 + 6 * a, y + 1, z - 5 + 10 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 6 + 12 * b, BlockList.ravaged_brick_slab);
-                        }
-                    }
-
-                    world.setBlock(x, y + hallHeight, z, BlockList.ender_goo);
-                    world.setBlock(x, y + 1, z, BlockList.custom_spawner, 3);
-
-                    for (int a = 0; a < 2; a++) {
-                        for (int b = 0; b < 2; b++) {
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 3 + 6 * a, y + 1, z - 1 + 2 * b, BlockList.ravaged_brick_slab);
-                            world.setBlock(x - 1 + 2 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_slab);
-                        }
-
-                        world.setBlock(x - 3 + 6 * a, y + 1, z, BlockList.ravaged_brick_slab);
-                        world.setBlock(x, y + 1, z - 3 + 6 * a, BlockList.ravaged_brick_slab);
-                    }
-
+                    generateGooFountains(world, rand, x, y, z);
                     break;
 
                 case CARPET_TARGET:
-                    int color;
-
-                    switch (rand.nextInt(4)) {
-                        case 0:
-                            color = 10;
-                            break; // purple
-                        case 1:
-                            color = 14;
-                            break; // red
-                        case 2:
-                            color = 15;
-                            break; // black
-                        default:
-                            color = 0;
-                            break; // white
-                    }
-
-                    for (int a = -6; a <= 6; a++) {
-                        world.setBlock(x + a, y + 1, z - 6, Blocks.carpet, color);
-                        world.setBlock(x + a, y + 1, z + 6, Blocks.carpet, color);
-                    }
-
-                    for (int a = -4; a <= 4; a++) {
-                        world.setBlock(x + a, y + 1, z - 4, Blocks.carpet, color);
-                        world.setBlock(x + a, y + 1, z + 4, Blocks.carpet, color);
-                    }
-
-                    for (int a = -2; a <= 2; a++) {
-                        world.setBlock(x + a, y + 1, z - 2, Blocks.carpet, color);
-                        world.setBlock(x + a, y + 1, z + 2, Blocks.carpet, color);
-                    }
-
-                    for (int a = -5; a <= 5; a++) {
-                        world.setBlock(x - 6, y + 1, z + a, Blocks.carpet, color);
-                        world.setBlock(x + 6, y + 1, z + a, Blocks.carpet, color);
-                    }
-
-                    for (int a = -3; a <= 3; a++) {
-                        world.setBlock(x - 4, y + 1, z + a, Blocks.carpet, color);
-                        world.setBlock(x + 4, y + 1, z + a, Blocks.carpet, color);
-                    }
-
-                    for (int a = -1; a <= 1; a++) {
-                        world.setBlock(x - 2, y + 1, z + a, Blocks.carpet, color);
-                        world.setBlock(x + 2, y + 1, z + a, Blocks.carpet, color);
-                    }
-
-                    for (DungeonDir dir : DungeonDir.values) {
-                        if (room.checkConnection(dir)) {
-                            for (int ax1 = -1; ax1 <= 1; ax1++) {
-                                for (int ax2 = 2; ax2 <= 6; ax2++) {
-                                    world.setBlock(x + rotX(dir, ax1, ax2), y + 1, z + rotZ(dir, ax1, ax2), Blocks.air);
-                                }
-                            }
-                        }
-                    }
-
+                    generateCarpetTarget(world, rand, x, y, z, room);
                     break;
 
                 case SCATTERED_SPAWNERS_WITH_COAL:
-                    for (int attempt = 0, attemptAmount = rand.nextInt(3) + 4 + level * 2, xx, zz,
-                            spawnerMeta = rand.nextBoolean() ? BlockCustomSpawner.metaRavagedLouse
-                                    : BlockCustomSpawner.metaRavagedSilverfish; attempt < attemptAmount; attempt++) {
-                        xx = x + rand.nextInt(5) - rand.nextInt(5);
-                        zz = z + rand.nextInt(5) - rand.nextInt(5);
-
-                        world.setBlock(xx, y + 1, zz, BlockList.custom_spawner, spawnerMeta);
-                        if (spawnerMeta == BlockCustomSpawner.metaRavagedLouse)
-                            world.setTileEntityGenerator(xx, y + 1, zz, "louseSpawner", this);
-                        world.setBlock(xx, y + 2, zz, Blocks.coal_block);
-                    }
-
+                    generateScatteredSpawners(world, rand, x, y, z);
                     break;
 
                 case ENCASED_CUBICLE:
@@ -833,106 +742,11 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                     break;
 
                 case TERRARIUM:
-                    for (int a = 0; a < 2; a++) {
-                        for (int b = 0; b < 2; b++) {
-                            for (int c = 6; c >= 2; c--) {
-                                world.setBlock(x - c + 2 * c * a, y + 1, z - 6 + 12 * b, Blocks.dirt, 2);
-                                world.setBlock(x - c + 2 * c * a, y + 1, z - 5 + 10 * b, Blocks.dirt, 2);
-                                world.setBlock(x - c + 2 * c * a, y + 1, z - 4 + 8 * b, Blocks.dirt, 2);
-                            }
-
-                            world.setBlock(x - 6 + 12 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
-                            world.setBlock(x - 5 + 10 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
-                            world.setBlock(x - 4 + 8 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
-
-                            world.setBlock(x - 6 + 12 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 5 + 10 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 4 + 8 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 3 + 6 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 3 + 6 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 4 + 8 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 5 + 10 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 2 + 4 * a, y + 1, z - 6 + 12 * b, BlockList.ravaged_brick_glow);
-
-                            for (int yy = y + 2; yy <= y + hallHeight; yy++) {
-                                for (int c = 3; c <= 6; c++) {
-                                    world.setBlock(x - c + 2 * c * a, yy, z - 2 + 4 * b, Blocks.stained_glass, 14);
-                                    world.setBlock(x - 2 + 4 * a, yy, z - c + 2 * c * b, Blocks.stained_glass, 14);
-                                }
-                            }
-
-                            int plants = 5 + rand.nextInt(9);
-
-                            for (int plant = 0, xx, zz; plant < plants; plant++) {
-                                xx = x - 6 + 9 * a + rand.nextInt(4);
-                                zz = z - 6 + 9 * b + rand.nextInt(4);
-
-                                if (world.getBlock(xx, y + 1, zz) == Blocks.dirt) {
-                                    Block plantBlock;
-                                    int plantMeta = 0;
-
-                                    switch (rand.nextInt(11)) {
-                                        case 0:
-                                        case 1:
-                                            plantBlock = Blocks.sapling;
-                                            plantMeta = rand.nextBoolean() ? 2 : 0; // birch & oak sapling
-                                            break;
-
-                                        case 2:
-                                            plantBlock = Blocks.yellow_flower; // dandelion
-                                            break;
-
-                                        case 3:
-                                        case 4:
-                                            plantBlock = Blocks.tallgrass;
-                                            plantMeta = rand.nextBoolean() ? 1 : 2; // tall grass & fern
-                                            break;
-
-                                        case 5:
-                                            plantBlock = rand.nextBoolean() ? Blocks.brown_mushroom
-                                                    : Blocks.red_mushroom; // mushrooms are a little more rare
-                                            break;
-
-                                        default: // 6,7,8,9,10
-                                            plantBlock = Blocks.red_flower;
-                                            plantMeta = rand.nextInt(5); // poppy, blue orchid, allium, azure bluet
-                                            if (plantMeta == 4) plantMeta = 8; // oxeye daisy
-                                            break;
-                                    }
-
-                                    world.setBlock(xx, y + 2, zz, plantBlock, plantMeta);
-                                }
-                            }
-                        }
-                    }
-
+                    generateTerrarium(world, rand, x, y, z);
                     break;
 
                 case RUINS:
-                    for (int attempt = 0, attemptAmount = 28 + rand.nextInt(12), placedChests = 0, xx, zz; attempt
-                            < attemptAmount; attempt++) {
-                        xx = x + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
-                        zz = z + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
-
-                        if (!world.isAir(xx, y + 1, zz)) continue;
-
-                        int height = rand.nextInt(3);
-                        for (int yy = y + 1; yy <= y + 1 + height; yy++) {
-                            if (rand.nextInt(8 - level) == 0) world.setBlock(xx, yy, zz, BlockList.custom_spawner, 3);
-                            else world.setBlock(xx, yy, zz, BlockList.ravaged_brick);
-                        }
-
-                        if (rand.nextInt(3) == 0) world.setBlock(xx, y + 2 + height, zz, BlockList.ravaged_brick_slab);
-                        else if (rand.nextInt(4) == 0)
-                            world.setBlock(xx, y + 2 + height, zz, BlockList.ravaged_brick_stairs, rand.nextInt(4));
-                        else if (placedChests < 2 && height < 2 && rand.nextInt(4 + placedChests * 2) == 0) {
-                            world.setBlock(xx, y + 2 + height, zz, Blocks.chest);
-                            world.setTileEntityGenerator(xx, y + 2 + height, zz, "ruinChest", this);
-                            ++placedChests;
-                        }
-                    }
-
+                    generateRuinedRoom(world, rand, x, y, z);
                     break;
 
                 case FOUR_SPAWNERS:
@@ -979,128 +793,331 @@ public final class RavagedDungeonPlacer implements ITileEntityGenerator {
                     break;
 
                 case GLOWING_ROOM:
-                    int[] pillarX = new int[] { -6, -2, 2, 6, -6, 6, -6, 6, -6, -2, 2, 6 },
-                            pillarZ = new int[] { -6, -6, -6, -6, -2, -2, 2, 2, 6, 6, 6, 6 };
-
-                    for (int a = 0; a < pillarX.length; a++) {
-                        for (int yy = y + 1; yy <= y + hallHeight; yy++) {
-                            world.setBlock(x + pillarX[a], yy, z + pillarZ[a], BlockList.ravaged_brick_glow);
-                        }
-                    }
-
-                    if (rand.nextBoolean()) { // fences
-                        for (int yy = y + 1; yy <= y + hallHeight; yy++) {
-                            for (int xx = x - 5; xx <= x + 5; xx++) {
-                                if (world.isAir(xx, yy, z - 6))
-                                    world.setBlock(xx, yy, z - 6, BlockList.ravaged_brick_fence);
-                                if (world.isAir(xx, yy, z + 6))
-                                    world.setBlock(xx, yy, z + 6, BlockList.ravaged_brick_fence);
-                            }
-
-                            for (int zz = z - 5; zz <= z + 5; zz++) {
-                                if (world.isAir(x - 6, yy, zz))
-                                    world.setBlock(x - 6, yy, zz, BlockList.ravaged_brick_fence);
-                                if (world.isAir(x + 6, yy, zz))
-                                    world.setBlock(x + 6, yy, zz, BlockList.ravaged_brick_fence);
-                            }
-
-                            for (DungeonDir checkDir : DungeonDir.values) {
-                                if (room.checkConnection(checkDir)) {
-                                    for (int ax1 = -1; ax1 <= 1; ax1++) {
-                                        world.setBlock(
-                                                x + rotX(checkDir, ax1, -6),
-                                                yy,
-                                                z + rotZ(checkDir, ax1, -6),
-                                                Blocks.air);
-                                    }
-                                }
-                            }
-                        }
-                    }
-
+                    generateGlowingRoom(world, rand, x, y, z, room);
                     break;
 
                 case BOWLS:
-                    int bowlFill = rand.nextInt(4);
-
-                    for (int a = 0; a < 2; a++) {
-                        for (int b = 0; b < 2; b++) {
-                            world.setBlock(x - 5 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 4 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 3 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 2 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 5 + 7 * a, y + 1, z - 4 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 5 + 7 * a, y + 1, z - 3 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 5 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 3 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 4 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 2 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick_glow);
-                            world.setBlock(x - 2 + 7 * a, y + 1, z - 3 + 7 * b, BlockList.ravaged_brick);
-                            world.setBlock(x - 2 + 7 * a, y + 1, z - 4 + 7 * b, BlockList.ravaged_brick);
-
-                            switch (bowlFill) {
-                                case 0:
-                                case 1:
-                                case 2:
-                                    world.setBlock(
-                                            x - 4 + 7 * a,
-                                            y + 1,
-                                            z - 4 + 7 * b,
-                                            bowlFill == 0 ? BlockList.ender_goo
-                                                    : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
-                                    world.setBlock(
-                                            x - 3 + 7 * a,
-                                            y + 1,
-                                            z - 4 + 7 * b,
-                                            bowlFill == 0 ? BlockList.ender_goo
-                                                    : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
-                                    world.setBlock(
-                                            x - 3 + 7 * a,
-                                            y + 1,
-                                            z - 3 + 7 * b,
-                                            bowlFill == 0 ? BlockList.ender_goo
-                                                    : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
-                                    world.setBlock(
-                                            x - 4 + 7 * a,
-                                            y + 1,
-                                            z - 3 + 7 * b,
-                                            bowlFill == 0 ? BlockList.ender_goo
-                                                    : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
-                                    break;
-
-                                case 3:
-                                    world.setBlock(
-                                            x - 4 + 7 * a,
-                                            y + 1,
-                                            z - 4 + 7 * b,
-                                            (a ^ b) == 1 ? BlockList.custom_spawner : Blocks.coal_block,
-                                            (a ^ b) == 1 ? 3 : 0);
-                                    world.setBlock(
-                                            x - 3 + 7 * a,
-                                            y + 1,
-                                            z - 4 + 7 * b,
-                                            (a ^ b) == 0 ? BlockList.custom_spawner : Blocks.coal_block,
-                                            (a ^ b) == 0 ? 3 : 0);
-                                    world.setBlock(
-                                            x - 3 + 7 * a,
-                                            y + 1,
-                                            z - 3 + 7 * b,
-                                            (a ^ b) == 1 ? BlockList.custom_spawner : Blocks.coal_block,
-                                            (a ^ b) == 1 ? 3 : 0);
-                                    world.setBlock(
-                                            x - 4 + 7 * a,
-                                            y + 1,
-                                            z - 3 + 7 * b,
-                                            (a ^ b) == 0 ? BlockList.custom_spawner : Blocks.coal_block,
-                                            (a ^ b) == 0 ? 3 : 0);
-                                    break;
-                            }
-                        }
-                    }
-
+                    generateBowlRoom(world, rand, x, y, z);
                     break;
 
                 default:
+            }
+        }
+    }
+
+    private void generateGooFountains(LargeStructureWorld world, Random rand, int x, int y, int z) {
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                world.setBlock(x - 6 + 12 * a, y + hallHeight, z - 6 + 12 * b, BlockList.ender_goo);
+                world.setBlock(x - 6 + 12 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 5 + 10 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 4 + 8 * a, y + 1, z - 4 + 8 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 3 + 6 * a, y + 1, z - 5 + 10 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 6 + 12 * b, BlockList.ravaged_brick_slab);
+            }
+        }
+
+        world.setBlock(x, y + hallHeight, z, BlockList.ender_goo);
+        world.setBlock(x, y + 1, z, BlockList.custom_spawner, 3);
+
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 3 + 6 * a, y + 1, z - 1 + 2 * b, BlockList.ravaged_brick_slab);
+                world.setBlock(x - 1 + 2 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_slab);
+            }
+
+            world.setBlock(x - 3 + 6 * a, y + 1, z, BlockList.ravaged_brick_slab);
+            world.setBlock(x, y + 1, z - 3 + 6 * a, BlockList.ravaged_brick_slab);
+        }
+    }
+
+    private void generateCarpetTarget(LargeStructureWorld world, Random rand, int x, int y, int z,
+            DungeonElement room) {
+        int color;
+
+        switch (rand.nextInt(4)) {
+            case 0:
+                color = 10;
+                break; // purple
+            case 1:
+                color = 14;
+                break; // red
+            case 2:
+                color = 15;
+                break; // black
+            default:
+                color = 0;
+                break; // white
+        }
+
+        for (int a = -6; a <= 6; a++) {
+            world.setBlock(x + a, y + 1, z - 6, Blocks.carpet, color);
+            world.setBlock(x + a, y + 1, z + 6, Blocks.carpet, color);
+        }
+
+        for (int a = -4; a <= 4; a++) {
+            world.setBlock(x + a, y + 1, z - 4, Blocks.carpet, color);
+            world.setBlock(x + a, y + 1, z + 4, Blocks.carpet, color);
+        }
+
+        for (int a = -2; a <= 2; a++) {
+            world.setBlock(x + a, y + 1, z - 2, Blocks.carpet, color);
+            world.setBlock(x + a, y + 1, z + 2, Blocks.carpet, color);
+        }
+
+        for (int a = -5; a <= 5; a++) {
+            world.setBlock(x - 6, y + 1, z + a, Blocks.carpet, color);
+            world.setBlock(x + 6, y + 1, z + a, Blocks.carpet, color);
+        }
+
+        for (int a = -3; a <= 3; a++) {
+            world.setBlock(x - 4, y + 1, z + a, Blocks.carpet, color);
+            world.setBlock(x + 4, y + 1, z + a, Blocks.carpet, color);
+        }
+
+        for (int a = -1; a <= 1; a++) {
+            world.setBlock(x - 2, y + 1, z + a, Blocks.carpet, color);
+            world.setBlock(x + 2, y + 1, z + a, Blocks.carpet, color);
+        }
+
+        for (DungeonDir dir : DungeonDir.values) {
+            if (room.checkConnection(dir)) {
+                for (int ax1 = -1; ax1 <= 1; ax1++) {
+                    for (int ax2 = 2; ax2 <= 6; ax2++) {
+                        world.setBlock(x + rotX(dir, ax1, ax2), y + 1, z + rotZ(dir, ax1, ax2), Blocks.air);
+                    }
+                }
+            }
+        }
+    }
+
+    private void generateScatteredSpawners(LargeStructureWorld world, Random rand, int x, int y, int z) {
+        for (int attempt = 0, attemptAmount = rand.nextInt(3) + 4 + level * 2, xx, zz,
+                spawnerMeta = rand.nextBoolean() ? BlockCustomSpawner.metaRavagedLouse
+                        : BlockCustomSpawner.metaRavagedSilverfish; attempt < attemptAmount; attempt++) {
+            xx = x + rand.nextInt(5) - rand.nextInt(5);
+            zz = z + rand.nextInt(5) - rand.nextInt(5);
+
+            world.setBlock(xx, y + 1, zz, BlockList.custom_spawner, spawnerMeta);
+            if (spawnerMeta == BlockCustomSpawner.metaRavagedLouse)
+                world.setTileEntityGenerator(xx, y + 1, zz, "louseSpawner", this);
+            world.setBlock(xx, y + 2, zz, Blocks.coal_block);
+        }
+    }
+
+    private void generateTerrarium(LargeStructureWorld world, Random rand, int x, int y, int z) {
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                for (int c = 6; c >= 2; c--) {
+                    world.setBlock(x - c + 2 * c * a, y + 1, z - 6 + 12 * b, Blocks.dirt, 2);
+                    world.setBlock(x - c + 2 * c * a, y + 1, z - 5 + 10 * b, Blocks.dirt, 2);
+                    world.setBlock(x - c + 2 * c * a, y + 1, z - 4 + 8 * b, Blocks.dirt, 2);
+                }
+
+                world.setBlock(x - 6 + 12 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
+                world.setBlock(x - 5 + 10 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
+                world.setBlock(x - 4 + 8 * a, y + 1, z - 3 + 6 * b, Blocks.dirt, 2);
+
+                world.setBlock(x - 6 + 12 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 5 + 10 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 4 + 8 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 3 + 6 * a, y + 1, z - 2 + 4 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 3 + 6 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 3 + 6 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 4 + 8 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 5 + 10 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 2 + 4 * a, y + 1, z - 6 + 12 * b, BlockList.ravaged_brick_glow);
+
+                for (int yy = y + 2; yy <= y + hallHeight; yy++) {
+                    for (int c = 3; c <= 6; c++) {
+                        world.setBlock(x - c + 2 * c * a, yy, z - 2 + 4 * b, Blocks.stained_glass, 14);
+                        world.setBlock(x - 2 + 4 * a, yy, z - c + 2 * c * b, Blocks.stained_glass, 14);
+                    }
+                }
+
+                int plants = 5 + rand.nextInt(9);
+
+                for (int plant = 0, xx, zz; plant < plants; plant++) {
+                    xx = x - 6 + 9 * a + rand.nextInt(4);
+                    zz = z - 6 + 9 * b + rand.nextInt(4);
+
+                    if (world.getBlock(xx, y + 1, zz) == Blocks.dirt) {
+                        Block plantBlock;
+                        int plantMeta = 0;
+
+                        switch (rand.nextInt(11)) {
+                            case 0:
+                            case 1:
+                                plantBlock = Blocks.sapling;
+                                plantMeta = rand.nextBoolean() ? 2 : 0; // birch & oak sapling
+                                break;
+
+                            case 2:
+                                plantBlock = Blocks.yellow_flower; // dandelion
+                                break;
+
+                            case 3:
+                            case 4:
+                                plantBlock = Blocks.tallgrass;
+                                plantMeta = rand.nextBoolean() ? 1 : 2; // tall grass & fern
+                                break;
+
+                            case 5:
+                                plantBlock = rand.nextBoolean() ? Blocks.brown_mushroom : Blocks.red_mushroom; // mushrooms
+                                                                                                               // are a
+                                                                                                               // little
+                                                                                                               // more
+                                                                                                               // rare
+                                break;
+
+                            default: // 6,7,8,9,10
+                                plantBlock = Blocks.red_flower;
+                                plantMeta = rand.nextInt(5); // poppy, blue orchid, allium, azure bluet
+                                if (plantMeta == 4) plantMeta = 8; // oxeye daisy
+                                break;
+                        }
+
+                        world.setBlock(xx, y + 2, zz, plantBlock, plantMeta);
+                    }
+                }
+            }
+        }
+    }
+
+    private void generateRuinedRoom(LargeStructureWorld world, Random rand, int x, int y, int z) {
+        for (int attempt = 0, attemptAmount = 28 + rand.nextInt(12), placedChests = 0, xx, zz; attempt
+                < attemptAmount; attempt++) {
+            xx = x + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
+            zz = z + rand.nextInt(ROOM_RADIUS) - rand.nextInt(ROOM_RADIUS);
+
+            if (!world.isAir(xx, y + 1, zz)) continue;
+
+            int height = rand.nextInt(3);
+            for (int yy = y + 1; yy <= y + 1 + height; yy++) {
+                if (rand.nextInt(8 - level) == 0) world.setBlock(xx, yy, zz, BlockList.custom_spawner, 3);
+                else world.setBlock(xx, yy, zz, BlockList.ravaged_brick);
+            }
+
+            if (rand.nextInt(3) == 0) world.setBlock(xx, y + 2 + height, zz, BlockList.ravaged_brick_slab);
+            else if (rand.nextInt(4) == 0)
+                world.setBlock(xx, y + 2 + height, zz, BlockList.ravaged_brick_stairs, rand.nextInt(4));
+            else if (placedChests < 2 && height < 2 && rand.nextInt(4 + placedChests * 2) == 0) {
+                world.setBlock(xx, y + 2 + height, zz, Blocks.chest);
+                world.setTileEntityGenerator(xx, y + 2 + height, zz, "ruinChest", this);
+                ++placedChests;
+            }
+        }
+    }
+
+    private void generateGlowingRoom(LargeStructureWorld world, Random rand, int x, int y, int z, DungeonElement room) {
+        int[] pillarX = new int[] { -6, -2, 2, 6, -6, 6, -6, 6, -6, -2, 2, 6 },
+                pillarZ = new int[] { -6, -6, -6, -6, -2, -2, 2, 2, 6, 6, 6, 6 };
+
+        for (int a = 0; a < pillarX.length; a++) {
+            for (int yy = y + 1; yy <= y + hallHeight; yy++) {
+                world.setBlock(x + pillarX[a], yy, z + pillarZ[a], BlockList.ravaged_brick_glow);
+            }
+        }
+
+        if (rand.nextBoolean()) { // fences
+            for (int yy = y + 1; yy <= y + hallHeight; yy++) {
+                for (int xx = x - 5; xx <= x + 5; xx++) {
+                    if (world.isAir(xx, yy, z - 6)) world.setBlock(xx, yy, z - 6, BlockList.ravaged_brick_fence);
+                    if (world.isAir(xx, yy, z + 6)) world.setBlock(xx, yy, z + 6, BlockList.ravaged_brick_fence);
+                }
+
+                for (int zz = z - 5; zz <= z + 5; zz++) {
+                    if (world.isAir(x - 6, yy, zz)) world.setBlock(x - 6, yy, zz, BlockList.ravaged_brick_fence);
+                    if (world.isAir(x + 6, yy, zz)) world.setBlock(x + 6, yy, zz, BlockList.ravaged_brick_fence);
+                }
+
+                for (DungeonDir checkDir : DungeonDir.values) {
+                    if (room.checkConnection(checkDir)) {
+                        for (int ax1 = -1; ax1 <= 1; ax1++) {
+                            world.setBlock(x + rotX(checkDir, ax1, -6), yy, z + rotZ(checkDir, ax1, -6), Blocks.air);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void generateBowlRoom(LargeStructureWorld world, Random rand, int x, int y, int z) {
+        int bowlFill = rand.nextInt(4);
+
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                world.setBlock(x - 5 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 4 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 3 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 2 + 7 * a, y + 1, z - 5 + 7 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 5 + 7 * a, y + 1, z - 4 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 5 + 7 * a, y + 1, z - 3 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 5 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 3 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 4 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 2 + 7 * a, y + 1, z - 2 + 7 * b, BlockList.ravaged_brick_glow);
+                world.setBlock(x - 2 + 7 * a, y + 1, z - 3 + 7 * b, BlockList.ravaged_brick);
+                world.setBlock(x - 2 + 7 * a, y + 1, z - 4 + 7 * b, BlockList.ravaged_brick);
+
+                switch (bowlFill) {
+                    case 0:
+                    case 1:
+                    case 2:
+                        world.setBlock(
+                                x - 4 + 7 * a,
+                                y + 1,
+                                z - 4 + 7 * b,
+                                bowlFill == 0 ? BlockList.ender_goo
+                                        : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
+                        world.setBlock(
+                                x - 3 + 7 * a,
+                                y + 1,
+                                z - 4 + 7 * b,
+                                bowlFill == 0 ? BlockList.ender_goo
+                                        : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
+                        world.setBlock(
+                                x - 3 + 7 * a,
+                                y + 1,
+                                z - 3 + 7 * b,
+                                bowlFill == 0 ? BlockList.ender_goo
+                                        : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
+                        world.setBlock(
+                                x - 4 + 7 * a,
+                                y + 1,
+                                z - 3 + 7 * b,
+                                bowlFill == 0 ? BlockList.ender_goo
+                                        : bowlFill == 1 ? BlockList.ravaged_brick_slab : Blocks.obsidian);
+                        break;
+
+                    case 3:
+                        world.setBlock(
+                                x - 4 + 7 * a,
+                                y + 1,
+                                z - 4 + 7 * b,
+                                (a ^ b) == 1 ? BlockList.custom_spawner : Blocks.coal_block,
+                                (a ^ b) == 1 ? 3 : 0);
+                        world.setBlock(
+                                x - 3 + 7 * a,
+                                y + 1,
+                                z - 4 + 7 * b,
+                                (a ^ b) == 0 ? BlockList.custom_spawner : Blocks.coal_block,
+                                (a ^ b) == 0 ? 3 : 0);
+                        world.setBlock(
+                                x - 3 + 7 * a,
+                                y + 1,
+                                z - 3 + 7 * b,
+                                (a ^ b) == 1 ? BlockList.custom_spawner : Blocks.coal_block,
+                                (a ^ b) == 1 ? 3 : 0);
+                        world.setBlock(
+                                x - 4 + 7 * a,
+                                y + 1,
+                                z - 3 + 7 * b,
+                                (a ^ b) == 0 ? BlockList.custom_spawner : Blocks.coal_block,
+                                (a ^ b) == 0 ? 3 : 0);
+                        break;
+                }
             }
         }
     }
