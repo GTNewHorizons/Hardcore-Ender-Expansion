@@ -122,7 +122,7 @@ public class ItemMusicDisk extends ItemRecord implements MusicRecordMetadataProv
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void addInformation(ItemStack is, EntityPlayer player, List textLines, boolean showAdvancedInfo) {
+    public void addInformation(ItemStack is, EntityPlayer player, List<String> textLines, boolean showAdvancedInfo) {
         textLines.add("qwertygiy - " + musicNames.get(MathUtil.clamp(is.getItemDamage(), 0, musicNames.size() - 1))[0]);
 
         SoundEventAccessorComposite sound = Minecraft.getMinecraft().getSoundHandler()
@@ -135,7 +135,7 @@ public class ItemMusicDisk extends ItemRecord implements MusicRecordMetadataProv
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void getSubItems(Item item, CreativeTabs tab, List list) {
+    public void getSubItems(Item item, CreativeTabs tab, List<ItemStack> list) {
         for (int a = 0; a < musicNames.size(); a++) {
             list.add(new ItemStack(item, 1, a));
         }

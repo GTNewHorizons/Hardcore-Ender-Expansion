@@ -28,7 +28,7 @@ public class ItemEssence extends Item {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void getSubItems(Item item, CreativeTabs tab, List list) {
+    public void getSubItems(Item item, CreativeTabs tab, List<ItemStack> list) {
         for (EssenceType essenceType : EssenceType.VALUES) {
             if (essenceType == EssenceType.INVALID) continue;
             list.add(new ItemStack(item, 1, essenceType.id - 1));

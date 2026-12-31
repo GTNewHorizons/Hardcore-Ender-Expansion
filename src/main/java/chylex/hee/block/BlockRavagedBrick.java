@@ -69,7 +69,7 @@ public class BlockRavagedBrick extends Block implements IBlockSubtypes {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
         for (int a = 0; a < metaAmount; a++) list.add(new ItemStack(item, 1, a));
     }
 

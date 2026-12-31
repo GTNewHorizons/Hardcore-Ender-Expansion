@@ -157,7 +157,7 @@ public class ItemTransferenceGem extends ItemAbstractEnergyAcceptor {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void addInformation(ItemStack is, EntityPlayer player, List textLines, boolean showAdvancedInfo) {
+    public void addInformation(ItemStack is, EntityPlayer player, List<String> textLines, boolean showAdvancedInfo) {
         if (is.hasTagCompound()) {
             clientCache.set(is.getTagCompound());
 

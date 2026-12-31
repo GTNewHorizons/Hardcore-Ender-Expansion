@@ -103,7 +103,7 @@ public class PacketPipeline {
 
             classes.sort(null);
 
-            for (String cls : classes) registerPacket(++id, (Class<? extends AbstractPacket>) Class.forName(cls));
+            for (String cls : classes) registerPacket(++id, Class.forName(cls).asSubclass(AbstractPacket.class));
         } catch (NoSuchFieldException | IllegalArgumentException | IllegalAccessException | IOException
                 | ClassNotFoundException e) {
             throw new RuntimeException("Unable to load the Packet system!", e);

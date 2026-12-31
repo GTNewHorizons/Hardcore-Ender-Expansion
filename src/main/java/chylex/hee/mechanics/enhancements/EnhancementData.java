@@ -19,7 +19,7 @@ class EnhancementData {
         this.clsEnum = cls;
         this.valuesEnum = cls.getEnumConstants();
 
-        this.clsInterface = (Class<? extends IEnhancementEnum>) cls;
+        this.clsInterface = cls.asSubclass(IEnhancementEnum.class);
         this.valuesInterface = new IEnhancementEnum[valuesEnum.length];
         for (int a = 0; a < valuesEnum.length; a++) valuesInterface[a] = (IEnhancementEnum) valuesEnum[a];
 

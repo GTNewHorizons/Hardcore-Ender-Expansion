@@ -30,12 +30,14 @@ public final class CollectionUtil {
         return sorted;
     }
 
+    @SafeVarargs
     public static <T> ArrayList<T> newList(T... elements) {
         ArrayList<T> list = new ArrayList<>(elements.length);
         Collections.addAll(list, elements);
         return list;
     }
 
+    @SafeVarargs
     public static <T> ArrayList<T> newList(int capacity, T... elements) {
         ArrayList<T> list = new ArrayList<>(capacity);
         Collections.addAll(list, elements);

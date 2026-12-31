@@ -56,7 +56,7 @@ public final class DimensionOverride {
             Field f = DimensionManager.class.getDeclaredField("providers");
             f.setAccessible(true); // let it throw NPE if the field isn't found
 
-            Class<?> cls = ((Hashtable<Integer, Class<? extends WorldProvider>>) f.get(null)).get(1);
+            Class<?> cls = (Class<?>) ((Hashtable<?, ?>) f.get(null)).get(1);
             if (cls != WorldProviderHardcoreEnd.class) throw new RuntimeException(
                     "End world provider class mismatch, Hardcore Ender Expansion cannot proceed! Provider class: "
                             + (cls == null ? "<null>" : cls.getName()));

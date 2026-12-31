@@ -23,9 +23,7 @@ public final class ModIntegrationManager {
         baublesLoaded = Loader.isModLoaded("Baubles");
         baublesExpandedLoaded = Loader.isModLoaded("Baubles|Expanded");
 
-        Class[] handlerClasses = new Class[] { BaublesExpandedIntegration.class };
-
-        integrateHandlers(handlerClasses);
+        integrateHandlers(BaublesExpandedIntegration.class);
 
         Stopwatch.finish("ModIntegrationManager - preInit");
     }
@@ -33,15 +31,16 @@ public final class ModIntegrationManager {
     public static void postInit() {
         Stopwatch.time("ModIntegrationManager - postInit");
 
-        Class[] handlerClasses = new Class[] { NotEnoughItemsIntegration.class, ThaumcraftIntegration.class,
-                MineFactoryReloadedIntegration.class };
-
-        integrateHandlers(handlerClasses);
+        integrateHandlers(
+                NotEnoughItemsIntegration.class,
+                ThaumcraftIntegration.class,
+                MineFactoryReloadedIntegration.class);
 
         Stopwatch.finish("ModIntegrationManager - postInit");
     }
 
-    private static void integrateHandlers(Class<? extends IIntegrationHandler>[] handlerClasses) {
+    @SafeVarargs
+    private static void integrateHandlers(Class<? extends IIntegrationHandler>... handlerClasses) {
         for (Class<? extends IIntegrationHandler> cls : handlerClasses) {
             try {
                 IIntegrationHandler handler = cls.getDeclaredConstructor().newInstance();

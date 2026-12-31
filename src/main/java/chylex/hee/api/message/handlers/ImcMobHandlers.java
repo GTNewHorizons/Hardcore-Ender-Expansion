@@ -29,7 +29,7 @@ public final class ImcMobHandlers extends ImcHandler {
         @Override
         public void call(MessageRunner runner) {
             if (EnergyValues.setMobEnergy(
-                    (Class<? extends EntityLivingBase>) EntityList.stringToClassMapping.get(runner.getString("id")),
+                    EntityList.stringToClassMapping.get(runner.getString("id")).asSubclass(EntityLivingBase.class),
                     (float) runner.getDouble("units")))
                 MessageLogger.logOk("Added 1 mob to the list.");
             else MessageLogger.logFail("The mob was already in the list.");

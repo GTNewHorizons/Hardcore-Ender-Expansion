@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 import chylex.hee.init.ItemList;
 import chylex.hee.proxy.ModCommonProxy;
@@ -43,7 +44,7 @@ public class ModCreativeTab extends CreativeTabs {
     }
 
     @Override
-    public void displayAllReleventItems(List targetList) {
+    public void displayAllReleventItems(List<ItemStack> targetList) {
         for (Block block : list.getBlocks()) {
             block.getSubBlocks(Item.getItemFromBlock(block), this, targetList);
         }

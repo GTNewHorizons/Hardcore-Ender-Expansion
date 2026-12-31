@@ -246,7 +246,10 @@ public class PlayerCompendiumData implements IExtendedEntityProperties {
 
         @Override
         public Class<? extends EntityLiving> deserialize(String data) {
-            return (Class<? extends EntityLiving>) EntityList.stringToClassMapping.get(data);
+            Class<?> entityClass = EntityList.stringToClassMapping.get(data);
+            return entityClass != null && EntityLiving.class.isAssignableFrom(entityClass)
+                    ? entityClass.asSubclass(EntityLiving.class)
+                    : null;
         }
     }
 

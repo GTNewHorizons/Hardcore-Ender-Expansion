@@ -36,7 +36,7 @@ public class ListValue<T> extends Precondition<List<T>> {
 
     @Override
     public boolean checkValue(NBTBase tag) {
-        List tagList = ReflectionUtils.getFieldValue((List<NBTBase>) ((NBTTagList) tag), "tagList");
+        List<?> tagList = ReflectionUtils.getFieldValue((NBTTagList) tag, "tagList");
         for (Object element : tagList) {
             if (element instanceof NBTBase) {
                 if (!condition.checkType((NBTBase) element) || !condition.checkValue((NBTBase) element)) {
@@ -50,7 +50,7 @@ public class ListValue<T> extends Precondition<List<T>> {
     @Override
     public List<T> getValue(NBTBase tag) {
         List<T> elements = new ArrayList<>();
-        List tagList = ReflectionUtils.getFieldValue((List<NBTBase>) ((NBTTagList) tag), "tagList");
+        List<?> tagList = ReflectionUtils.getFieldValue((NBTTagList) tag, "tagList");
         for (Object element : tagList) {
             if (element instanceof NBTBase) {
                 elements.add(condition.getValue((NBTBase) element));
