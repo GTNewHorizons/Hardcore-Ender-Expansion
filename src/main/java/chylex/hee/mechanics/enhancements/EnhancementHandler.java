@@ -203,7 +203,7 @@ public final class EnhancementHandler {
         nbt.setTag("HEE_enhancements", list);
     }
 
-    public static void appendEnhancementNames(ItemStack is, List list) {
+    public static void appendEnhancementNames(ItemStack is, List<String> list) {
         for (Enum e : getEnhancements(is)) list.add(((IEnhancementEnum) e).getName());
     }
 

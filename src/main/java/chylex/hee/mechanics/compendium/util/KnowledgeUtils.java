@@ -45,8 +45,11 @@ public final class KnowledgeUtils {
         if (uniqueId != null && uniqueId.modId.equalsIgnoreCase("hardcoreenderexpansion")) {
             if (is.getItem() == ItemList.spawn_eggs) {
                 Class<? extends EntityLiving> entity = ItemSpawnEggs.getMobFromDamage(is.getItemDamage());
-                if (entity == null)
-                    entity = (Class<? extends EntityLiving>) EntityList.IDtoClassMapping.get(is.getItemDamage());
+                if (entity == null) {
+                    Class<?> entityClass = EntityList.IDtoClassMapping.get(is.getItemDamage());
+                    if (entityClass != null && EntityLiving.class.isAssignableFrom(entityClass))
+                        entity = entityClass.asSubclass(EntityLiving.class);
+                }
                 return entity == null ? null : KnowledgeObject.<ObjectMob>getObject(entity);
             } else if (is.getItem() instanceof ItemBlock) return CompendiumEvents.getBlockObject(is);
             else return KnowledgeObject.<ObjectItem>getObject(is.getItem());

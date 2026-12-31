@@ -52,7 +52,7 @@ public class ItemPotionOfInstability extends ItemAbstractPotion {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void addInformation(ItemStack is, EntityPlayer player, List textLines, boolean showAdvancedInfo) {
+    public void addInformation(ItemStack is, EntityPlayer player, List<String> textLines, boolean showAdvancedInfo) {
         textLines.add(EnumChatFormatting.GRAY + "???");
     }
 }

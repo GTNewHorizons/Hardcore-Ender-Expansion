@@ -127,14 +127,14 @@ public class ItemCurse extends Item {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void addInformation(ItemStack is, EntityPlayer player, List textLines, boolean showAdvancedInfo) {
+    public void addInformation(ItemStack is, EntityPlayer player, List<String> textLines, boolean showAdvancedInfo) {
         if (CurseType.isEternal(is.getItemDamage()))
             textLines.add(EnumChatFormatting.YELLOW + StatCollector.translateToLocal("item.curse.eternal"));
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void getSubItems(Item item, CreativeTabs tabs, List list) {
+    public void getSubItems(Item item, CreativeTabs tabs, List<ItemStack> list) {
         for (CurseType type : CurseType.VALUES) {
             list.add(new ItemStack(item, 1, type.damage));
             list.add(new ItemStack(item, 1, type.damage | 0b100000000));

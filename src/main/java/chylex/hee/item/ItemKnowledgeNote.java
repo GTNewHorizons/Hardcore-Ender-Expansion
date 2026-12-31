@@ -46,7 +46,7 @@ public class ItemKnowledgeNote extends Item {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void addInformation(ItemStack is, EntityPlayer player, List textLines, boolean showAdvancedInfo) {
+    public void addInformation(ItemStack is, EntityPlayer player, List<String> textLines, boolean showAdvancedInfo) {
         if (is.hasTagCompound()) textLines.add(is.getTagCompound().getByte("pts") + " Knowledge Points");
     }
 

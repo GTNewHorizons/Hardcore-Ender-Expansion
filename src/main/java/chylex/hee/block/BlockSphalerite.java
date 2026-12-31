@@ -60,7 +60,7 @@ public class BlockSphalerite extends Block implements IBlockSubtypes {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
         list.add(new ItemStack(item, 1, META_NORMAL));
         list.add(new ItemStack(item, 1, META_STARDUST));
     }

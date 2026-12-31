@@ -38,8 +38,8 @@ public class PlayerDiscoveryList<P extends IKnowledgeObjectInstance<T>, T> {
         for (int a = 0, count = list.tagCount(); a < count; a++) {
             T object = serializer.deserialize(list.getStringTagAt(a));
             if (object == null) continue;
-            KnowledgeObject<?> knowledgeObject = KnowledgeObject.getObject(object);
-            if (knowledgeObject != null) discoveredObjects.add((T) knowledgeObject.getObject().getUnderlyingObject());
+            KnowledgeObject<P> knowledgeObject = KnowledgeObject.getObject(object);
+            if (knowledgeObject != null) discoveredObjects.add(knowledgeObject.getObject().getUnderlyingObject());
         }
     }
 

@@ -42,7 +42,7 @@ public class BlockSpecialEffects extends Block implements IBlockSubtypes {
     }
 
     @Override
-    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
         for (int a = 0; a < textures.length; a++) list.add(new ItemStack(item, 1, a + metaTestOffset));
     }
 

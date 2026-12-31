@@ -27,7 +27,7 @@ public class SpawnEntryValue extends PreconditionComposite<SpawnEntry> {
     @Override
     public SpawnEntry getValue(MessageRunner runner) {
         return new SpawnEntry(
-                (Class<? extends EntityLiving>) EntityList.stringToClassMapping.get(runner.getString("id")),
+                EntityList.stringToClassMapping.get(runner.getString("id")).asSubclass(EntityLiving.class),
                 runner.getInt("limit"),
                 runner.getInt("weight"));
     }

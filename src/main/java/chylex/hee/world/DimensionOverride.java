@@ -3,7 +3,6 @@ package chylex.hee.world;
 import java.lang.reflect.Field;
 import java.util.Hashtable;
 
-import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
@@ -56,7 +55,7 @@ public final class DimensionOverride {
             Field f = DimensionManager.class.getDeclaredField("providers");
             f.setAccessible(true); // let it throw NPE if the field isn't found
 
-            Class<?> cls = ((Hashtable<Integer, Class<? extends WorldProvider>>) f.get(null)).get(1);
+            Class<?> cls = (Class<?>) ((Hashtable<?, ?>) f.get(null)).get(1);
             if (cls != WorldProviderHardcoreEnd.class) throw new RuntimeException(
                     "End world provider class mismatch, Hardcore Ender Expansion cannot proceed! Provider class: "
                             + (cls == null ? "<null>" : cls.getName()));
