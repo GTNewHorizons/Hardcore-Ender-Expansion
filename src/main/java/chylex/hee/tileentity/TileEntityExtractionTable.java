@@ -1,15 +1,10 @@
 package chylex.hee.tileentity;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.ChunkPosition;
 
 import org.apache.commons.lang3.ArrayUtils;
 
@@ -52,26 +47,7 @@ public class TileEntityExtractionTable extends TileEntityAbstractTable {
                 float release = EnergyChunkData.energyDrainUnit * 0.08F + (float) Math.sqrt(storedEnergy) * 0.005F;
                 storedEnergy = Math.max(storedEnergy - release, 0F);
 
-                List<TileEntityEnergyCluster> clusters = new ArrayList<>();
-                int chunkX = xCoord >> 4, chunkZ = zCoord >> 4, cx, cz;
-
-                for (int a = 0; a < 9; a++) {
-                    Map<ChunkPosition, TileEntity> tiles = worldObj
-                            .getChunkFromChunkCoords(chunkX + chunkOffX[a], chunkZ + chunkOffZ[a]).chunkTileEntityMap;
-                    cx = chunkX * 16 + chunkOffX[a] * 16;
-                    cz = chunkZ * 16 + chunkOffZ[a] * 16;
-
-                    for (Entry<ChunkPosition, TileEntity> entry : tiles.entrySet()) {
-                        ChunkPosition pos = entry.getKey();
-
-                        if (entry.getValue().getClass() == TileEntityEnergyCluster.class && MathUtil.distanceSquared(
-                                cx + pos.chunkPosX - xCoord,
-                                pos.chunkPosY - yCoord,
-                                cz + pos.chunkPosZ - zCoord) <= 256D) {
-                            clusters.add((TileEntityEnergyCluster) entry.getValue());
-                        }
-                    }
-                }
+                List<TileEntityEnergyCluster> clusters = findNearbyEnergyClusters();
 
                 if (!clusters.isEmpty()) {
                     Collections.shuffle(clusters);

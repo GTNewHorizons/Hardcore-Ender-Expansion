@@ -1,13 +1,12 @@
 package chylex.hee.entity.mob;
 
 import net.minecraft.entity.monster.EntityEnderman;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import chylex.hee.entity.GlobalMobData.IIgnoreEnderGoo;
-import chylex.hee.entity.boss.EntityBossDragon;
+import chylex.hee.entity.boss.dragon.managers.DragonAchievementManager;
 import chylex.hee.init.ItemList;
 import chylex.hee.mechanics.causatum.CausatumMeters;
 import chylex.hee.mechanics.causatum.CausatumUtils;
@@ -39,18 +38,7 @@ public class EntityMobEnderman extends EntityEnderman implements IIgnoreEnderGoo
 
     @Override
     public void onDeath(DamageSource source) {
-        if (!worldObj.isRemote && worldObj.provider.dimensionId == 1
-                && worldObj.getTotalWorldTime() - EntityBossDragon.lastUpdate < 20
-                && source.getEntity() instanceof EntityPlayer) {
-            for (Object loadedEntity : worldObj.loadedEntityList) {
-                if (loadedEntity instanceof EntityBossDragon) {
-                    ((EntityBossDragon) loadedEntity).achievements
-                            .onPlayerKilledEnderman((EntityPlayer) source.getEntity());
-                    break;
-                }
-            }
-        }
-
+        DragonAchievementManager.notifyEndermanDeath(worldObj, source);
         super.onDeath(source);
     }
 

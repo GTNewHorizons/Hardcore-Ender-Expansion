@@ -8,6 +8,8 @@ import net.minecraft.tileentity.MobSpawnerBaseLogic;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
+import chylex.hee.entity.mob.EntityMobAngryEnderman;
+import chylex.hee.system.util.BlockPosM;
 import chylex.hee.tileentity.TileEntityCustomSpawner;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -67,9 +69,30 @@ public abstract class CustomSpawnerLogic extends MobSpawnerBaseLogic {
         return true;
     }
 
+    static boolean findRavagedSpawnPosition(EntityLiving entity, int spawnerY) {
+        for (int yy = spawnerY; yy > spawnerY - 5; yy--) {
+            if (!BlockPosM.tmp(entity.posX, yy, entity.posZ).isAir(entity.worldObj) || yy == spawnerY - 4) {
+                entity.setLocationAndAngles(entity.posX, yy + 1, entity.posZ, entity.rotationYaw, 0F);
+
+                if (entity.worldObj.checkNoEntityCollision(entity.boundingBox)
+                        && entity.worldObj.getCollidingBoundingBoxes(entity, entity.boundingBox).isEmpty()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     protected abstract boolean canMobSpawn(EntityLiving entity);
 
     protected void onMobSpawned(EntityLiving entity) {}
+
+    static EntityLiving createDespawningEnderman(World world) {
+        EntityMobAngryEnderman enderman = new EntityMobAngryEnderman(world);
+        if (world != null) enderman.setCanDespawn(true);
+        return enderman;
+    }
 
     protected abstract EntityLiving createMob(World world);
 

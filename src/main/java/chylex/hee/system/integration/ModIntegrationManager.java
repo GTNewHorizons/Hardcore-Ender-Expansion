@@ -25,15 +25,7 @@ public final class ModIntegrationManager {
 
         Class[] handlerClasses = new Class[] { BaublesExpandedIntegration.class };
 
-        for (Class<? extends IIntegrationHandler> cls : handlerClasses) {
-            try {
-                IIntegrationHandler handler = cls.getDeclaredConstructor().newInstance();
-                String modId = handler.getModId();
-                if (Loader.isModLoaded(modId) && !blacklistedMods.contains(modId)) handler.integrate();
-            } catch (Throwable e) {
-                Log.throwable(e, "Unable to integrate with mod $0.", cls.getSimpleName());
-            }
-        }
+        integrateHandlers(handlerClasses);
 
         Stopwatch.finish("ModIntegrationManager - preInit");
     }
@@ -44,6 +36,12 @@ public final class ModIntegrationManager {
         Class[] handlerClasses = new Class[] { NotEnoughItemsIntegration.class, ThaumcraftIntegration.class,
                 MineFactoryReloadedIntegration.class };
 
+        integrateHandlers(handlerClasses);
+
+        Stopwatch.finish("ModIntegrationManager - postInit");
+    }
+
+    private static void integrateHandlers(Class<? extends IIntegrationHandler>[] handlerClasses) {
         for (Class<? extends IIntegrationHandler> cls : handlerClasses) {
             try {
                 IIntegrationHandler handler = cls.getDeclaredConstructor().newInstance();
@@ -53,7 +51,5 @@ public final class ModIntegrationManager {
                 Log.throwable(e, "Unable to integrate with mod $0.", cls.getSimpleName());
             }
         }
-
-        Stopwatch.finish("ModIntegrationManager - postInit");
     }
 }

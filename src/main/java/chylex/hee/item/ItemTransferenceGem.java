@@ -65,12 +65,7 @@ public class ItemTransferenceGem extends ItemAbstractEnergyAcceptor {
 
     @Override
     public void onUpdate(ItemStack is, World world, Entity entity, int slot, boolean isHeld) {
-        if (ItemUtil.getTagRoot(is, false).hasKey("cooldown")) {
-            byte cooldown = is.getTagCompound().getByte("cooldown");
-
-            if (--cooldown <= 0) is.getTagCompound().removeTag("cooldown");
-            else is.getTagCompound().setByte("cooldown", cooldown);
-        }
+        tickGemCooldown(is);
 
         super.onUpdate(is, world, entity, slot, isHeld);
     }

@@ -25,48 +25,48 @@ public class ModelHauntedMiner extends ModelBase {
         head = new ModelRenderer(this, 18, 0);
         head.addBox(-3.5F, -6.5F, -4.5F, 7, 7, 7);
         head.setRotationPoint(0F, -9F, -1F);
-        setRotation(head, 0F, 0F, 0F);
+        ModelUtil.setRotation(head, 0F, 0F, 0F);
 
         chest = new ModelRenderer(this, 11, 15);
         chest.addBox(-6.5F, -8.5F, -4.5F, 13, 6, 8);
         chest.setRotationPoint(0F, 0F, 0F);
-        setRotation(chest, 0F, 0F, 0F);
+        ModelUtil.setRotation(chest, 0F, 0F, 0F);
 
         torso = new ModelRenderer(this, 16, 30);
         torso.addBox(-4.5F, -2.5F, -3.5F, 9, 4, 7);
         torso.setRotationPoint(0F, 0F, 0F);
-        setRotation(torso, 0F, 0F, 0F);
+        ModelUtil.setRotation(torso, 0F, 0F, 0F);
 
         bottom = new ModelRenderer(this, 23, 42);
         bottom.addBox(-2.5F, 1.5F, -2F, 5, 2, 4);
         bottom.setRotationPoint(0F, 0F, 0F);
-        setRotation(bottom, 0F, 0F, 0F);
+        ModelUtil.setRotation(bottom, 0F, 0F, 0F);
 
         rightArm = new ModelRenderer(this, 0, 42);
         rightArm.addBox(-4.5F, -2.5F, -8.5F, 5, 5, 11);
         rightArm.setRotationPoint(-7F, -5F, 0F);
-        setRotation(rightArm, 0F, 0F, 0F);
+        ModelUtil.setRotation(rightArm, 0F, 0F, 0F);
 
         rightHand = new ModelRenderer(this, 0, 34);
         rightHand.addBox(-3.5F, -1.5F, -12.5F, 1, 3, 4);
-        setRotation(rightHand, 0F, 0F, 0F);
+        ModelUtil.setRotation(rightHand, 0F, 0F, 0F);
 
         rightThumb = new ModelRenderer(this, 0, 29);
         rightThumb.addBox(-1.5F, -1.5F, -11.5F, 1, 1, 3);
-        setRotation(rightThumb, 0F, 0F, 0F);
+        ModelUtil.setRotation(rightThumb, 0F, 0F, 0F);
 
         leftArm = new ModelRenderer(this, 32, 42);
         leftArm.addBox(-0.5F, -2.5F, -8.5F, 5, 5, 11);
         leftArm.setRotationPoint(7F, -5F, 0F);
-        setRotation(leftArm, 0F, 0F, 0F);
+        ModelUtil.setRotation(leftArm, 0F, 0F, 0F);
 
         leftHand = new ModelRenderer(this, 54, 34);
         leftHand.addBox(2.5F, -1.5F, -12.5F, 1, 3, 4);
-        setRotation(leftHand, 0F, 0F, 0F);
+        ModelUtil.setRotation(leftHand, 0F, 0F, 0F);
 
         leftThumb = new ModelRenderer(this, 56, 29);
         leftThumb.addBox(0.5F, -1.5F, -11.5F, 1, 1, 3);
-        setRotation(leftThumb, 0F, 0F, 0F);
+        ModelUtil.setRotation(leftThumb, 0F, 0F, 0F);
 
         chest.addChild(torso);
         chest.addChild(bottom);
@@ -89,12 +89,6 @@ public class ModelHauntedMiner extends ModelBase {
         chest.render(unitPixel);
         leftArm.render(unitPixel);
         rightArm.render(unitPixel);
-    }
-
-    private static void setRotation(ModelRenderer model, float x, float y, float z) {
-        model.rotateAngleX = x;
-        model.rotateAngleY = y;
-        model.rotateAngleZ = z;
     }
 
     @Override

@@ -26,6 +26,15 @@ import chylex.hee.tileentity.TileEntityEnergyCluster;
 
 public abstract class ItemAbstractEnergyAcceptor extends Item {
 
+    static void tickGemCooldown(ItemStack is) {
+        if (ItemUtil.getTagRoot(is, false).hasKey("cooldown")) {
+            byte cooldown = is.getTagCompound().getByte("cooldown");
+
+            if (--cooldown <= 0) is.getTagCompound().removeTag("cooldown");
+            else is.getTagCompound().setByte("cooldown", cooldown);
+        }
+    }
+
     public abstract boolean canAcceptEnergy(ItemStack is);
 
     public abstract void onEnergyAccepted(ItemStack is);

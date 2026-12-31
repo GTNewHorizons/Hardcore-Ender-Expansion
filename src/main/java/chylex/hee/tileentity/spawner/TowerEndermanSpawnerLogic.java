@@ -75,9 +75,7 @@ public class TowerEndermanSpawnerLogic extends CustomSpawnerLogic {
 
     @Override
     protected EntityLiving createMob(World world) {
-        EntityMobAngryEnderman enderman = new EntityMobAngryEnderman(world);
-        if (world != null) enderman.setCanDespawn(true);
-        return enderman;
+        return createDespawningEnderman(world);
     }
 
     @Override

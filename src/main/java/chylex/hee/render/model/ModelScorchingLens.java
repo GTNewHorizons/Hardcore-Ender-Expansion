@@ -25,71 +25,71 @@ public class ModelScorchingLens extends ModelBase {
         rightLeg1.setRotationPoint(-5F, 17F, 0F);
         rightLeg1.setTextureSize(64, 32);
         rightLeg1.mirror = true;
-        setRotation(rightLeg1, 1.047198F, 0F, 0F);
+        ModelUtil.setRotation(rightLeg1, 1.047198F, 0F, 0F);
 
         rightLeg2 = new ModelRenderer(this, 41, 10);
         rightLeg2.addBox(-2.5F, 1F, 2.5F, 2, 4, 2);
         rightLeg2.setTextureSize(64, 32);
         rightLeg2.mirror = true;
-        setRotation(rightLeg2, -0.5235988F, 0F, 0F);
+        ModelUtil.setRotation(rightLeg2, -0.5235988F, 0F, 0F);
 
         rightFoot = new ModelRenderer(this, 41, 17);
         rightFoot.addBox(-3F, 5F, -2.5F, 3, 2, 5);
         rightFoot.setRotationPoint(-5F, 17F, 0F);
         rightFoot.setTextureSize(64, 32);
         rightFoot.mirror = true;
-        setRotation(rightFoot, 0F, 0F, 0F);
+        ModelUtil.setRotation(rightFoot, 0F, 0F, 0F);
 
         RToeIn = new ModelRenderer(this, 41, 25);
         RToeIn.addBox(-1F, 6F, -4.5F, 1, 1, 2);
         RToeIn.setTextureSize(64, 32);
         RToeIn.mirror = true;
-        setRotation(RToeIn, 0F, 0F, 0F);
+        ModelUtil.setRotation(RToeIn, 0F, 0F, 0F);
 
         RToeOut = new ModelRenderer(this, 41, 25);
         RToeOut.addBox(-3F, 6F, -4.5F, 1, 1, 2);
         RToeOut.setTextureSize(64, 32);
         RToeOut.mirror = true;
-        setRotation(RToeOut, 0F, 0F, 0F);
+        ModelUtil.setRotation(RToeOut, 0F, 0F, 0F);
 
         leftLeg1 = new ModelRenderer(this, 41, 0);
         leftLeg1.addBox(0F, -1F, -1.5F, 3, 6, 3);
         leftLeg1.setRotationPoint(5F, 17F, 0F);
         leftLeg1.setTextureSize(64, 32);
         leftLeg1.mirror = true;
-        setRotation(leftLeg1, 1.047198F, 0F, 0F);
+        ModelUtil.setRotation(leftLeg1, 1.047198F, 0F, 0F);
 
         leftLeg2 = new ModelRenderer(this, 41, 10);
         leftLeg2.addBox(0.5F, 1F, 2.5F, 2, 4, 2);
         leftLeg2.setTextureSize(64, 32);
         leftLeg2.mirror = true;
-        setRotation(leftLeg2, -0.5235988F, 0F, 0F);
+        ModelUtil.setRotation(leftLeg2, -0.5235988F, 0F, 0F);
 
         leftFoot = new ModelRenderer(this, 41, 17);
         leftFoot.addBox(0F, 5F, -2.5F, 3, 2, 5);
         leftFoot.setRotationPoint(5F, 17F, 0F);
         leftFoot.setTextureSize(64, 32);
         leftFoot.mirror = true;
-        setRotation(leftFoot, 0F, 0F, 0F);
+        ModelUtil.setRotation(leftFoot, 0F, 0F, 0F);
 
         LToeIn = new ModelRenderer(this, 41, 25);
         LToeIn.addBox(0F, 6F, -4.5F, 1, 1, 2);
         LToeIn.setTextureSize(64, 32);
         LToeIn.mirror = true;
-        setRotation(LToeIn, 0F, 0F, 0F);
+        ModelUtil.setRotation(LToeIn, 0F, 0F, 0F);
 
         LToeOut = new ModelRenderer(this, 41, 25);
         LToeOut.addBox(2F, 6F, -4.5F, 1, 1, 2);
         LToeOut.setTextureSize(64, 32);
         LToeOut.mirror = true;
-        setRotation(LToeOut, 0F, 0F, 0F);
+        ModelUtil.setRotation(LToeOut, 0F, 0F, 0F);
 
         body = new ModelRenderer(this, 0, 0);
         body.addBox(-5F, -7F, -5F, 10, 10, 10);
         body.setRotationPoint(0F, 17F, 0F);
         body.setTextureSize(64, 32);
         body.mirror = true;
-        setRotation(body, 0F, 0F, 0F);
+        ModelUtil.setRotation(body, 0F, 0F, 0F);
 
         rightLeg1.addChild(rightLeg2);
         rightFoot.addChild(RToeOut);
@@ -110,12 +110,6 @@ public class ModelScorchingLens extends ModelBase {
         leftLeg1.render(unitPixel);
         leftFoot.render(unitPixel);
         body.render(unitPixel);
-    }
-
-    private static void setRotation(ModelRenderer model, float x, float y, float z) {
-        model.rotateAngleX = x;
-        model.rotateAngleY = y;
-        model.rotateAngleZ = z;
     }
 
     private static final float lx = 0.5235988F;
