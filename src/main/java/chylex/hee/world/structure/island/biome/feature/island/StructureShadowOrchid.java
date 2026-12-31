@@ -37,7 +37,7 @@ public class StructureShadowOrchid extends AbstractIslandStructure {
         return true;
     }
 
-    private boolean canPlaceOn(Block block) {
+    private static boolean canPlaceOn(Block block) {
         return ((BlockCrossedDecoration) BlockList.crossed_decoration).canPlaceBlockOn(block);
     }
 }

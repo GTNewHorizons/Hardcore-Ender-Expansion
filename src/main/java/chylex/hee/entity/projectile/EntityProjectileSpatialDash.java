@@ -221,7 +221,7 @@ public class EntityProjectileSpatialDash extends EntityThrowable {
         }
     }
 
-    private boolean canSpawnIn(Block blockBottom, Block blockTop) {
+    private static boolean canSpawnIn(Block blockBottom, Block blockTop) {
         return (blockBottom.getMaterial() == Material.air || !blockBottom.isOpaqueCube())
                 && (blockTop.getMaterial() == Material.air || !blockTop.isOpaqueCube());
     }

@@ -62,11 +62,11 @@ public class WorldGenSavefile extends WorldSavefile {
         else return Long.MAX_VALUE;
     }
 
-    private final int getX(long pos) {
+    private static final int getX(long pos) {
         return (int) ((pos >> PACKED_COORDINATE_BITS) - CHUNK_COORDINATE_OFFSET);
     }
 
-    private final int getZ(long pos) {
+    private static final int getZ(long pos) {
         return (int) ((pos & PACKED_Z_MASK) - CHUNK_COORDINATE_OFFSET);
     }
 

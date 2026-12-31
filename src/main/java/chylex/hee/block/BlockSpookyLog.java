@@ -213,7 +213,7 @@ public class BlockSpookyLog extends Block {
         } else world.scheduleBlockUpdate(x, y, z, this, 8);
     }
 
-    private boolean isBlockSeen(World world, int x, int y, int z) {
+    private static boolean isBlockSeen(World world, int x, int y, int z) {
         for (EntityPlayer entity : (List<EntityPlayer>) world.playerEntities) {
             if (Math.abs(entity.posX - x) > 250 || Math.abs(entity.posZ - z) > 250) continue;
             if (DragonUtil.canEntitySeePoint(entity, x, y, z, 0.5D)) return true;

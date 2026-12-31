@@ -67,6 +67,10 @@ public abstract class TileEntityAbstractEnergyInventory extends TileEntityAbstra
             energyLeft = -1F;
         }
 
+        updateEnergyDrain();
+    }
+
+    private void updateEnergyDrain() {
         if (draining && (drainTimer == 0 || --drainTimer == 0)) {
             Stopwatch.timeAverage("TileEntityAbstractEnergyInventory - drain", 1000);
 

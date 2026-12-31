@@ -20,7 +20,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemPotionOfInstability extends ItemAbstractPotion {
 
-    public static final PotionEffect getRandomPotionEffect(Random rand) {
+    private static final PotionEffect getRandomPotionEffect(Random rand) {
         while (true) {
             AbstractPotionData potion = PotionTypes.potionData.get(rand.nextInt(PotionTypes.potionData.size()));
 

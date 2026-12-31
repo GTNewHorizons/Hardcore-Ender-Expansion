@@ -64,41 +64,7 @@ public class EntityTechnicalCurseBlock extends EntityTechnicalBase implements IC
     @Override
     public void onUpdate() {
         if (worldObj.isRemote) {
-            if (curseType == null)
-                curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1);
-
-            if (curseType != null) {
-                EntityPlayer client = HardcoreEnderExpansion.proxy.getClientSidePlayer();
-
-                double dist = client.getDistanceToEntity(this);
-                if (dist > MAX_PARTICLE_DISTANCE) return;
-
-                if (ownerEntityID == -1) ownerEntityID = dataWatcher.getWatchableObjectInt(OWNER_ENTITY_WATCHER_ID);
-
-                boolean forceRenderFX = client.getEntityId() == ownerEntityID
-                        || (client.getHeldItem() != null && client.getHeldItem().getItem() == ItemList.curse_amulet);
-
-                if (!forceRenderFX) {
-                    for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj
-                            .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(1.75D, 0.1D, 1.75D))) {
-                        if (entity == client) {
-                            disappearTimer = DISAPPEAR_DELAY;
-                            break;
-                        }
-                    }
-                }
-
-                if (forceRenderFX || (disappearTimer > 0 && --disappearTimer > 0)) {
-                    for (int a = 0; a < 1 + rand.nextInt(dist > PARTICLE_DENSITY_THRESHOLD ? 2 : 3); a++)
-                        HardcoreEnderExpansion.fx.curse(
-                                worldObj,
-                                posX + (rand.nextDouble() - 0.5D) * 3D,
-                                posY,
-                                posZ + (rand.nextDouble() - 0.5D) * 3D,
-                                curseType);
-                }
-            }
-
+            updateClientEffects();
             return;
         } else if (ticksExisted == 1) dataWatcher.updateObject(CURSE_TYPE_WATCHER_ID, (byte) (curseType.damage + 1));
 
@@ -136,6 +102,43 @@ public class EntityTechnicalCurseBlock extends EntityTechnicalBase implements IC
 
         prevAffectedEntities.clear();
         prevAffectedEntities.addAll(newAffectedEntities);
+    }
+
+    private void updateClientEffects() {
+        if (curseType == null)
+            curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1);
+
+        if (curseType != null) {
+            EntityPlayer client = HardcoreEnderExpansion.proxy.getClientSidePlayer();
+
+            double dist = client.getDistanceToEntity(this);
+            if (dist > MAX_PARTICLE_DISTANCE) return;
+
+            if (ownerEntityID == -1) ownerEntityID = dataWatcher.getWatchableObjectInt(OWNER_ENTITY_WATCHER_ID);
+
+            boolean forceRenderFX = client.getEntityId() == ownerEntityID
+                    || (client.getHeldItem() != null && client.getHeldItem().getItem() == ItemList.curse_amulet);
+
+            if (!forceRenderFX) {
+                for (EntityLivingBase entity : (List<EntityLivingBase>) worldObj
+                        .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(1.75D, 0.1D, 1.75D))) {
+                    if (entity == client) {
+                        disappearTimer = DISAPPEAR_DELAY;
+                        break;
+                    }
+                }
+            }
+
+            if (forceRenderFX || (disappearTimer > 0 && --disappearTimer > 0)) {
+                for (int a = 0; a < 1 + rand.nextInt(dist > PARTICLE_DENSITY_THRESHOLD ? 2 : 3); a++)
+                    HardcoreEnderExpansion.fx.curse(
+                            worldObj,
+                            posX + (rand.nextDouble() - 0.5D) * 3D,
+                            posY,
+                            posZ + (rand.nextDouble() - 0.5D) * 3D,
+                            curseType);
+            }
+        }
     }
 
     @Override

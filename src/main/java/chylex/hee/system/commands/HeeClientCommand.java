@@ -89,7 +89,7 @@ public class HeeClientCommand extends BaseCommand {
         sendMessage(sender, EnumChatFormatting.GRAY + "  Broken build notifications (keep enabled if possible).");
     }
 
-    private String getOnOff(boolean state) {
+    private static String getOnOff(boolean state) {
         return "[" + (state ? EnumChatFormatting.GREEN + "ON" : EnumChatFormatting.RED + "OFF")
                 + EnumChatFormatting.RESET
                 + "]";

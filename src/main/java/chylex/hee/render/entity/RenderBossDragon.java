@@ -92,7 +92,7 @@ public class RenderBossDragon extends RenderLiving {
         }
     }
 
-    public void renderDragon(EntityBossDragon dragon, double x, double y, double z, float yaw, float partialTickTime) {
+    private void renderDragon(EntityBossDragon dragon, double x, double y, double z, float yaw, float partialTickTime) {
         BossStatus.setBossStatus(dragon, false);
         BossStatus.bossName = (dragon.isAngry() ? EnumChatFormatting.LIGHT_PURPLE : "")
                 + I18n.format(dragon.getCommandSenderName());

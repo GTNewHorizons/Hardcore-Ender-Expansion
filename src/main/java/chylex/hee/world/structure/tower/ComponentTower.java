@@ -408,361 +408,395 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
          * bookshelves on sides and ench. table in the center
          */
         if (n == 1) {
-            structure.setBlock(x, y, z, Blocks.enchanting_table, 0);
-            int flowerType = rand.nextInt(3) == 0 ? 15 : rand.nextInt(5);
-
-            for (int a = 0; a < 2; a++) {
-                structure.setBlock(x - 3 + a * 6, y + 4, z, BlockList.death_flower_pot, flowerType);
-                structure.setBlock(x - 2 + a * 4, y, z + (isRoomEven ? 3 : -3), BlockList.obsidian_special, 0);
-                spawnBrewingStand(x - 2 + a * 4, y + 1, z + (isRoomEven ? 3 : -3), rand);
-
-                for (int b = 0; b < 2; b++) {
-                    for (int yy = y; yy <= y + 3; yy++)
-                        structure.setBlock(x - 3 + a * 6, yy, z - 1 + b * 2, Blocks.bookshelf);
-                    spawnEndermanHead(x - 3 + a * 6, y + 4, z - 2 + b * 4, x - 1 + a * 2, z);
-
-                    for (int c = 0; c < 2; c++) structure.setBlock(
-                            x - 3 + a * 6,
-                            y + c * 3,
-                            z + 2 - b * 4,
-                            Blocks.oak_stairs,
-                            c * 4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (b == 1 ? Facing.NORTH_NEGZ : Facing.SOUTH_POSZ).getStairs()));
-                }
-
-                for (int b = 0; b < 4; b++) structure.setBlock(
-                        x - 3 + a * 6,
-                        y + b,
-                        z,
-                        Blocks.oak_stairs,
-                        (b % 2 == 1 ? 4 : 0) + getMetadataWithOffset(
-                                Blocks.stone_stairs,
-                                (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
-            }
+            generateEnchantingLibraryRoom(x, y, z, isRoomEven, rand);
         }
         /*
          * heads on dispensers with redstone on floor and spawner in the center
          */
         else if (n == 2) {
-            spawnEndermanSpawner(x, y, z, 2 + roomNb, y);
-
-            for (int a = 0; a < 2; a++) {
-                spawnDispenser(x - 3 + a * 6, y, z, 0, 2, Facing.UP);
-                spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
-            }
-
-            for (int a = 0, xx, zz; a < 6 + rand.nextInt(10); a++) {
-                xx = x + rand.nextInt(7) - 3;
-                zz = z + rand.nextInt(7) - 3;
-
-                if (structure.getBlock(xx, y, zz).getMaterial() == Material.air
-                        && structure.getBlock(xx, y - 1, zz).isNormalCube()) {
-                    structure.setBlock(xx, y, zz, Blocks.redstone_wire, 0);
-                }
-            }
+            generateRedstoneSpawnerRoom(x, y, z, roomNb, rand);
         }
         /*
          * heads on stairs, flower in center, spawners on sides
          */
         else if (n == 3) {
-            spawnDispenser(x, y, z, 0, 2, Facing.UP);
-            structure.setBlock(x, y + 1, z, BlockList.death_flower_pot, rand.nextInt(3));
-
-            for (int a = 0; a < 2; a++) {
-                spawnEndermanSpawner(x - 3 + a * 6, y, z, 1 + roomNb, y);
-
-                for (int b = 0; b < 2; b++) {
-                    structure.setBlock(
-                            x - 3 + a * 6,
-                            y + 2,
-                            z - 2 + b * 4,
-                            BlockList.obsidian_stairs,
-                            4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
-                    spawnEndermanHead(x - 3 + a * 6, y + 3, z - 2 + b * 4, x, z - 2 + b * 4);
-                }
-            }
+            generateDeathFlowerRoom(x, y, z, roomNb, rand);
         }
         /*
          * heads on dispensers, spawners between stairs in corners
          */
         else if (n == 4) {
-            for (int a = 0; a < 2; a++) {
-                spawnDispenser(x - 3 + a * 6, y, z, 0, 2, Facing.UP);
-                spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
-
-                for (int b = 0; b < 2; b++) {
-                    spawnEndermanSpawner(x - 3 + a * 6, y + 2, z - 2 + b * 4, 1 + roomNb, y);
-                    spawnEndermanSpawner(x - 2 + a * 4, y + 2, z - 3 + b * 6, 1 + roomNb, y);
-
-                    for (int c = 0; c < 2; c++) {
-                        for (int d = 0; d < 2; d++) {
-                            structure.setBlock(
-                                    x - 3 + a * 6,
-                                    y + c + 3 * d,
-                                    z - 2 + b * 4,
-                                    Blocks.stone_brick_stairs,
-                                    c * 4 + getMetadataWithOffset(
-                                            Blocks.stone_stairs,
-                                            (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
-                            structure.setBlock(
-                                    x - 2 + a * 4,
-                                    y + c + 3 * d,
-                                    z - 3 + b * 6,
-                                    Blocks.stone_brick_stairs,
-                                    c * 4 + getMetadataWithOffset(
-                                            Blocks.stone_stairs,
-                                            (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
-                        }
-                    }
-                }
-            }
+            generateCornerSpawnerRoom(x, y, z, roomNb);
         }
         /*
          * anvils and heads on sides, brewing stand on bookshelves in corners
          */
         else if (n == 5) {
-            for (int a = 0; a < 2; a++) {
-                structure.setBlock(x - 3 + a * 6, y, z, Blocks.double_stone_slab, 0);
-                spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
-
-                for (int b = 0; b < 2; b++) {
-                    spawnAnvil(x - 3 + a * 6, y, z - 1 + b * 2, Facing.NORTH_NEGZ, rand);
-
-                    structure.setBlock(x - 3 + a * 6, y, z - 2 + b * 4, Blocks.double_stone_slab, 0);
-                    structure.setBlock(
-                            x - 3 + a * 6,
-                            y + 1,
-                            z - 2 + b * 4,
-                            Blocks.stone_brick_stairs,
-                            4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
-                    for (int yy = y + 2; yy <= y + 3; yy++)
-                        structure.setBlock(x - 3 + a * 6, yy, z - 2 + b * 4, Blocks.nether_brick_fence);
-                    spawnEndermanSpawner(x - 3 + a * 6, y + 4, z - 2 + b * 4, 1 + roomNb, y);
-
-                    structure.setBlock(
-                            x - 1 + a * 2,
-                            y,
-                            z - 3 + b * 6,
-                            Blocks.stone_brick_stairs,
-                            getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
-                    structure.setBlock(x - 2 + a * 4, y, z - 3 + b * 6, Blocks.bookshelf, 0);
-                    spawnBrewingStand(x - 2 + a * 4, y + 1, z - 3 + b * 6, rand);
-
-                }
-            }
+            generateBrewingRoom(x, y, z, roomNb, rand);
         }
         /*
          * flowers in corners, iron bars with spawner on ceiling
          */
         else if (n == 6) {
-            spawnEndermanSpawner(x, y + 4, z, 2 + roomNb, y);
-
-            for (int a = 0; a < 2; a++) {
-                for (int b = 0; b < 2; b++) {
-                    structure.setBlock(
-                            x - 3 + a * 6,
-                            y + b,
-                            z,
-                            Blocks.nether_brick_stairs,
-                            b * 4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
-                    spawnDispenser(x - 3 + a * 6, y, z - 2 + b * 4, 0, 1, Facing.UP);
-                    structure
-                            .setBlock(x - 3 + a * 6, y + 1, z - 2 + b * 4, BlockList.death_flower_pot, rand.nextInt(5));
-                }
-
-                structure.setBlock(x - 3 + a * 6, y + 4, z, BlockList.obsidian_special, 1);
-                for (int yy = y + 2; yy <= y + 3; yy++) structure.setBlock(x - 3 + a * 6, yy, z, Blocks.iron_bars);
-                for (int yy = y + 3; yy <= y + 4; yy++) structure.setBlock(x - 2 + a * 4, yy, z, Blocks.iron_bars);
-                structure.setBlock(x - 1 + a * 2, y + 5, z, Blocks.iron_bars, 0);
-            }
-
-            /*
-             * int sign = isRoomEven?-1:1; structure.setBlock(x,y+4,z-3*sign,BlockList.obsidianSpecial,1); for(int yy =
-             * y+2; yy <= y+3; yy++)structure.setBlock(x,yy,z-3*sign,Blocks.iron_bars); for(int yy = y+3; yy <= y+4;
-             * yy++)structure.setBlock(x,yy,z-2*sign,Blocks.iron_bars);
-             * structure.setBlock(x,y+5,z-1*sign,Blocks.iron_bars,0);
-             * fillWithBlocks(world,bb,x,y+5,z+1*sign,x,y+4,z+2*sign,Blocks.iron_bars,Blocks.iron_bars,false);
-             */
-
-            for (int a = 0, xx, zz; a < 5 + rand.nextInt(8); a++) {
-                xx = x + rand.nextInt(7) - 3;
-                zz = z + rand.nextInt(7) - 3;
-
-                if (structure.getBlock(xx, y, zz).getMaterial() == Material.air
-                        && structure.getBlock(xx, y - 1, zz).isNormalCube()) {
-                    structure.setBlock(xx, y, zz, Blocks.redstone_wire, 0);
-                }
-            }
+            generateCeilingSpawnerRoom(x, y, z, roomNb, isRoomEven, rand);
         }
         /*
          * beacons and shelves with stairs on sides
          */
         else if (n == 7) {
-            int zOffset = isRoomEven ? -3 : 3;
-            structure.setBlock(
-                    x,
-                    y + 4,
-                    z - zOffset,
-                    Blocks.stone_brick_stairs,
-                    4 + getMetadataWithOffset(Blocks.stone_stairs, Facing.SOUTH_POSZ.getStairs()));
-            // for(int yy = y+2; yy <= y+3; yy++)structure.setBlock(x,yy,z+_z,Blocks.bookshelf);
-
-            for (int a = 0; a < 2; a++) {
-                for (int yy = y + 1; yy <= y + 3; yy++) structure.setBlock(x - 3 + a * 6, yy, z, Blocks.bookshelf);
-
-                for (int b = 0; b < 2; b++) {
-                    structure.setBlock(x - 3 + a * 6, y + 2, z - 1 + b * 2, Blocks.bookshelf, 0);
-                    structure.setBlock(x - 1 + b * 2, y + 2, z - 3 + a * 6, Blocks.bookshelf, 0);
-
-                    spawnEndermanSpawner(x - 3 + a * 6, y, z - 2 + b * 4, 1 + roomNb, y);
-                    spawnEndermanSpawner(x - 2 + a * 4, y, z - 3 + b * 6, 1 + roomNb, y);
-
-                    spawnAnvil(x - 2 + a * 4, y, z - 2 + b * 4, Facing.EAST_POSX, rand);
-                    structure.setBlock(x - 2 + a * 4, y + 1, z - 2 + b * 4, Blocks.lit_redstone_lamp, 0);
-                    structure.setBlock(x - 2 + a * 4, y + 2, z - 2 + b * 4, Blocks.stone_slab, 0);
-
-                    structure.setBlock(
-                            x - 3 + a * 6,
-                            y + b * 4,
-                            z,
-                            Blocks.stone_brick_stairs,
-                            b * 4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
-
-                    for (int c = 0; c < 2; c++) {
-                        for (int d = 0; d < 2; d++) {
-                            structure.setBlock(
-                                    x - 3 + a * 6,
-                                    y + c + 3 * d,
-                                    z - 1 + b * 2,
-                                    Blocks.stone_brick_stairs,
-                                    c * 4 + getMetadataWithOffset(
-                                            Blocks.stone_stairs,
-                                            (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
-                            structure.setBlock(
-                                    x - 1 + a * 2,
-                                    y + c + 3 * d,
-                                    z - 3 + b * 6,
-                                    Blocks.stone_brick_stairs,
-                                    c * 4 + getMetadataWithOffset(
-                                            Blocks.stone_stairs,
-                                            (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
-                        }
-                    }
-                }
-            }
+            generateBeaconRoom(x, y, z, roomNb, isRoomEven, rand);
         }
         /*
          * maze
          */
         else if (n == 8) {
-            int[][] pillars = new int[][] { new int[] { -2, -1 }, new int[] { 0, -2 }, new int[] { 1, -2 },
-                    new int[] { 1, -3 }, new int[] { -3, 2 }, new int[] { -1, 2 }, new int[] { -1, 3 },
-                    new int[] { 0, 1 }, new int[] { 3, 1 } };
-
-            for (int[] xz : pillars) {
-                for (int yy = y; yy <= y + 4; yy++)
-                    structure.setBlock(x + xz[0], yy, z + xz[1], BlockList.obsidian_special, 2);
-                if (rand.nextFloat() < 0.25F) spawnEndermanSpawner(x + xz[0], y + rand.nextInt(5), z + xz[1], 1, y);
-            }
-
-            for (int yy = y; yy <= y + 1; yy++) structure.setBlock(x + 2, yy, z - 1, BlockList.obsidian_special, 2);
-            spawnEndermanSpawner(x + 2, y + 2, z - 1, 2 + roomNb, y);
-            structure.setBlock(
-                    x + 2,
-                    y + 3,
-                    z - 1,
-                    BlockList.obsidian_stairs,
-                    getMetadataWithOffset(Blocks.stone_stairs, Facing.SOUTH_POSZ.getStairs()));
-
-            for (int attempt = 0, placed = 0, xx, zz; attempt < 8 && placed < rand.nextInt(4); attempt++) {
-                xx = x + rand.nextInt(7) - 3;
-                zz = z + rand.nextInt(7) - 3;
-
-                if (structure.isAir(xx, y, zz)) {
-                    spawnEndermanSpawner(xx, y, zz, 1, y);
-                    ++placed;
-                }
-            }
-
-            spawnChest(x + 2, y, z - 3, rand.nextBoolean(), 3, 5, Facing.SOUTH_POSZ);
+            generateMazeRoom(x, y, z, roomNb, rand);
         }
         /*
          * ench. table in the center, bookshelves in corners, obsidian with spawners on sides
          */
         else if (n == 9) {
-            structure.setBlock(x, y, z, Blocks.enchanting_table, 0);
-            for (int yy = y + 3 + (roomNb == 0 ? 1 : 0); yy <= y + 4; yy++)
-                structure.setBlock(x, yy, z + (isRoomEven ? 3 : -3), Blocks.obsidian);
+            generateEnchantingSpawnerRoom(x, y, z, roomNb, isRoomEven, rand);
+        }
+    }
 
-            for (int a = 0; a < 2; a++) {
-                spawnEndermanSpawner(x - 3 + a * 6, y + 2, z, 3 + roomNb, y);
+    private void generateEnchantingLibraryRoom(int x, int y, int z, boolean isRoomEven, Random rand) {
+        structure.setBlock(x, y, z, Blocks.enchanting_table, 0);
+        int flowerType = rand.nextInt(3) == 0 ? 15 : rand.nextInt(5);
+
+        for (int a = 0; a < 2; a++) {
+            structure.setBlock(x - 3 + a * 6, y + 4, z, BlockList.death_flower_pot, flowerType);
+            structure.setBlock(x - 2 + a * 4, y, z + (isRoomEven ? 3 : -3), BlockList.obsidian_special, 0);
+            spawnBrewingStand(x - 2 + a * 4, y + 1, z + (isRoomEven ? 3 : -3), rand);
+
+            for (int b = 0; b < 2; b++) {
+                for (int yy = y; yy <= y + 3; yy++)
+                    structure.setBlock(x - 3 + a * 6, yy, z - 1 + b * 2, Blocks.bookshelf);
+                spawnEndermanHead(x - 3 + a * 6, y + 4, z - 2 + b * 4, x - 1 + a * 2, z);
+
+                for (int c = 0; c < 2; c++) structure.setBlock(
+                        x - 3 + a * 6,
+                        y + c * 3,
+                        z + 2 - b * 4,
+                        Blocks.oak_stairs,
+                        c * 4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (b == 1 ? Facing.NORTH_NEGZ : Facing.SOUTH_POSZ).getStairs()));
+            }
+
+            for (int b = 0; b < 4; b++) structure.setBlock(
+                    x - 3 + a * 6,
+                    y + b,
+                    z,
+                    Blocks.oak_stairs,
+                    (b % 2 == 1 ? 4 : 0) + getMetadataWithOffset(
+                            Blocks.stone_stairs,
+                            (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
+        }
+    }
+
+    private void generateRedstoneSpawnerRoom(int x, int y, int z, int roomNb, Random rand) {
+        spawnEndermanSpawner(x, y, z, 2 + roomNb, y);
+
+        for (int a = 0; a < 2; a++) {
+            spawnDispenser(x - 3 + a * 6, y, z, 0, 2, Facing.UP);
+            spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
+        }
+
+        for (int a = 0, xx, zz; a < 6 + rand.nextInt(10); a++) {
+            xx = x + rand.nextInt(7) - 3;
+            zz = z + rand.nextInt(7) - 3;
+
+            if (structure.getBlock(xx, y, zz).getMaterial() == Material.air
+                    && structure.getBlock(xx, y - 1, zz).isNormalCube()) {
+                structure.setBlock(xx, y, zz, Blocks.redstone_wire, 0);
+            }
+        }
+    }
+
+    private void generateDeathFlowerRoom(int x, int y, int z, int roomNb, Random rand) {
+        spawnDispenser(x, y, z, 0, 2, Facing.UP);
+        structure.setBlock(x, y + 1, z, BlockList.death_flower_pot, rand.nextInt(3));
+
+        for (int a = 0; a < 2; a++) {
+            spawnEndermanSpawner(x - 3 + a * 6, y, z, 1 + roomNb, y);
+
+            for (int b = 0; b < 2; b++) {
                 structure.setBlock(
-                        x,
-                        y + 4,
-                        z - 2 + a * 4,
+                        x - 3 + a * 6,
+                        y + 2,
+                        z - 2 + b * 4,
                         BlockList.obsidian_stairs,
                         4 + getMetadataWithOffset(
                                 Blocks.stone_stairs,
-                                (a == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+                                (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
+                spawnEndermanHead(x - 3 + a * 6, y + 3, z - 2 + b * 4, x, z - 2 + b * 4);
+            }
+        }
+    }
 
-                for (int b = 0; b < 2; b++) {
-                    for (int yy = y + b * 3; yy <= y + 1 + b * 3; yy++)
-                        structure.setBlock(x - 3 + a * 6, yy, z, Blocks.obsidian);
-                    structure.setBlock(
-                            x - 2 + 4 * a,
-                            y + 4 * b,
-                            z,
-                            BlockList.obsidian_stairs,
-                            4 * b + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+    private void generateCornerSpawnerRoom(int x, int y, int z, int roomNb) {
+        for (int a = 0; a < 2; a++) {
+            spawnDispenser(x - 3 + a * 6, y, z, 0, 2, Facing.UP);
+            spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
 
-                    for (int yy = y; yy <= y + 4; yy++)
-                        structure.setBlock(x - 3 + a * 6, yy, z - 2 + b * 4, Blocks.bookshelf);
-                    for (int yy = y; yy <= y + 4; yy++)
-                        structure.setBlock(x - 2 + a * 4, yy, z - 3 + b * 6, Blocks.bookshelf);
+            for (int b = 0; b < 2; b++) {
+                spawnEndermanSpawner(x - 3 + a * 6, y + 2, z - 2 + b * 4, 1 + roomNb, y);
+                spawnEndermanSpawner(x - 2 + a * 4, y + 2, z - 3 + b * 6, 1 + roomNb, y);
 
-                    structure.setBlock(
-                            x - 3 + a * 6,
-                            y,
-                            z - 1 + b * 2,
-                            Blocks.oak_stairs,
-                            4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
-                    structure.setBlock(
-                            x - 1 + a * 2,
-                            y,
-                            z - 3 + b * 6,
-                            Blocks.oak_stairs,
-                            4 + getMetadataWithOffset(
-                                    Blocks.stone_stairs,
-                                    (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+                for (int c = 0; c < 2; c++) {
+                    for (int d = 0; d < 2; d++) {
+                        structure.setBlock(
+                                x - 3 + a * 6,
+                                y + c + 3 * d,
+                                z - 2 + b * 4,
+                                Blocks.stone_brick_stairs,
+                                c * 4 + getMetadataWithOffset(
+                                        Blocks.stone_stairs,
+                                        (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+                        structure.setBlock(
+                                x - 2 + a * 4,
+                                y + c + 3 * d,
+                                z - 3 + b * 6,
+                                Blocks.stone_brick_stairs,
+                                c * 4 + getMetadataWithOffset(
+                                        Blocks.stone_stairs,
+                                        (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+                    }
+                }
+            }
+        }
+    }
 
-                    for (int c = 0; c < 2; c++) {
-                        if (rand.nextFloat() < 0.42F) {
-                            int xx = c == 0 ? x - 3 + a * 6 : x - 1 + a * 2,
-                                    zz = c == 0 ? z - 1 + b * 2 : z - 3 + b * 6;
+    private void generateBrewingRoom(int x, int y, int z, int roomNb, Random rand) {
+        for (int a = 0; a < 2; a++) {
+            structure.setBlock(x - 3 + a * 6, y, z, Blocks.double_stone_slab, 0);
+            spawnEndermanHead(x - 3 + a * 6, y + 1, z, x, z);
 
-                            if (rand.nextBoolean()) structure.setBlock(
-                                    xx,
-                                    y + 1,
-                                    zz,
-                                    BlockList.death_flower_pot,
-                                    rand.nextInt(10) == 0 ? 15 : rand.nextInt(4));
-                            else spawnBrewingStand(xx, y + 1, zz, rand);
-                        }
+            for (int b = 0; b < 2; b++) {
+                spawnAnvil(x - 3 + a * 6, y, z - 1 + b * 2, Facing.NORTH_NEGZ, rand);
+
+                structure.setBlock(x - 3 + a * 6, y, z - 2 + b * 4, Blocks.double_stone_slab, 0);
+                structure.setBlock(
+                        x - 3 + a * 6,
+                        y + 1,
+                        z - 2 + b * 4,
+                        Blocks.stone_brick_stairs,
+                        4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
+                for (int yy = y + 2; yy <= y + 3; yy++)
+                    structure.setBlock(x - 3 + a * 6, yy, z - 2 + b * 4, Blocks.nether_brick_fence);
+                spawnEndermanSpawner(x - 3 + a * 6, y + 4, z - 2 + b * 4, 1 + roomNb, y);
+
+                structure.setBlock(
+                        x - 1 + a * 2,
+                        y,
+                        z - 3 + b * 6,
+                        Blocks.stone_brick_stairs,
+                        getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
+                structure.setBlock(x - 2 + a * 4, y, z - 3 + b * 6, Blocks.bookshelf, 0);
+                spawnBrewingStand(x - 2 + a * 4, y + 1, z - 3 + b * 6, rand);
+
+            }
+        }
+    }
+
+    private void generateCeilingSpawnerRoom(int x, int y, int z, int roomNb, boolean isRoomEven, Random rand) {
+        spawnEndermanSpawner(x, y + 4, z, 2 + roomNb, y);
+
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                structure.setBlock(
+                        x - 3 + a * 6,
+                        y + b,
+                        z,
+                        Blocks.nether_brick_stairs,
+                        b * 4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 1 ? Facing.EAST_POSX : Facing.WEST_NEGX).getStairs()));
+                spawnDispenser(x - 3 + a * 6, y, z - 2 + b * 4, 0, 1, Facing.UP);
+                structure.setBlock(x - 3 + a * 6, y + 1, z - 2 + b * 4, BlockList.death_flower_pot, rand.nextInt(5));
+            }
+
+            structure.setBlock(x - 3 + a * 6, y + 4, z, BlockList.obsidian_special, 1);
+            for (int yy = y + 2; yy <= y + 3; yy++) structure.setBlock(x - 3 + a * 6, yy, z, Blocks.iron_bars);
+            for (int yy = y + 3; yy <= y + 4; yy++) structure.setBlock(x - 2 + a * 4, yy, z, Blocks.iron_bars);
+            structure.setBlock(x - 1 + a * 2, y + 5, z, Blocks.iron_bars, 0);
+        }
+
+        /*
+         * int sign = isRoomEven?-1:1; structure.setBlock(x,y+4,z-3*sign,BlockList.obsidianSpecial,1); for(int yy = y+2;
+         * yy <= y+3; yy++)structure.setBlock(x,yy,z-3*sign,Blocks.iron_bars); for(int yy = y+3; yy <= y+4;
+         * yy++)structure.setBlock(x,yy,z-2*sign,Blocks.iron_bars);
+         * structure.setBlock(x,y+5,z-1*sign,Blocks.iron_bars,0);
+         * fillWithBlocks(world,bb,x,y+5,z+1*sign,x,y+4,z+2*sign,Blocks.iron_bars,Blocks.iron_bars,false);
+         */
+
+        for (int a = 0, xx, zz; a < 5 + rand.nextInt(8); a++) {
+            xx = x + rand.nextInt(7) - 3;
+            zz = z + rand.nextInt(7) - 3;
+
+            if (structure.getBlock(xx, y, zz).getMaterial() == Material.air
+                    && structure.getBlock(xx, y - 1, zz).isNormalCube()) {
+                structure.setBlock(xx, y, zz, Blocks.redstone_wire, 0);
+            }
+        }
+    }
+
+    private void generateBeaconRoom(int x, int y, int z, int roomNb, boolean isRoomEven, Random rand) {
+        int zOffset = isRoomEven ? -3 : 3;
+        structure.setBlock(
+                x,
+                y + 4,
+                z - zOffset,
+                Blocks.stone_brick_stairs,
+                4 + getMetadataWithOffset(Blocks.stone_stairs, Facing.SOUTH_POSZ.getStairs()));
+        // for(int yy = y+2; yy <= y+3; yy++)structure.setBlock(x,yy,z+_z,Blocks.bookshelf);
+
+        for (int a = 0; a < 2; a++) {
+            for (int yy = y + 1; yy <= y + 3; yy++) structure.setBlock(x - 3 + a * 6, yy, z, Blocks.bookshelf);
+
+            for (int b = 0; b < 2; b++) {
+                structure.setBlock(x - 3 + a * 6, y + 2, z - 1 + b * 2, Blocks.bookshelf, 0);
+                structure.setBlock(x - 1 + b * 2, y + 2, z - 3 + a * 6, Blocks.bookshelf, 0);
+
+                spawnEndermanSpawner(x - 3 + a * 6, y, z - 2 + b * 4, 1 + roomNb, y);
+                spawnEndermanSpawner(x - 2 + a * 4, y, z - 3 + b * 6, 1 + roomNb, y);
+
+                spawnAnvil(x - 2 + a * 4, y, z - 2 + b * 4, Facing.EAST_POSX, rand);
+                structure.setBlock(x - 2 + a * 4, y + 1, z - 2 + b * 4, Blocks.lit_redstone_lamp, 0);
+                structure.setBlock(x - 2 + a * 4, y + 2, z - 2 + b * 4, Blocks.stone_slab, 0);
+
+                structure.setBlock(
+                        x - 3 + a * 6,
+                        y + b * 4,
+                        z,
+                        Blocks.stone_brick_stairs,
+                        b * 4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+
+                for (int c = 0; c < 2; c++) {
+                    for (int d = 0; d < 2; d++) {
+                        structure.setBlock(
+                                x - 3 + a * 6,
+                                y + c + 3 * d,
+                                z - 1 + b * 2,
+                                Blocks.stone_brick_stairs,
+                                c * 4 + getMetadataWithOffset(
+                                        Blocks.stone_stairs,
+                                        (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+                        structure.setBlock(
+                                x - 1 + a * 2,
+                                y + c + 3 * d,
+                                z - 3 + b * 6,
+                                Blocks.stone_brick_stairs,
+                                c * 4 + getMetadataWithOffset(
+                                        Blocks.stone_stairs,
+                                        (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+                    }
+                }
+            }
+        }
+    }
+
+    private void generateMazeRoom(int x, int y, int z, int roomNb, Random rand) {
+        int[][] pillars = new int[][] { new int[] { -2, -1 }, new int[] { 0, -2 }, new int[] { 1, -2 },
+                new int[] { 1, -3 }, new int[] { -3, 2 }, new int[] { -1, 2 }, new int[] { -1, 3 }, new int[] { 0, 1 },
+                new int[] { 3, 1 } };
+
+        for (int[] xz : pillars) {
+            for (int yy = y; yy <= y + 4; yy++)
+                structure.setBlock(x + xz[0], yy, z + xz[1], BlockList.obsidian_special, 2);
+            if (rand.nextFloat() < 0.25F) spawnEndermanSpawner(x + xz[0], y + rand.nextInt(5), z + xz[1], 1, y);
+        }
+
+        for (int yy = y; yy <= y + 1; yy++) structure.setBlock(x + 2, yy, z - 1, BlockList.obsidian_special, 2);
+        spawnEndermanSpawner(x + 2, y + 2, z - 1, 2 + roomNb, y);
+        structure.setBlock(
+                x + 2,
+                y + 3,
+                z - 1,
+                BlockList.obsidian_stairs,
+                getMetadataWithOffset(Blocks.stone_stairs, Facing.SOUTH_POSZ.getStairs()));
+
+        for (int attempt = 0, placed = 0, xx, zz; attempt < 8 && placed < rand.nextInt(4); attempt++) {
+            xx = x + rand.nextInt(7) - 3;
+            zz = z + rand.nextInt(7) - 3;
+
+            if (structure.isAir(xx, y, zz)) {
+                spawnEndermanSpawner(xx, y, zz, 1, y);
+                ++placed;
+            }
+        }
+
+        spawnChest(x + 2, y, z - 3, rand.nextBoolean(), 3, 5, Facing.SOUTH_POSZ);
+    }
+
+    private void generateEnchantingSpawnerRoom(int x, int y, int z, int roomNb, boolean isRoomEven, Random rand) {
+        structure.setBlock(x, y, z, Blocks.enchanting_table, 0);
+        for (int yy = y + 3 + (roomNb == 0 ? 1 : 0); yy <= y + 4; yy++)
+            structure.setBlock(x, yy, z + (isRoomEven ? 3 : -3), Blocks.obsidian);
+
+        for (int a = 0; a < 2; a++) {
+            spawnEndermanSpawner(x - 3 + a * 6, y + 2, z, 3 + roomNb, y);
+            structure.setBlock(
+                    x,
+                    y + 4,
+                    z - 2 + a * 4,
+                    BlockList.obsidian_stairs,
+                    4 + getMetadataWithOffset(
+                            Blocks.stone_stairs,
+                            (a == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+
+            for (int b = 0; b < 2; b++) {
+                for (int yy = y + b * 3; yy <= y + 1 + b * 3; yy++)
+                    structure.setBlock(x - 3 + a * 6, yy, z, Blocks.obsidian);
+                structure.setBlock(
+                        x - 2 + 4 * a,
+                        y + 4 * b,
+                        z,
+                        BlockList.obsidian_stairs,
+                        4 * b + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+
+                for (int yy = y; yy <= y + 4; yy++)
+                    structure.setBlock(x - 3 + a * 6, yy, z - 2 + b * 4, Blocks.bookshelf);
+                for (int yy = y; yy <= y + 4; yy++)
+                    structure.setBlock(x - 2 + a * 4, yy, z - 3 + b * 6, Blocks.bookshelf);
+
+                structure.setBlock(
+                        x - 3 + a * 6,
+                        y,
+                        z - 1 + b * 2,
+                        Blocks.oak_stairs,
+                        4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (a == 0 ? Facing.WEST_NEGX : Facing.EAST_POSX).getStairs()));
+                structure.setBlock(
+                        x - 1 + a * 2,
+                        y,
+                        z - 3 + b * 6,
+                        Blocks.oak_stairs,
+                        4 + getMetadataWithOffset(
+                                Blocks.stone_stairs,
+                                (b == 0 ? Facing.SOUTH_POSZ : Facing.NORTH_NEGZ).getStairs()));
+
+                for (int c = 0; c < 2; c++) {
+                    if (rand.nextFloat() < 0.42F) {
+                        int xx = c == 0 ? x - 3 + a * 6 : x - 1 + a * 2, zz = c == 0 ? z - 1 + b * 2 : z - 3 + b * 6;
+
+                        if (rand.nextBoolean()) structure.setBlock(
+                                xx,
+                                y + 1,
+                                zz,
+                                BlockList.death_flower_pot,
+                                rand.nextInt(10) == 0 ? 15 : rand.nextInt(4));
+                        else spawnBrewingStand(xx, y + 1, zz, rand);
                     }
                 }
             }

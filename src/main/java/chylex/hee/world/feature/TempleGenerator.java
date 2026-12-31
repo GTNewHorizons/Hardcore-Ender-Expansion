@@ -29,6 +29,15 @@ public class TempleGenerator {
     public void spawnTemple(int x, int y, int z) {
         preloadAndClearArea(x, y, z);
 
+        y = generateFoundation(x, y, z);
+        y = generateGroundLevel(x, y, z);
+        y = generatePortalLevel(x, y, z);
+        y = generateUpperWalls(x, y, z);
+        y = generateRoofBase(x, y, z);
+        generateRoof(x, y, z);
+    }
+
+    private int generateFoundation(int x, int y, int z) {
         // LAYER 1
         rect(x + 1, z, x + 18, z + 12, y, Blocks.quartz_block);
         block(x, z + 6, y, Blocks.quartz_block);
@@ -43,7 +52,10 @@ public class TempleGenerator {
         }
         for (int a = 0; a < 3; a++) block(x + 16, z + 4 + 2 * a, y, Blocks.glowstone);
         ++y;
+        return y;
+    }
 
+    private int generateGroundLevel(int x, int y, int z) {
         // LAYER 2
         rect(x + 11, z + 5, x + 13, z + 7, y, Blocks.quartz_block);
         rect(x + 6, z + 5, x + 10, z + 7, y, Blocks.quartz_block);
@@ -77,7 +89,10 @@ public class TempleGenerator {
         linex(x + 7, x + 15, z + 10, y, Blocks.carpet, 14);
         linez(z + 2, z + 10, x + 16, y, Blocks.carpet, 14);
         ++y;
+        return y;
+    }
 
+    private int generatePortalLevel(int x, int y, int z) {
         // LAYER 3
         rect(x + 8, z + 5, x + 10, z + 7, y, Blocks.quartz_block);
         block(x + 9, z + 6, y, Blocks.coal_block);
@@ -107,7 +122,10 @@ public class TempleGenerator {
         for (int a = 0; a < 5; a++)
             block(x, z + 4 + a, y, Blocks.quartz_block, a == 2 ? 1 : (a == 1 || a == 3 ? 4 : 0));
         ++y;
+        return y;
+    }
 
+    private int generateUpperWalls(int x, int y, int z) {
         // LAYER 4
         for (int a = 0; a < 2; a++) {
             for (int b = 0; b < 2; b++) block(x + 10 + 4 * a, z + 4 + 4 * b, y, Blocks.stone_slab, 7);
@@ -156,7 +174,10 @@ public class TempleGenerator {
         for (int a = 0; a < 9; a++) block(x + 2, z + 2 + a, y, Blocks.quartz_block, a % 2 == 0 ? 1 : 0);
         for (int a = 0; a < 3; a++) block(x + 1, z + 5 + a, y, Blocks.quartz_block, a % 2 == 0 ? 1 : 0);
         ++y;
+        return y;
+    }
 
+    private int generateRoofBase(int x, int y, int z) {
         // LAYER 6
         for (int a = 0; a < 2; a++) {
             linex(x + 1, x + 18, z + 12 * a, y, Blocks.quartz_block);
@@ -171,7 +192,10 @@ public class TempleGenerator {
         }
         linez(z + 2, z + 10, x + 18, y, Blocks.quartz_block);
         ++y;
+        return y;
+    }
 
+    private void generateRoof(int x, int y, int z) {
         // LAYER 7 + 8 (ROOF)
         for (int a = 0; a < 2; a++) {
             linez(z + 2, z + 10, x + 2 + 15 * a, y, Blocks.quartz_stairs, 0 + a);

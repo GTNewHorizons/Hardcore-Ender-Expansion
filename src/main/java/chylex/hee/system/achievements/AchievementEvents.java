@@ -178,7 +178,7 @@ public final class AchievementEvents implements IQuickSavefile {
         if (dragon.getHealth() <= 0F) e.entityPlayer.addStat(AchievementManager.CHALLENGE_BEDEXPLODE, 1);
     }
 
-    private EntityBossDragon getDragon(World world) {
+    private static EntityBossDragon getDragon(World world) {
         for (Object loadedEntity : world.loadedEntityList) {
             if (loadedEntity instanceof EntityBossDragon) return (EntityBossDragon) loadedEntity;
         }

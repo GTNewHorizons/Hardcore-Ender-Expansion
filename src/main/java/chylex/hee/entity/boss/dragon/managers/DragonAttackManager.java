@@ -47,7 +47,7 @@ public class DragonAttackManager {
         if (attack.getWeight() != -1) specialAttackWeights.add(attack);
     }
 
-    public DragonPassiveAttackBase getPassiveAttackById(int id) {
+    private DragonPassiveAttackBase getPassiveAttackById(int id) {
         for (DragonPassiveAttackBase attack : passiveAttackList) {
             if (attack.id == id) return attack;
         }

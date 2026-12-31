@@ -104,7 +104,7 @@ public class ModelEnderGuardian extends ModelBase {
         leftLeg.render(unitPixel);
     }
 
-    private void setRotation(ModelRenderer model, float x, float y, float z) {
+    private static void setRotation(ModelRenderer model, float x, float y, float z) {
         model.rotateAngleX = x;
         model.rotateAngleY = y;
         model.rotateAngleZ = z;
@@ -151,7 +151,7 @@ public class ModelEnderGuardian extends ModelBase {
         }
     }
 
-    private float adjustAnimation(float value, float maxValue) {
+    private static float adjustAnimation(float value, float maxValue) {
         return (Math.abs(value % maxValue - maxValue * 0.5F) - maxValue * 0.25F) / (maxValue * 0.25F);
     }
 }

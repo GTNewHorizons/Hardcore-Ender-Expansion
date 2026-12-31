@@ -208,7 +208,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
         }
     }
 
-    public static boolean hasCollisionBox(TileEntityEssenceAltar altar, int x, int y, int z) {
+    private static boolean hasCollisionBox(TileEntityEssenceAltar altar, int x, int y, int z) {
         Block block = altar.getWorldObj().getBlock(x, y, z);
         return block.getMaterial() == Material.air ? false
                 : block.getCollisionBoundingBoxFromPool(altar.getWorldObj(), x, y, z) != null;
@@ -318,7 +318,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
         }
     }
 
-    private int getEnchantmentCost(Enchantment ench, int level) {
+    private static int getEnchantmentCost(Enchantment ench, int level) {
         return MathUtil.floor(
                 Math.max(
                         1F,
@@ -329,7 +329,7 @@ public class DragonEssenceHandler extends AltarActionHandler {
      * @param operation 0 = reset, 1 = increment
      * @return current value
      */
-    private short updateItemCounter(ItemStack is, String counterName, int operation) {
+    private static short updateItemCounter(ItemStack is, String counterName, int operation) {
         NBTTagCompound nbt = ItemUtil.getTagRoot(is, true);
 
         if (operation == 0) {

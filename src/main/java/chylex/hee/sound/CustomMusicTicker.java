@@ -208,11 +208,11 @@ public final class CustomMusicTicker extends MusicTicker {
         return 15 + rand.nextInt(8) * 5;
     }
 
-    public ISound getCurrentMusic() {
+    private ISound getCurrentMusic() {
         return field_147678_c;
     }
 
-    public ISound setCurrentMusic(ISound sound) {
+    private ISound setCurrentMusic(ISound sound) {
         return field_147678_c = sound;
     }
 }

@@ -326,7 +326,7 @@ public class WorldGenBlob extends WorldGenerator {
         }
     };
 
-    private BlobType getBlobType(Random rand, int x, int z) {
+    private static BlobType getBlobType(Random rand, int x, int z) {
         double dist = MathUtil.distance(x, z);
 
         if (dist < COMMON_BLOB_DISTANCE_THRESHOLD) return BlobType.COMMON;

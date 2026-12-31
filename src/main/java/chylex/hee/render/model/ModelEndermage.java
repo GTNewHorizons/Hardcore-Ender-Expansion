@@ -160,7 +160,7 @@ public class ModelEndermage extends ModelBase {
         else if (rightLeg.rotateAngleX < -0.2F) rightLeg.rotateAngleX = -0.2F;
     }
 
-    private void setRotation(ModelRenderer model, float x, float y, float z) {
+    private static void setRotation(ModelRenderer model, float x, float y, float z) {
         model.rotateAngleX = x;
         model.rotateAngleY = y;
         model.rotateAngleZ = z;

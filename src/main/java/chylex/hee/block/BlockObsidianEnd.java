@@ -28,7 +28,7 @@ public class BlockObsidianEnd extends BlockStone {
         tryToFall(world, x, y, z);
     }
 
-    private void tryToFall(World world, int x, int y, int z) {
+    private static void tryToFall(World world, int x, int y, int z) {
         if (BlockFalling.func_149831_e(world, x, y - 1, z) && y >= 0 && !world.isRemote) {
             world.spawnEntityInWorld(new EntityBlockFallingObsidian(world, x + 0.5F, y + 0.5F, z + 0.5F));
         }

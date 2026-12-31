@@ -100,7 +100,7 @@ public class PotionTypes {
         return list == null || list.size() != 1 ? null : (PotionEffect) list.get(0);
     }
 
-    public static AbstractPotionData getPotionData(ItemStack is) {
+    private static AbstractPotionData getPotionData(ItemStack is) {
         for (AbstractPotionData data : potionData) {
             if (data.damageValue == (is.getItemDamage() & ~16384)) return data;
         }

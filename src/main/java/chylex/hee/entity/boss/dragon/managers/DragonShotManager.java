@@ -40,7 +40,7 @@ public class DragonShotManager {
         return setTarget(e.posX, e.boundingBox.minY + e.height * 0.5F, e.posZ);
     }
 
-    public DragonShotManager setTarget(double x, double y, double z) {
+    private DragonShotManager setTarget(double x, double y, double z) {
         this.x = x;
         this.y = y;
         this.z = z;

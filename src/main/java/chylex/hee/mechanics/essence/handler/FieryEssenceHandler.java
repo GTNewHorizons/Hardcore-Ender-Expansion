@@ -164,7 +164,7 @@ public class FieryEssenceHandler extends AltarActionHandler {
 
     // TileEntityFurnace.canSmelt()
 
-    private boolean canFurnaceSmelt(TileEntityFurnace furnace) {
+    private static boolean canFurnaceSmelt(TileEntityFurnace furnace) {
         if (furnace.getStackInSlot(0) == null) return false;
 
         ItemStack itemstack = FurnaceRecipes.smelting().getSmeltingResult(furnace.getStackInSlot(0));

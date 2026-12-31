@@ -60,27 +60,7 @@ public class EntityTechnicalCurseEntity extends EntityTechnicalBase implements I
     @Override
     public void onUpdate() {
         if (worldObj.isRemote) {
-            if (curseType == null) {
-                curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1);
-
-                if (curseType != null) {
-                    targetWidth = dataWatcher.getWatchableObjectFloat(TARGET_WIDTH_WATCHER_ID);
-                    targetHeight = dataWatcher.getWatchableObjectFloat(TARGET_HEIGHT_WATCHER_ID);
-                }
-            }
-
-            if (curseType != null) {
-                double dist = HardcoreEnderExpansion.proxy.getClientSidePlayer().getDistanceToEntity(this);
-                if (dist > MAX_PARTICLE_DISTANCE) return;
-
-                if (rand.nextInt(dist > PARTICLE_DENSITY_THRESHOLD ? 3 : 2) == 0) HardcoreEnderExpansion.fx.curse(
-                        worldObj,
-                        posX + (rand.nextDouble() - 0.5D) * targetWidth * 1.5D,
-                        posY + rand.nextDouble() * targetHeight,
-                        posZ + (rand.nextDouble() - 0.5D) * targetWidth * 1.5D,
-                        curseType);
-            }
-
+            updateClientEffects();
             return;
         } else if (ticksExisted == 1) dataWatcher.updateObject(CURSE_TYPE_WATCHER_ID, (byte) (curseType.damage + 1));
 
@@ -111,6 +91,29 @@ public class EntityTechnicalCurseEntity extends EntityTechnicalBase implements I
                 }
             }
         } else setDead();
+    }
+
+    private void updateClientEffects() {
+        if (curseType == null) {
+            curseType = CurseType.getFromDamage(dataWatcher.getWatchableObjectByte(CURSE_TYPE_WATCHER_ID) - 1);
+
+            if (curseType != null) {
+                targetWidth = dataWatcher.getWatchableObjectFloat(TARGET_WIDTH_WATCHER_ID);
+                targetHeight = dataWatcher.getWatchableObjectFloat(TARGET_HEIGHT_WATCHER_ID);
+            }
+        }
+
+        if (curseType != null) {
+            double dist = HardcoreEnderExpansion.proxy.getClientSidePlayer().getDistanceToEntity(this);
+            if (dist > MAX_PARTICLE_DISTANCE) return;
+
+            if (rand.nextInt(dist > PARTICLE_DENSITY_THRESHOLD ? 3 : 2) == 0) HardcoreEnderExpansion.fx.curse(
+                    worldObj,
+                    posX + (rand.nextDouble() - 0.5D) * targetWidth * 1.5D,
+                    posY + rand.nextDouble() * targetHeight,
+                    posZ + (rand.nextDouble() - 0.5D) * targetWidth * 1.5D,
+                    curseType);
+        }
     }
 
     public boolean compareTarget(EntityLivingBase entity) {

@@ -74,8 +74,8 @@ public class RenderBlockCrossedDecoration implements ISimpleBlockRenderingHandle
         return true;
     }
 
-    private void drawCrossedSquares(Block block, int meta, double x, double y, double z, float scale, float xzScaleMp,
-            RenderBlocks renderer) {
+    private static void drawCrossedSquares(Block block, int meta, double x, double y, double z, float scale,
+            float xzScaleMp, RenderBlocks renderer) {
         Tessellator tessellator = Tessellator.instance;
         IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, meta);
 

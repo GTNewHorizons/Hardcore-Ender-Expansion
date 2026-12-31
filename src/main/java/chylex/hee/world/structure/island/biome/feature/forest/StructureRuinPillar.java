@@ -65,7 +65,7 @@ public class StructureRuinPillar extends AbstractIslandStructure {
         } else return false;
     }
 
-    public static void placeRandomPillarBlock(LargeStructureWorld world, int x, int y, int z, Random rand) {
+    private static void placeRandomPillarBlock(LargeStructureWorld world, int x, int y, int z, Random rand) {
         int n = rand.nextInt(20);
 
         if (n < 15) world.setBlock(x, y, z, Blocks.stonebrick, rand.nextInt(7) <= 4 ? 0 : rand.nextBoolean() ? 1 : 2);
@@ -73,7 +73,7 @@ public class StructureRuinPillar extends AbstractIslandStructure {
         else if (n < 20) world.setBlock(x, y, z, Blocks.stone);
     }
 
-    public static void placeRandomTopBlock(LargeStructureWorld world, int x, int y, int z, Random rand) {
+    private static void placeRandomTopBlock(LargeStructureWorld world, int x, int y, int z, Random rand) {
         if (rand.nextInt(6) == 0) world.setBlock(x, y, z, Blocks.stone_slab, rand.nextInt(4) == 0 ? 3 : 5);
         else world.setBlock(
                 x,

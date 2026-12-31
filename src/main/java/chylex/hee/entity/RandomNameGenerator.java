@@ -68,7 +68,7 @@ public class RandomNameGenerator {
                         + entity.getCommandSenderName());
     }
 
-    public static String generate(Random rand, int length) {
+    private static String generate(Random rand, int length) {
         StringBuilder build = new StringBuilder();
         boolean useVowel = rand.nextInt(3) == 0;
 

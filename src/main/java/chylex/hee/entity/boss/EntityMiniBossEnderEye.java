@@ -56,7 +56,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
     private byte sleepTimer, healTimer, attackTimer;
     private short laserTopY;
     private AttackType attackType, lastAttackType;
-    public EntityLivingBase target;
+    private EntityLivingBase target;
 
     public EntityMiniBossEnderEye(World world) {
         super(world);
@@ -153,155 +153,19 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                      * Poof attack
                      */
                     if (attackType == AttackType.Poof) {
-                        if (attackAnim == 34) {
-                            if (worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
-                                BlockPosM tmpPos = BlockPosM.tmp();
-
-                                for (int a = 0, hits = 0; a < 200
-                                        && hits < 16 + worldObj.difficultySetting.getDifficultyId(); a++) {
-                                    Block block = tmpPos.set(this)
-                                            .move(rand.nextInt(15) - 7, rand.nextInt(8) - 4, rand.nextInt(15) - 7)
-                                            .getBlock(worldObj);
-
-                                    if (block.getMaterial() != Material.air
-                                            && block.getBlockHardness(worldObj, tmpPos.x, tmpPos.y, tmpPos.z) != -1F) {
-                                        tmpPos.setAir(worldObj);
-                                        worldObj.playAuxSFX(
-                                                2001,
-                                                tmpPos.x,
-                                                tmpPos.y,
-                                                tmpPos.z,
-                                                Block.getIdFromBlock(Blocks.obsidian));
-                                        ++hits;
-                                    }
-                                }
-                            }
-
-                            for (EntityPlayer player : (List<EntityPlayer>) worldObj
-                                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D))) {
-                                double[] vec = DragonUtil.getNormalizedVector(player.posX - posX, player.posZ - posZ);
-
-                                boolean blocking = player.isBlocking();
-                                vec[0] *= (blocking ? 1.4D : 2.4D);
-                                vec[1] *= (blocking ? 1.4D : 2.4D);
-
-                                PacketPipeline.sendToPlayer(player, new C07AddPlayerVelocity(vec[0], 0.34D, vec[1]));
-
-                                player.motionX += vec[0];
-                                player.motionY += 0.34D;
-                                player.motionZ += vec[1];
-
-                                player.attackEntityFrom(
-                                        new DamageSourceMobUnscaled(this),
-                                        DamageSourceMobUnscaled.getDamage(
-                                                ModCommonProxy.opMobs ? 7F : 4F,
-                                                worldObj.difficultySetting));
-                            }
-
-                            PacketPipeline.sendToAllAround(
-                                    this,
-                                    64D,
-                                    new C08PlaySound(
-                                            C08PlaySound.ENDEREYE_ATTACK_POOF,
-                                            posX,
-                                            posY,
-                                            posZ,
-                                            1F,
-                                            rand.nextFloat() * 0.2F + 0.9F));
-                        }
+                        performPoofAttack(attackAnim);
                     }
                     /*
                      * Nausea
                      */
                     else if (attackType == AttackType.Nausea) {
-                        if (attackAnim == 17) {
-                            PotionEffect effNausea = new PotionEffect(Potion.confusion.id, 220, 0, true);
-                            for (EntityPlayer player : (List<EntityPlayer>) worldObj
-                                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D)))
-                                player.addPotionEffect(effNausea);
-                        } else if (attackAnim == 19) {
-                            PacketPipeline.sendToAllAround(
-                                    this,
-                                    64D,
-                                    new C08PlaySound(
-                                            C08PlaySound.ENDEREYE_ATTACK_CONFUSION,
-                                            posX,
-                                            posY,
-                                            posZ,
-                                            1F,
-                                            rand.nextFloat() * 0.2F + 0.9F));
-                        } else if (attackAnim == 26) {
-                            PotionEffect effBlind = new PotionEffect(Potion.blindness.id, 160, 0, true),
-                                    effSlow = new PotionEffect(Potion.moveSlowdown.id, 120, 0, true);
-
-                            for (EntityPlayer player : (List<EntityPlayer>) worldObj
-                                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D))) {
-                                player.addPotionEffect(effBlind);
-                                player.addPotionEffect(effSlow);
-                            }
-                        }
+                        performNauseaAttack(attackAnim);
                     }
                     /*
                      * Laser beams
                      */
                     else if (attackType == AttackType.LaserBeams) {
-                        if (attackAnim > 35 && attackAnim < 99 && attackAnim % 7 == 0) {
-                            BlockPosM tmpPos = BlockPosM.tmp(this);
-                            int myY = MathUtil.floor(posY), attempt, minY;
-
-                            for (attempt = 0; attempt < MAX_POSITION_SEARCH_ATTEMPTS; attempt++) {
-                                tmpPos.set(
-                                        MathUtil.floor(posX) + rand.nextInt(17) - 8,
-                                        -1,
-                                        MathUtil.floor(posZ) + rand.nextInt(17) - 8);
-
-                                if (!tmpPos.setY(myY).isAir(worldObj)) continue;
-
-                                for (tmpPos.y = myY; tmpPos.y > myY - 6; tmpPos.y--) {
-                                    if (!tmpPos.isAir(worldObj)) break;
-                                    else if (tmpPos.y == myY - 4) {
-                                        tmpPos.y = -1;
-                                        break;
-                                    }
-                                }
-
-                                if (tmpPos.y == -1) continue;
-                                minY = tmpPos.y;
-
-                                if (laserTopY == 0) laserTopY = (short) (myY + 8);
-
-                                for (tmpPos.y = minY + 1; tmpPos.y < laserTopY; tmpPos.y++) {
-                                    if (!tmpPos.isAir(worldObj)) break;
-                                    tmpPos.setBlock(worldObj, BlockList.laser_beam);
-                                    TileEntityLaserBeam beam = (TileEntityLaserBeam) tmpPos.getTileEntity(worldObj);
-                                    if (beam != null) beam.setTicksLeft(102 - attackAnim);
-                                }
-
-                                PacketPipeline.sendToAllAround(
-                                        this,
-                                        64D,
-                                        new C08PlaySound(
-                                                C08PlaySound.ENDEREYE_ATTACK_LASER_ADD,
-                                                posX,
-                                                posY,
-                                                posZ,
-                                                0.85F,
-                                                rand.nextFloat() * 0.1F + 0.95F));
-                                break;
-                            }
-                        } else if (attackAnim == 102) {
-                            laserTopY = 0;
-                            PacketPipeline.sendToAllAround(
-                                    this,
-                                    64D,
-                                    new C08PlaySound(
-                                            C08PlaySound.ENDEREYE_ATTACK_LASER_END,
-                                            posX,
-                                            posY,
-                                            posZ,
-                                            1F,
-                                            rand.nextFloat() * 0.2F + 0.9F));
-                        }
+                        performLaserAttack(attackAnim);
                     }
                     /*
                      * End
@@ -323,6 +187,145 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                 }
 
             } else target = null;
+        }
+    }
+
+    private void performPoofAttack(byte attackAnim) {
+        if (attackAnim == 34) {
+            if (worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+                BlockPosM tmpPos = BlockPosM.tmp();
+
+                for (int a = 0, hits = 0; a < 200 && hits < 16 + worldObj.difficultySetting.getDifficultyId(); a++) {
+                    Block block = tmpPos.set(this).move(rand.nextInt(15) - 7, rand.nextInt(8) - 4, rand.nextInt(15) - 7)
+                            .getBlock(worldObj);
+
+                    if (block.getMaterial() != Material.air
+                            && block.getBlockHardness(worldObj, tmpPos.x, tmpPos.y, tmpPos.z) != -1F) {
+                        tmpPos.setAir(worldObj);
+                        worldObj.playAuxSFX(2001, tmpPos.x, tmpPos.y, tmpPos.z, Block.getIdFromBlock(Blocks.obsidian));
+                        ++hits;
+                    }
+                }
+            }
+
+            for (EntityPlayer player : (List<EntityPlayer>) worldObj
+                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D))) {
+                double[] vec = DragonUtil.getNormalizedVector(player.posX - posX, player.posZ - posZ);
+
+                boolean blocking = player.isBlocking();
+                vec[0] *= (blocking ? 1.4D : 2.4D);
+                vec[1] *= (blocking ? 1.4D : 2.4D);
+
+                PacketPipeline.sendToPlayer(player, new C07AddPlayerVelocity(vec[0], 0.34D, vec[1]));
+
+                player.motionX += vec[0];
+                player.motionY += 0.34D;
+                player.motionZ += vec[1];
+
+                player.attackEntityFrom(
+                        new DamageSourceMobUnscaled(this),
+                        DamageSourceMobUnscaled.getDamage(ModCommonProxy.opMobs ? 7F : 4F, worldObj.difficultySetting));
+            }
+
+            PacketPipeline.sendToAllAround(
+                    this,
+                    64D,
+                    new C08PlaySound(
+                            C08PlaySound.ENDEREYE_ATTACK_POOF,
+                            posX,
+                            posY,
+                            posZ,
+                            1F,
+                            rand.nextFloat() * 0.2F + 0.9F));
+        }
+    }
+
+    private void performNauseaAttack(byte attackAnim) {
+        if (attackAnim == 17) {
+            PotionEffect effNausea = new PotionEffect(Potion.confusion.id, 220, 0, true);
+            for (EntityPlayer player : (List<EntityPlayer>) worldObj
+                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D)))
+                player.addPotionEffect(effNausea);
+        } else if (attackAnim == 19) {
+            PacketPipeline.sendToAllAround(
+                    this,
+                    64D,
+                    new C08PlaySound(
+                            C08PlaySound.ENDEREYE_ATTACK_CONFUSION,
+                            posX,
+                            posY,
+                            posZ,
+                            1F,
+                            rand.nextFloat() * 0.2F + 0.9F));
+        } else if (attackAnim == 26) {
+            PotionEffect effBlind = new PotionEffect(Potion.blindness.id, 160, 0, true),
+                    effSlow = new PotionEffect(Potion.moveSlowdown.id, 120, 0, true);
+
+            for (EntityPlayer player : (List<EntityPlayer>) worldObj
+                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6D, 6D, 6D))) {
+                player.addPotionEffect(effBlind);
+                player.addPotionEffect(effSlow);
+            }
+        }
+    }
+
+    private void performLaserAttack(byte attackAnim) {
+        if (attackAnim > 35 && attackAnim < 99 && attackAnim % 7 == 0) {
+            BlockPosM tmpPos = BlockPosM.tmp(this);
+            int myY = MathUtil.floor(posY), attempt, minY;
+
+            for (attempt = 0; attempt < MAX_POSITION_SEARCH_ATTEMPTS; attempt++) {
+                tmpPos.set(
+                        MathUtil.floor(posX) + rand.nextInt(17) - 8,
+                        -1,
+                        MathUtil.floor(posZ) + rand.nextInt(17) - 8);
+
+                if (!tmpPos.setY(myY).isAir(worldObj)) continue;
+
+                for (tmpPos.y = myY; tmpPos.y > myY - 6; tmpPos.y--) {
+                    if (!tmpPos.isAir(worldObj)) break;
+                    else if (tmpPos.y == myY - 4) {
+                        tmpPos.y = -1;
+                        break;
+                    }
+                }
+
+                if (tmpPos.y == -1) continue;
+                minY = tmpPos.y;
+
+                if (laserTopY == 0) laserTopY = (short) (myY + 8);
+
+                for (tmpPos.y = minY + 1; tmpPos.y < laserTopY; tmpPos.y++) {
+                    if (!tmpPos.isAir(worldObj)) break;
+                    tmpPos.setBlock(worldObj, BlockList.laser_beam);
+                    TileEntityLaserBeam beam = (TileEntityLaserBeam) tmpPos.getTileEntity(worldObj);
+                    if (beam != null) beam.setTicksLeft(102 - attackAnim);
+                }
+
+                PacketPipeline.sendToAllAround(
+                        this,
+                        64D,
+                        new C08PlaySound(
+                                C08PlaySound.ENDEREYE_ATTACK_LASER_ADD,
+                                posX,
+                                posY,
+                                posZ,
+                                0.85F,
+                                rand.nextFloat() * 0.1F + 0.95F));
+                break;
+            }
+        } else if (attackAnim == 102) {
+            laserTopY = 0;
+            PacketPipeline.sendToAllAround(
+                    this,
+                    64D,
+                    new C08PlaySound(
+                            C08PlaySound.ENDEREYE_ATTACK_LASER_END,
+                            posX,
+                            posY,
+                            posZ,
+                            1F,
+                            rand.nextFloat() * 0.2F + 0.9F));
         }
     }
 
@@ -421,7 +424,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
         if (canBePushed()) entity.applyEntityCollision(this);
     }
 
-    public void setIsAsleep(boolean isAsleep) {
+    private void setIsAsleep(boolean isAsleep) {
         dataWatcher.updateObject(ASLEEP_WATCHER_ID, Byte.valueOf((byte) (isAsleep ? 1 : 0)));
     }
 
@@ -429,7 +432,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
         return dataWatcher.getWatchableObjectByte(ASLEEP_WATCHER_ID) != 0;
     }
 
-    public void setAttackAnimationTime(byte time) {
+    private void setAttackAnimationTime(byte time) {
         dataWatcher.updateObject(ATTACK_ANIMATION_WATCHER_ID, time);
     }
 
@@ -474,32 +477,4 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
 
     @Override
     protected void despawnEntity() {}
-}
-
-enum AttackType {
-
-    Poof(0, 35),
-    Nausea(1, 32),
-    LaserBeams(2, 104);
-
-    private static final AttackType[] VALUES = values();
-    static final int COUNT = VALUES.length;
-
-    private final byte id, length;
-
-    AttackType(int id, int length) {
-        this.id = (byte) id;
-        this.length = (byte) length;
-    }
-
-    public int getLength() {
-        return length;
-    }
-
-    public static AttackType getById(int id) {
-        for (AttackType attack : VALUES) {
-            if (attack.id == id) return attack;
-        }
-        return null;
-    }
 }

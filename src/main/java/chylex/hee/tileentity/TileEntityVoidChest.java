@@ -14,7 +14,7 @@ public class TileEntityVoidChest extends TileEntity {
 
     public float lidAnim;
     public float prevLidAnim;
-    public int openedAmount;
+    private int openedAmount;
     private int ticksExisted;
 
     @Override

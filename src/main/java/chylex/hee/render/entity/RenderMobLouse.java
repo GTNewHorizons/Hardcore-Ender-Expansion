@@ -60,7 +60,7 @@ public class RenderMobLouse extends RenderLiving {
         }
     }
 
-    private RuneColor getColorFromAttribute(EnumLouseAttribute attribute) {
+    private static RuneColor getColorFromAttribute(EnumLouseAttribute attribute) {
         switch (attribute) {
             case ATTACK:
                 return RuneColor.RED;

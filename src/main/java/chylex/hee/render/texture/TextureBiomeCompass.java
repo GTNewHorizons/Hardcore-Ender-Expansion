@@ -16,8 +16,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class TextureBiomeCompass extends TextureAtlasSprite {
 
-    public double currentAngle;
-    public double angleDelta;
+    private double currentAngle;
+    private double angleDelta;
     private double lastSavedX, lastSavedZ;
     private ChunkCoordinates cachedCoords;
     private byte cachedBiomeId;
@@ -39,7 +39,7 @@ public class TextureBiomeCompass extends TextureAtlasSprite {
         }
     }
 
-    public void updateCompass(World world, double x, double z, double yaw, boolean isInMenu, boolean isItemFrame) {
+    private void updateCompass(World world, double x, double z, double yaw, boolean isInMenu, boolean isItemFrame) {
         if (!framesTextureData.isEmpty()) {
             double angle = 0D;
 

@@ -97,78 +97,90 @@ public class EntityBossEnderDemon extends EntityFlying implements IBossDisplayDa
                 if (++lightningCounter >= 6) lightningTarget = null;
             }
         } else {
-            if (--endermanSpawnTimer < ENDERMAN_SPAWN_TIMER_THRESHOLD) {
-                endermanSpawnTimer = (byte) (125 - rand.nextInt(40));
-                if (obsidianSpawnTimer < -105) obsidianSpawnTimer += 20;
+            updateEndermanSpawning();
 
-                for (EntityPlayer player : (List<EntityPlayer>) worldObj
-                        .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D))) {
-                    int attempt, ix, iy, iz;
-
-                    for (attempt = 0; attempt < MAX_ENDERMAN_SPAWN_ATTEMPTS; attempt++) {
-                        double ang = rand.nextDouble() * Math.PI * 2D, len = 3.5D + rand.nextDouble() * 2D;
-
-                        ix = MathUtil.floor(player.posX + Math.cos(ang) * len);
-                        iz = MathUtil.floor(player.posZ + Math.sin(ang) * len);
-                        for (iy = MathUtil.floor(player.posY) - 2; iy < player.posY + 3; iy++) {
-                            if (worldObj.isAirBlock(ix, iy, iz) && worldObj.isAirBlock(ix, iy + 1, iz)
-                                    && worldObj.isAirBlock(ix, iy + 2, iz)) {
-                                for (int a = 0; a < (ModCommonProxy.opMobs ? 4 : 3); a++) {
-                                    EntityMobAngryEnderman enderman = new EntityMobAngryEnderman(
-                                            worldObj,
-                                            ix + rand.nextDouble(),
-                                            iy,
-                                            iz + rand.nextDouble());
-                                    enderman.rotationYaw = rand.nextFloat() * 360F;
-                                    enderman.setTarget(player);
-                                    enderman.addPotionEffect(endermanStrength);
-                                    worldObj.spawnEntityInWorld(enderman);
-                                    attempt = 999;
-                                }
-
-                                EntityWeatherEffect bolt = new EntityWeatherLightningBoltDemon(
-                                        worldObj,
-                                        ix + 0.5D,
-                                        iy,
-                                        iz + 0.5D,
-                                        this,
-                                        false);
-                                worldObj.addWeatherEffect(bolt);
-                                PacketPipeline.sendToAllAround(bolt, 512D, new C05CustomWeather(bolt, (byte) 0));
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (--obsidianSpawnTimer < OBSIDIAN_SPAWN_TIMER_THRESHOLD) {
-                obsidianSpawnTimer = (byte) (20 + rand.nextInt(80));
-                List<EntityPlayer> list = worldObj
-                        .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D));
-
-                if (!list.isEmpty()) {
-                    EntityPlayer player = list.get(rand.nextInt(list.size()));
-
-                    for (int attempt = 0, placed = 0, xx, yy, zz; attempt < MAX_OBSIDIAN_PLACEMENT_ATTEMPTS
-                            && placed < 12 + worldObj.difficultySetting.getDifficultyId() * 2; attempt++) {
-                        xx = MathUtil.floor(player.posX) + rand.nextInt(9) - 4;
-                        yy = MathUtil.floor(player.posY) + 9 + rand.nextInt(6);
-                        zz = MathUtil.floor(player.posZ) + rand.nextInt(9) - 4;
-
-                        if (worldObj.isAirBlock(xx, yy, zz) && worldObj.isAirBlock(xx, yy - 1, zz)) {
-                            worldObj.setBlock(xx, yy, zz, BlockList.obsidian_falling, 0, 3);
-                            ++placed;
-                        }
-
-                        if (placed > 5 && rand.nextInt(15) <= 1) break;
-                    }
-                }
-            }
+            updateObsidianSpawning();
         }
 
         if (worldObj.isRemote) return;
 
+        updateFlightAndFacing();
+    }
+
+    private void updateEndermanSpawning() {
+        if (--endermanSpawnTimer < ENDERMAN_SPAWN_TIMER_THRESHOLD) {
+            endermanSpawnTimer = (byte) (125 - rand.nextInt(40));
+            if (obsidianSpawnTimer < -105) obsidianSpawnTimer += 20;
+
+            for (EntityPlayer player : (List<EntityPlayer>) worldObj
+                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D))) {
+                int attempt, ix, iy, iz;
+
+                for (attempt = 0; attempt < MAX_ENDERMAN_SPAWN_ATTEMPTS; attempt++) {
+                    double ang = rand.nextDouble() * Math.PI * 2D, len = 3.5D + rand.nextDouble() * 2D;
+
+                    ix = MathUtil.floor(player.posX + Math.cos(ang) * len);
+                    iz = MathUtil.floor(player.posZ + Math.sin(ang) * len);
+                    for (iy = MathUtil.floor(player.posY) - 2; iy < player.posY + 3; iy++) {
+                        if (worldObj.isAirBlock(ix, iy, iz) && worldObj.isAirBlock(ix, iy + 1, iz)
+                                && worldObj.isAirBlock(ix, iy + 2, iz)) {
+                            for (int a = 0; a < (ModCommonProxy.opMobs ? 4 : 3); a++) {
+                                EntityMobAngryEnderman enderman = new EntityMobAngryEnderman(
+                                        worldObj,
+                                        ix + rand.nextDouble(),
+                                        iy,
+                                        iz + rand.nextDouble());
+                                enderman.rotationYaw = rand.nextFloat() * 360F;
+                                enderman.setTarget(player);
+                                enderman.addPotionEffect(endermanStrength);
+                                worldObj.spawnEntityInWorld(enderman);
+                                attempt = 999;
+                            }
+
+                            EntityWeatherEffect bolt = new EntityWeatherLightningBoltDemon(
+                                    worldObj,
+                                    ix + 0.5D,
+                                    iy,
+                                    iz + 0.5D,
+                                    this,
+                                    false);
+                            worldObj.addWeatherEffect(bolt);
+                            PacketPipeline.sendToAllAround(bolt, 512D, new C05CustomWeather(bolt, (byte) 0));
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void updateObsidianSpawning() {
+        if (--obsidianSpawnTimer < OBSIDIAN_SPAWN_TIMER_THRESHOLD) {
+            obsidianSpawnTimer = (byte) (20 + rand.nextInt(80));
+            List<EntityPlayer> list = worldObj
+                    .getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(128D, 64D, 128D));
+
+            if (!list.isEmpty()) {
+                EntityPlayer player = list.get(rand.nextInt(list.size()));
+
+                for (int attempt = 0, placed = 0, xx, yy, zz; attempt < MAX_OBSIDIAN_PLACEMENT_ATTEMPTS
+                        && placed < 12 + worldObj.difficultySetting.getDifficultyId() * 2; attempt++) {
+                    xx = MathUtil.floor(player.posX) + rand.nextInt(9) - 4;
+                    yy = MathUtil.floor(player.posY) + 9 + rand.nextInt(6);
+                    zz = MathUtil.floor(player.posZ) + rand.nextInt(9) - 4;
+
+                    if (worldObj.isAirBlock(xx, yy, zz) && worldObj.isAirBlock(xx, yy - 1, zz)) {
+                        worldObj.setBlock(xx, yy, zz, BlockList.obsidian_falling, 0, 3);
+                        ++placed;
+                    }
+
+                    if (placed > 5 && rand.nextInt(15) <= 1) break;
+                }
+            }
+        }
+    }
+
+    private void updateFlightAndFacing() {
         boolean hasBlockBelow = false;
         for (int ix = MathUtil.floor(posX), iz = MathUtil.floor(posZ), yy = MathUtil.floor(posY); yy
                 > posY - 22; yy--) {

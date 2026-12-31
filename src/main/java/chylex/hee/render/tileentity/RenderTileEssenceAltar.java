@@ -184,7 +184,7 @@ public class RenderTileEssenceAltar extends TileEntitySpecialRenderer {
         GL11.glTranslatef(-0.5F, -0.25F, 0F);
     }
 
-    private void endVerticalItem() {
+    private static void endVerticalItem() {
         GL11.glPopMatrix();
     }
 
@@ -192,7 +192,7 @@ public class RenderTileEssenceAltar extends TileEntitySpecialRenderer {
         renderItem(item, damage, 1F, 1F, 1F);
     }
 
-    private void renderItem(Item item, int damage, float red, float green, float blue) {
+    private static void renderItem(Item item, int damage, float red, float green, float blue) {
         RenderManager.instance.renderEngine.bindTexture(
                 item.getSpriteNumber() == 0 ? TextureMap.locationBlocksTexture : TextureMap.locationItemsTexture);
         GL11.glColor4f(red, green, blue, 1F);

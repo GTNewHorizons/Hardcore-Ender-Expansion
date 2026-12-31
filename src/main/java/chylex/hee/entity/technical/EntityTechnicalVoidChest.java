@@ -53,38 +53,7 @@ public class EntityTechnicalVoidChest extends EntityTechnicalBase {
                 || !player.playerNetServerHandler.func_147362_b().isChannelOpen())
             setDead();
         else {
-            if (age == 1 && simulateFall) {
-                boolean triggered = false;
-
-                for (Iterator<EntityItem> iter = items.iterator(); iter.hasNext();) {
-                    EntityItem item = iter.next();
-                    EntityItem copy = new EntityItem(
-                            worldObj,
-                            item.posX,
-                            item.posY,
-                            item.posZ,
-                            new ItemStack(Blocks.bedrock, 64));
-                    copy.addVelocity(item.motionX, item.motionY, item.motionZ);
-                    copy.isAirBorne = item.isAirBorne;
-                    copy.isDead = true;
-
-                    double prevPosY = item.posY;
-
-                    for (int attempt = 0; attempt < MAX_FALL_SIMULATION_STEPS; attempt++) {
-                        copy.onUpdate();
-
-                        if (MathUtil.floatEquals((float) copy.posY, (float) prevPosY)) break;
-                        else if ((prevPosY = copy.posY) <= VOID_CAPTURE_Y) {
-                            takeItem(item);
-                            triggered = true;
-                            iter.remove();
-                            break;
-                        }
-                    }
-                }
-
-                if (triggered) PacketPipeline.sendToPlayer(player, new C09SimpleEvent(EventType.SHOW_VOID_CHEST));
-            }
+            simulateFallingItems();
 
             for (Iterator<EntityItem> iter = items.iterator(); iter.hasNext();) {
                 EntityItem entity = iter.next();
@@ -98,6 +67,41 @@ public class EntityTechnicalVoidChest extends EntityTechnicalBase {
         }
 
         if (++age > MAX_AGE) setDead();
+    }
+
+    private void simulateFallingItems() {
+        if (age == 1 && simulateFall) {
+            boolean triggered = false;
+
+            for (Iterator<EntityItem> iter = items.iterator(); iter.hasNext();) {
+                EntityItem item = iter.next();
+                EntityItem copy = new EntityItem(
+                        worldObj,
+                        item.posX,
+                        item.posY,
+                        item.posZ,
+                        new ItemStack(Blocks.bedrock, 64));
+                copy.addVelocity(item.motionX, item.motionY, item.motionZ);
+                copy.isAirBorne = item.isAirBorne;
+                copy.isDead = true;
+
+                double prevPosY = item.posY;
+
+                for (int attempt = 0; attempt < MAX_FALL_SIMULATION_STEPS; attempt++) {
+                    copy.onUpdate();
+
+                    if (MathUtil.floatEquals((float) copy.posY, (float) prevPosY)) break;
+                    else if ((prevPosY = copy.posY) <= VOID_CAPTURE_Y) {
+                        takeItem(item);
+                        triggered = true;
+                        iter.remove();
+                        break;
+                    }
+                }
+            }
+
+            if (triggered) PacketPipeline.sendToPlayer(player, new C09SimpleEvent(EventType.SHOW_VOID_CHEST));
+        }
     }
 
     private void takeItem(EntityItem entity) {

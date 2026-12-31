@@ -133,7 +133,7 @@ public class BlockPersegrit extends Block implements IBlockSubtypes {
         return 0;
     }
 
-    public static boolean isConnectable(LargeStructureWorld world, int x, int y, int z) {
+    private static boolean isConnectable(LargeStructureWorld world, int x, int y, int z) {
         if (world.getBlock(x, y, z) == BlockList.persegrit) {
             int meta = world.getMetadata(x, y, z);
 

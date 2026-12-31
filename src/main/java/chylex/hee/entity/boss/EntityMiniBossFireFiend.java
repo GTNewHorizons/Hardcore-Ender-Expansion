@@ -63,7 +63,7 @@ public class EntityMiniBossFireFiend extends EntityFlying
     private boolean increasingTargetAngle;
     private byte targetAngleTimer;
     private final Vec3 motionVec = Vec3.createVectorHelper(0D, 0D, 0D);
-    public float wingAnimation, wingAnimationStep;
+    private float wingAnimation, wingAnimationStep;
 
     public EntityMiniBossFireFiend(World world) {
         super(world);
@@ -161,6 +161,21 @@ public class EntityMiniBossFireFiend extends EntityFlying
         motionX = motionVec.xCoord * 0.1D + motionX * 0.9D;
         motionZ = motionVec.zCoord * 0.1D + motionZ * 0.9D;
 
+        updateAttacks();
+
+        applyContactDamage();
+
+        moveForward *= 0.6F;
+
+        wingAnimationStep = 1F;
+        if (Math.abs(moveForward) > 0.01D) wingAnimationStep += 1F;
+        if (motionY > 0.001D) wingAnimationStep += 1.5F;
+        else if (motionY < 0.001D) wingAnimationStep -= 0.75F;
+
+        wingAnimation += wingAnimationStep * 0.01F;
+    }
+
+    private void updateAttacks() {
         if (currentAttack == ATTACK_NONE) {
             if (++timer > 125 - worldObj.difficultySetting.getDifficultyId() * 7
                     - (isAngry ? 18 : 0)
@@ -261,7 +276,9 @@ public class EntityMiniBossFireFiend extends EntityFlying
                 dataWatcher.updateObject(ATTACK_WATCHER_ID, currentAttack = ATTACK_NONE);
             }
         }
+    }
 
+    private void applyContactDamage() {
         for (EntityLivingBase e : (List<EntityLivingBase>) worldObj
                 .getEntitiesWithinAABB(EntityLivingBase.class, boundingBox.expand(0.8D, 1.65D, 0.8D))) {
             if (e == this || e.isImmuneToFire()) continue;
@@ -270,15 +287,6 @@ public class EntityMiniBossFireFiend extends EntityFlying
             e.attackEntityFrom(new DamageSourceMobUnscaled(this), ModCommonProxy.opMobs ? 9F : 5F);
             e.hurtResistantTime = 7;
         }
-
-        moveForward *= 0.6F;
-
-        wingAnimationStep = 1F;
-        if (Math.abs(moveForward) > 0.01D) wingAnimationStep += 1F;
-        if (motionY > 0.001D) wingAnimationStep += 1.5F;
-        else if (motionY < 0.001D) wingAnimationStep -= 0.75F;
-
-        wingAnimation += wingAnimationStep * 0.01F;
     }
 
     private List<EntityPlayer> getNearbyPlayers() {

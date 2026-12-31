@@ -48,7 +48,7 @@ public class RenderBlockSpookyLeaves implements ISimpleBlockRenderingHandler {
         return true;
     }
 
-    private void drawCrossedSquares(Block block, int meta, double x, double y, double z, float scale,
+    private static void drawCrossedSquares(Block block, int meta, double x, double y, double z, float scale,
             RenderBlocks renderer) {
         Tessellator tessellator = Tessellator.instance;
         IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, meta);
