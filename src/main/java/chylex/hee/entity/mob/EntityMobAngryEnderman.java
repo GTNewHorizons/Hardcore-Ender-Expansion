@@ -20,7 +20,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import chylex.hee.entity.GlobalMobData.IIgnoreEnderGoo;
-import chylex.hee.entity.boss.EntityBossDragon;
+import chylex.hee.entity.boss.dragon.managers.DragonAchievementManager;
 import chylex.hee.entity.mob.util.IEndermanRenderer;
 import chylex.hee.mechanics.causatum.CausatumMeters;
 import chylex.hee.mechanics.causatum.CausatumUtils;
@@ -263,18 +263,7 @@ public class EntityMobAngryEnderman extends EntityMob implements IEndermanRender
 
     @Override
     public void onDeath(DamageSource source) {
-        if (!worldObj.isRemote && worldObj.provider.dimensionId == 1
-                && worldObj.getTotalWorldTime() - EntityBossDragon.lastUpdate < 20
-                && source.getEntity() instanceof EntityPlayer) {
-            for (Object loadedEntity : worldObj.loadedEntityList) {
-                if (loadedEntity instanceof EntityBossDragon) {
-                    ((EntityBossDragon) loadedEntity).achievements
-                            .onPlayerKilledEnderman((EntityPlayer) source.getEntity());
-                    break;
-                }
-            }
-        }
-
+        DragonAchievementManager.notifyEndermanDeath(worldObj, source);
         super.onDeath(source);
     }
 

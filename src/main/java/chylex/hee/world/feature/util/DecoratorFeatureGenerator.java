@@ -61,6 +61,14 @@ public final class DecoratorFeatureGenerator {
         return block == null ? Blocks.air : block.block;
     }
 
+    public boolean isAirAdjacent(int x, int y, int z) {
+        return getBlock(x - 1, y, z) == Blocks.air || getBlock(x + 1, y, z) == Blocks.air
+                || getBlock(x, y - 1, z) == Blocks.air
+                || getBlock(x, y + 1, z) == Blocks.air
+                || getBlock(x, y, z - 1) == Blocks.air
+                || getBlock(x, y, z + 1) == Blocks.air;
+    }
+
     public int getMetadata(int x, int y, int z) {
         GeneratedBlock block = blocks.get(1024 * (y + 128) + 32 * (x + 16) + z + 16);
         return block == null ? 0 : block.metadata;

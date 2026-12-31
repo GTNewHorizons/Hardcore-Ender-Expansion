@@ -26,21 +26,21 @@ public class ModelEnderEye extends ModelBase {
         head.setRotationPoint(0F, 0F, 0F);
         head.setTextureSize(128, 64);
         head.mirror = true;
-        setRotation(head, 0F, 0F, 0F);
+        ModelUtil.setRotation(head, 0F, 0F, 0F);
 
         rightArm = new ModelRenderer(this, 116, 0);
         rightArm.addBox(-12F, -27F, -3F, 3, 30, 3);
         rightArm.setRotationPoint(0F, 0F, 0F);
         rightArm.setTextureSize(128, 64);
         rightArm.mirror = true;
-        setRotation(rightArm, 1.570796F, 0F, 0F);
+        ModelUtil.setRotation(rightArm, 1.570796F, 0F, 0F);
 
         leftArm = new ModelRenderer(this, 116, 0);
         leftArm.addBox(9F, -27F, -3F, 3, 30, 3);
         leftArm.setRotationPoint(0F, 0F, 0F);
         leftArm.setTextureSize(128, 64);
         leftArm.mirror = true;
-        setRotation(leftArm, 1.570796F, 0F, 0F);
+        ModelUtil.setRotation(leftArm, 1.570796F, 0F, 0F);
         leftArm.mirror = false;
     }
 
@@ -53,12 +53,6 @@ public class ModelEnderEye extends ModelBase {
         head.render(unitPixel);
         rightArm.render(unitPixel);
         leftArm.render(unitPixel);
-    }
-
-    private static void setRotation(ModelRenderer model, float x, float y, float z) {
-        model.rotateAngleX = x;
-        model.rotateAngleY = y;
-        model.rotateAngleZ = z;
     }
 
     @Override

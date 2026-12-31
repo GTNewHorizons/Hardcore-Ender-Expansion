@@ -10,6 +10,8 @@ import java.util.UUID;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
 
 import chylex.hee.entity.boss.EntityBossDragon;
 import chylex.hee.mechanics.causatum.CausatumMeters;
@@ -50,6 +52,21 @@ public class DragonAchievementManager {
 
     public void onPlayerDied(EntityPlayer player) {
         ++getData(player.getUniqueID()).deathAmount;
+    }
+
+    public static void notifyEndermanDeath(World world, DamageSource source) {
+        if (!world.isRemote && world.provider.dimensionId == 1
+                && world.getTotalWorldTime() - EntityBossDragon.lastUpdate < 20
+                && source.getEntity() instanceof EntityPlayer) {
+            for (Object loadedEntity : world.loadedEntityList) {
+                if (loadedEntity instanceof EntityBossDragon) {
+                    ((EntityBossDragon) loadedEntity).achievements
+                            .onPlayerKilledEnderman((EntityPlayer) source.getEntity());
+                    break;
+                }
+            }
+        }
+
     }
 
     public void onPlayerKilledEnderman(EntityPlayer player) {
