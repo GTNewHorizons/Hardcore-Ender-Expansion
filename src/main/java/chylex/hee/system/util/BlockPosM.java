@@ -13,6 +13,8 @@ import net.minecraftforge.common.util.Constants.NBT;
 
 public class BlockPosM {
 
+    private static final EnumFacing[] FACINGS = EnumFacing.values();
+
     public static AxisAlignedBB getBoundingBox(BlockPosM loc1, BlockPosM loc2) {
         return AxisAlignedBB.getBoundingBox(
                 Math.min(loc1.x, loc2.x),
@@ -146,11 +148,11 @@ public class BlockPosM {
     }
 
     public BlockPosM move(int side) {
-        return move(EnumFacing.values()[side]);
+        return move(FACINGS[side]);
     }
 
     public BlockPosM move(int side, int amount) {
-        return move(EnumFacing.values()[side], amount);
+        return move(FACINGS[side], amount);
     }
 
     public BlockPosM move(EnumFacing facing) {

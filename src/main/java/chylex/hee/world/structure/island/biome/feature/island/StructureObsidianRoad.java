@@ -36,12 +36,18 @@ public class StructureObsidianRoad extends AbstractIslandStructure {
         int dirChange = level > 0 ? 0 : rand.nextInt(5) - 2;
         int dirChangeFrequency = 14 + level + rand.nextInt(6);
         int branchAmount = 0;
+        double stepX = Math.cos(dir) * 1.49D;
+        double stepZ = Math.sin(dir) * 1.49D;
 
         for (int a = 0, max = 270 - 30 * level + rand.nextInt(50); a < max; a++) {
-            if (dirChange != 0) dir += MathUtil.toRad(3D + (2D * rand.nextDouble() * dirChange));
+            if (dirChange != 0) {
+                dir += MathUtil.toRad(3D + (2D * rand.nextDouble() * dirChange));
+                stepX = Math.cos(dir) * 1.49D;
+                stepZ = Math.sin(dir) * 1.49D;
+            }
 
-            x += Math.cos(dir) * 1.49D;
-            z += Math.sin(dir) * 1.49D;
+            x += stepX;
+            z += stepZ;
 
             if (!tryPlaceRoadAt((int) x, (int) z)) break;
 

@@ -138,7 +138,7 @@ public class EntityMiniBossEnderEye extends EntityFlying implements IBossDisplay
                     attackTimer += 38 + rand.nextInt(20);
 
                     for (int attempt = 0; attempt < MAX_ATTACK_SELECTION_ATTEMPTS; attempt++) {
-                        attackType = AttackType.getById(rand.nextInt(AttackType.values().length));
+                        attackType = AttackType.getById(rand.nextInt(AttackType.COUNT));
                         if (attackType != lastAttackType) break;
                     }
                     lastAttackType = attackType;
@@ -482,6 +482,9 @@ enum AttackType {
     Nausea(1, 32),
     LaserBeams(2, 104);
 
+    private static final AttackType[] VALUES = values();
+    static final int COUNT = VALUES.length;
+
     private final byte id, length;
 
     AttackType(int id, int length) {
@@ -494,7 +497,7 @@ enum AttackType {
     }
 
     public static AttackType getById(int id) {
-        for (AttackType attack : values()) {
+        for (AttackType attack : VALUES) {
             if (attack.id == id) return attack;
         }
         return null;

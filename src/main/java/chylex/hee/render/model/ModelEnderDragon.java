@@ -135,9 +135,9 @@ public class ModelEnderDragon extends ModelBase {
         float f9 = 0F;
         float f10 = 1.5F;
         double[] adouble = dragon.getMovementOffsets(6, partialTicks);
-        float f11 = updateRotations(
-                dragon.getMovementOffsets(5, partialTicks)[0] - dragon.getMovementOffsets(10, partialTicks)[0]);
-        float f12 = updateRotations(dragon.getMovementOffsets(5, partialTicks)[0] + (f11 / 2F));
+        double movementYaw = dragon.getMovementOffsets(5, partialTicks)[0];
+        float f11 = updateRotations(movementYaw - dragon.getMovementOffsets(10, partialTicks)[0]);
+        float f12 = updateRotations(movementYaw + (f11 / 2F));
         float f13 = animTime * (float) Math.PI * 2F;
         f8 = 20F;
         float f14 = -12F;
@@ -153,8 +153,9 @@ public class ModelEnderDragon extends ModelBase {
             neck.rotationPointZ = f14;
             neck.rotationPointX = f9;
             f8 = (float) (f8 + Math.sin(neck.rotateAngleX) * 10D);
-            f14 = (float) (f14 - Math.cos(neck.rotateAngleY) * Math.cos(neck.rotateAngleX) * 10D);
-            f9 = (float) (f9 - Math.sin(neck.rotateAngleY) * Math.cos(neck.rotateAngleX) * 10D);
+            double neckCos = Math.cos(neck.rotateAngleX);
+            f14 = (float) (f14 - Math.cos(neck.rotateAngleY) * neckCos * 10D);
+            f9 = (float) (f9 - Math.sin(neck.rotateAngleY) * neckCos * 10D);
             neck.render(unitPixel);
         }
 
@@ -213,8 +214,9 @@ public class ModelEnderDragon extends ModelBase {
             neck.rotationPointZ = f14;
             neck.rotationPointX = f9;
             f8 = (float) (f8 + Math.sin(neck.rotateAngleX) * 10D);
-            f14 = (float) (f14 - Math.cos(neck.rotateAngleY) * Math.cos(neck.rotateAngleX) * 10D);
-            f9 = (float) (f9 - Math.sin(neck.rotateAngleY) * Math.cos(neck.rotateAngleX) * 10D);
+            double neckCos = Math.cos(neck.rotateAngleX);
+            f14 = (float) (f14 - Math.cos(neck.rotateAngleY) * neckCos * 10D);
+            f9 = (float) (f9 - Math.sin(neck.rotateAngleY) * neckCos * 10D);
             neck.render(unitPixel);
         }
 

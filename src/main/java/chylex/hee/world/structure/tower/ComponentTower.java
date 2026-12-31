@@ -170,8 +170,8 @@ public class ComponentTower extends ComponentLargeStructureWorld implements ITil
 
                 double distFactor = ceilRad * 1.15D - distFromCenter;
 
-                for (int spikeY = 0; spikeY <= distFactor * 0.45D * Math.sqrt(distFactor * 0.5D)
-                        + rand.nextDouble() * 1.5D * distFactor; spikeY++) {
+                double spikeBaseHeight = distFactor * 0.45D * Math.sqrt(distFactor * 0.5D);
+                for (int spikeY = 0; spikeY <= spikeBaseHeight + rand.nextDouble() * 1.5D * distFactor; spikeY++) {
                     structure.setBlock(a, islandY - spikeY, b, Blocks.end_stone);
                 }
             }

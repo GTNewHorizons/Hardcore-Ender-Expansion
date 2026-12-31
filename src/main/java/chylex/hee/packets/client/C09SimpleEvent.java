@@ -21,6 +21,8 @@ public class C09SimpleEvent extends AbstractClientPacket {
         CHECK_UPDATES
     }
 
+    private static final EventType[] EVENT_TYPES = EventType.values();
+
     private EventType type;
 
     public C09SimpleEvent() {}
@@ -37,7 +39,7 @@ public class C09SimpleEvent extends AbstractClientPacket {
     @Override
     public void read(ByteBuf buffer) {
         byte typeId = buffer.readByte();
-        if (typeId >= 0 && typeId < EventType.values().length) type = EventType.values()[typeId];
+        if (typeId >= 0 && typeId < EVENT_TYPES.length) type = EVENT_TYPES[typeId];
     }
 
     @Override

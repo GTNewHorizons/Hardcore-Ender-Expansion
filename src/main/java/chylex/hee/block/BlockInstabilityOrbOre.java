@@ -26,7 +26,7 @@ public class BlockInstabilityOrbOre extends BlockOre {
 
     @Override
     public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
-        ArrayList<ItemStack> drops = new ArrayList<>();
+        ArrayList<ItemStack> drops = new ArrayList<>(0);
 
         if (world.rand.nextInt(100) > 60 - fortune * 4) {
             drops.add(new ItemStack(ItemList.instability_orb));

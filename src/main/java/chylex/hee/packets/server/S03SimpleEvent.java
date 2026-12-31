@@ -14,6 +14,8 @@ public class S03SimpleEvent extends AbstractServerPacket {
         OPEN_COMPENDIUM_HELP
     }
 
+    private static final EventType[] EVENT_TYPES = EventType.values();
+
     private EventType type;
 
     public S03SimpleEvent() {}
@@ -30,7 +32,7 @@ public class S03SimpleEvent extends AbstractServerPacket {
     @Override
     public void read(ByteBuf buffer) {
         byte typeId = buffer.readByte();
-        if (typeId >= 0 && typeId < EventType.values().length) type = EventType.values()[typeId];
+        if (typeId >= 0 && typeId < EVENT_TYPES.length) type = EVENT_TYPES[typeId];
     }
 
     @Override

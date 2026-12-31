@@ -102,10 +102,10 @@ public abstract class TileEntityAbstractEnergyInventory extends TileEntityAbstra
                     for (Entry<ChunkPosition, TileEntity> entry : tiles.entrySet()) {
                         ChunkPosition pos = entry.getKey();
 
-                        if (entry.getValue().getClass() == TileEntityEnergyCluster.class && MathUtil.distance(
+                        if (entry.getValue().getClass() == TileEntityEnergyCluster.class && MathUtil.distanceSquared(
                                 cx + pos.chunkPosX - xCoord,
                                 pos.chunkPosY - yCoord,
-                                cz + pos.chunkPosZ - zCoord) <= 16D) {
+                                cz + pos.chunkPosZ - zCoord) <= 256D) {
                             clusters.add((TileEntityEnergyCluster) entry.getValue());
                         }
                     }
