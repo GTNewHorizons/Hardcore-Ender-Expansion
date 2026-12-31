@@ -47,7 +47,8 @@ public final class KnowledgeUtils {
                 Class<? extends EntityLiving> entity = ItemSpawnEggs.getMobFromDamage(is.getItemDamage());
                 if (entity == null) {
                     Class<?> entityClass = EntityList.IDtoClassMapping.get(is.getItemDamage());
-                    if (entityClass != null && EntityLiving.class.isAssignableFrom(entityClass)) entity = entityClass.asSubclass(EntityLiving.class);
+                    if (entityClass != null && EntityLiving.class.isAssignableFrom(entityClass))
+                        entity = entityClass.asSubclass(EntityLiving.class);
                 }
                 return entity == null ? null : KnowledgeObject.<ObjectMob>getObject(entity);
             } else if (is.getItem() instanceof ItemBlock) return CompendiumEvents.getBlockObject(is);

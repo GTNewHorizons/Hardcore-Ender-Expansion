@@ -3,7 +3,6 @@ package chylex.hee.world;
 import java.lang.reflect.Field;
 import java.util.Hashtable;
 
-import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
