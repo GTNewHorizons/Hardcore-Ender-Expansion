@@ -116,7 +116,6 @@ import chylex.hee.render.weather.RenderWeatherLightningBoltPurple;
 import chylex.hee.sound.MusicManager;
 import chylex.hee.system.ConfigHandler;
 import chylex.hee.system.achievements.AchievementManager;
-import chylex.hee.system.commands.HeeClientCommand;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
 import chylex.hee.tileentity.TileEntityCustomSpawner;
@@ -276,7 +275,6 @@ public class ModClientProxy extends ModCommonProxy {
         CharmPouchHandlerClient.register();
         MusicManager.register();
         FXEvents.register();
-        HeeClientCommand.register();
 
         AchievementManager.ENDER_COMPENDIUM.setStatStringFormatter(str -> {
             if (hardcoreEnderbacon) str = StatCollector.translateToLocal("achievement.enderCompendium.desc.bacon");

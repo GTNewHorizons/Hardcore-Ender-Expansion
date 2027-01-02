@@ -78,10 +78,7 @@ public class HardcoreEnderExpansion {
             serverSide = "chylex.hee.proxy.NotificationCommonProxy")
     public static NotificationCommonProxy notifications;
 
-    public static final int buildId = 18_97_16_0;
-
     public static String modVersion;
-    public static String configPath;
     public static File sourceFile;
 
     @EventHandler
@@ -89,7 +86,6 @@ public class HardcoreEnderExpansion {
         Stopwatch.time("PreInitEvent");
 
         modVersion = e.getModMetadata().version;
-        configPath = e.getSuggestedConfigurationFile().getParentFile().getName();
         sourceFile = e.getSourceFile();
 
         e.getModMetadata().description = e.getModMetadata().description.replace('$', '\u00a7');

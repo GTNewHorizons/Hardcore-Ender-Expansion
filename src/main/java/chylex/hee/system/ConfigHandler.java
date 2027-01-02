@@ -18,7 +18,6 @@ import chylex.hee.proxy.ModClientProxy;
 import chylex.hee.proxy.ModCommonProxy;
 import chylex.hee.sound.MusicManager;
 import chylex.hee.system.logging.Log;
-import chylex.hee.system.update.UpdateNotificationManager;
 import chylex.hee.world.biome.BiomeGenHardcoreEnd;
 import cpw.mods.fml.client.config.IConfigElement;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
@@ -38,7 +37,6 @@ public final class ConfigHandler {
     @SideOnly(Side.CLIENT)
     public static void loadClient() {
         instance.loadClientConfig();
-        instance.loadNotificationConfig();
     }
 
     public static void loadGeneral() {
@@ -47,7 +45,6 @@ public final class ConfigHandler {
 
     public static List<IConfigElement> getGuiConfigElements() {
         List<IConfigElement> elements = new ConfigElement<>(instance.config.getCategory("client")).getChildElements();
-        elements.addAll(new ConfigElement<>(instance.config.getCategory("notifications")).getChildElements());
         elements.addAll(new ConfigElement<>(instance.config.getCategory("general")).getChildElements());
         return elements;
     }
@@ -65,8 +62,7 @@ public final class ConfigHandler {
         this.config.load();
 
         config.getCategory("client").remove("hardcoreEnderbacon");
-        config.moveProperty("general", "enableUpdateNotifications", "notifications");
-        config.moveProperty("general", "enableBuildCheck", "notifications");
+        if (config.hasCategory("notifications")) config.removeCategory(config.getCategory("notifications"));
     }
 
     @SubscribeEvent
@@ -104,30 +100,6 @@ public final class ConfigHandler {
                             .setRequiresMcRestart(true).getBoolean();
             firstTimeClient = false;
         }
-
-        if (config.hasChanged()) config.save();
-    }
-
-    @SideOnly(Side.CLIENT)
-    private void loadNotificationConfig() {
-        currentCategory = "notifications";
-
-        UpdateNotificationManager.enableNotifications = getBooleanValue(
-                "enableUpdateNotifications",
-                true,
-                "Notifies users about new updates. The notifications can be customized with other options. Due to occasional misconceptions: the notifications have no effect on the game performance.");
-        UpdateNotificationManager.enableOneReportPerUpdate = getBooleanValue(
-                "enableOneReportPerUpdate",
-                false,
-                "Each update only shows a single report.");
-        UpdateNotificationManager.enableNewerMC = getBooleanValue(
-                "enableNewerMC",
-                false,
-                "Checks whether a new version for newer Minecraft is available.");
-        UpdateNotificationManager.enableBuildCheck = getBooleanValue(
-                "enableBuildCheck",
-                true,
-                "It is highly suggested to keep this option enabled. This will detect broken builds with critical errors that can crash your game. These are usually fixed very quickly, but it is important to notify people who downloaded the broken build.");
 
         if (config.hasChanged()) config.save();
     }
