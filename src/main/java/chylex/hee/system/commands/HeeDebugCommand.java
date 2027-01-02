@@ -12,13 +12,18 @@ import net.minecraftforge.common.DimensionManager;
 
 import org.apache.commons.lang3.ArrayUtils;
 
-import com.google.common.reflect.ClassPath;
-import com.google.common.reflect.ClassPath.ClassInfo;
-
 import chylex.hee.HardcoreEnderExpansion;
+import chylex.hee.entity.RandomNameGenerator;
 import chylex.hee.entity.boss.EntityBossDragon;
+import chylex.hee.system.collections.WeightedList;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.logging.Stopwatch;
+import chylex.hee.system.update.UpdateNotificationManager;
+import chylex.hee.world.feature.WorldGenBlob;
+import chylex.hee.world.structure.MapGenScatteredFeatureCustom;
+import chylex.hee.world.structure.island.ComponentIsland;
+import chylex.hee.world.structure.tower.MapGenTower;
+import chylex.hee.world.util.IRandomAmount;
 
 public class HeeDebugCommand extends BaseCommand {
 
@@ -109,40 +114,8 @@ public class HeeDebugCommand extends BaseCommand {
         } else if (args[0].equalsIgnoreCase("stopwatch")) {
             Stopwatch.isEnabled = !Stopwatch.isEnabled;
         } else if (args[0].equalsIgnoreCase("test") && args.length >= 2 && sender instanceof EntityPlayer) {
-            try {
-                Stopwatch.time("HeeDebugCommand - test");
-
-                boolean found = false;
-                ClassPath path = ClassPath.from(HeeDebugCommand.class.getClassLoader());
-
-                for (ClassInfo clsInfo : path.getAllClasses()) {
-                    if (clsInfo.getSimpleName().equals(args[1]) && clsInfo.getPackageName().startsWith("chylex.hee")) {
-                        HeeTest test = (HeeTest) clsInfo.load().getField("$debugTest").get(null);
-                        test.player = (EntityPlayer) sender;
-                        test.world = test.player.worldObj;
-
-                        try {
-                            test.run(ArrayUtils.subarray(args, 2, args.length));
-                            sendMessage(sender, "Test completed.");
-                        } catch (Throwable t) {
-                            t.printStackTrace();
-                            sendMessage(sender, "Test failed.");
-                        }
-
-                        found = true;
-                        break;
-                    }
-                }
-
-                if (!found) sendMessage(sender, "Test not found.");
-
-                Stopwatch.finish("HeeDebugCommand - test");
-            } catch (Throwable t) {
-                sendMessage(sender, "Test not found.");
-            }
-
+            invokeTest((EntityPlayer) sender, args);
             return;
-
         } else if (args[0].equalsIgnoreCase("tmp") && sender instanceof EntityPlayer) {
             // EntityPlayer player = (EntityPlayer)sender;
             // tmp command
@@ -152,6 +125,45 @@ public class HeeDebugCommand extends BaseCommand {
         }
 
         sendMessage(sender, "Request processed.");
+    }
+
+    private void invokeTest(EntityPlayer player, String[] args) {
+        final HeeTest test = getTest(args[1]);
+
+        if (test == null) {
+            sendMessage(player, "Test not found.");
+            return;
+        }
+
+        Stopwatch.time("HeeDebugCommand - test");
+
+        test.player = player;
+        test.world = player.worldObj;
+
+        try {
+            test.run(ArrayUtils.subarray(args, 2, args.length));
+            sendMessage(player, "Test completed.");
+        } catch (Throwable t) {
+            t.printStackTrace();
+            sendMessage(player, "Test failed.");
+        }
+
+        Stopwatch.finish("HeeDebugCommand - test");
+    }
+
+    private static HeeTest getTest(String name) {
+        return switch (name) {
+            case "ComponentIsland" -> ComponentIsland.$debugTest;
+            case "IRandomAmount" -> IRandomAmount.$debugTest;
+            case "MapGenScatteredFeatureCustom" -> MapGenScatteredFeatureCustom.$debugTest;
+            case "MapGenTower" -> MapGenTower.$debugTest;
+            case "RandomNameGenerator" -> RandomNameGenerator.$debugTest;
+            case "Stopwatch" -> Stopwatch.$debugTest;
+            case "UpdateNotificationManager" -> UpdateNotificationManager.$debugTest;
+            case "WeightedList" -> WeightedList.$debugTest;
+            case "WorldGenBlob" -> WorldGenBlob.$debugTest;
+            default -> null;
+        };
     }
 
     public static final EntityBossDragon getDragon() {
