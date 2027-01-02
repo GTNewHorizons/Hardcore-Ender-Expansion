@@ -6,7 +6,6 @@ import chylex.hee.entity.fx.FXEvents;
 import chylex.hee.mechanics.compendium.events.CompendiumEventsClient;
 import chylex.hee.mechanics.misc.Baconizer;
 import chylex.hee.packets.AbstractClientPacket;
-import chylex.hee.system.update.UpdateNotificationManager;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
@@ -17,8 +16,7 @@ public class C09SimpleEvent extends AbstractClientPacket {
         BEGIN_TEMPLE_SMOKE,
         ENDER_DEMON_SCREECH,
         BACON_COMMAND,
-        SHOW_VOID_CHEST,
-        CHECK_UPDATES
+        SHOW_VOID_CHEST
     }
 
     private static final EventType[] EVENT_TYPES = EventType.values();
@@ -66,9 +64,6 @@ public class C09SimpleEvent extends AbstractClientPacket {
                 break;
             case SHOW_VOID_CHEST:
                 CompendiumEventsClient.showVoidChestAchievement();
-                break;
-            case CHECK_UPDATES:
-                UpdateNotificationManager.tryRunUpdateCheck();
                 break;
         }
     }

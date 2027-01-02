@@ -1,7 +1,6 @@
 package chylex.hee.system.commands;
 
 import static net.minecraft.util.EnumChatFormatting.DARK_PURPLE;
-import static net.minecraft.util.EnumChatFormatting.GRAY;
 import static net.minecraft.util.EnumChatFormatting.GREEN;
 import static net.minecraft.util.EnumChatFormatting.LIGHT_PURPLE;
 import static net.minecraft.util.EnumChatFormatting.RESET;
@@ -37,7 +36,6 @@ import chylex.hee.packets.client.C19CompendiumData;
 import chylex.hee.system.logging.Log;
 import chylex.hee.system.savedata.WorldDataHandler;
 import chylex.hee.system.savedata.types.CausatumSavefile;
-import chylex.hee.system.update.UpdateNotificationManager;
 import chylex.hee.system.util.DragonUtil;
 import chylex.hee.system.util.MathUtil;
 
@@ -61,27 +59,12 @@ public class HeeAdminCommand extends BaseCommand {
             @Override
             void run(ICommandSender sender, String[] args) {
                 sendMessage(sender, DARK_PURPLE + "Hardcore Ender Expansion");
-                sendMessage(
-                        sender,
-                        LIGHT_PURPLE + "Version: "
-                                + RESET
-                                + HardcoreEnderExpansion.modVersion
-                                + "/"
-                                + HardcoreEnderExpansion.buildId);
+                sendMessage(sender, LIGHT_PURPLE + "Version: " + RESET + HardcoreEnderExpansion.modVersion);
                 sendMessage(
                         sender,
                         LIGHT_PURPLE + "Mod file: "
                                 + RESET
                                 + (Log.isDeobfEnvironment ? "<deobf>" : HardcoreEnderExpansion.sourceFile.getName()));
-
-                if (UpdateNotificationManager.enableNotifications || UpdateNotificationManager.enableBuildCheck) {
-                    sendMessage(
-                            sender,
-                            LIGHT_PURPLE + "Available for: " + RESET + UpdateNotificationManager.mcVersions);
-                    sendMessage(
-                            sender,
-                            LIGHT_PURPLE + "Release date: " + RESET + UpdateNotificationManager.releaseDate);
-                } else sendMessage(sender, GRAY + "Update information unavailable, notifications are disabled.");
             }
         });
 
